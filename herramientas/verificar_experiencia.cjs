@@ -55,6 +55,70 @@ const assertAmbiente = async browser => {
   }
 };
 
+const assertBusqueda = async (page, searchTrigger) => {
+  const dialog = page.getByRole('dialog', { name: 'Buscar en el sitio' });
+  const input = dialog.getByRole('combobox');
+  const status = dialog.getByRole('status');
+  const options = dialog.getByRole('option');
+  const data = [];
+  page.on('request', request => {
+    if (/datos\/(?:fauna\/fichas|flora\/lectura|biblioteca\/documentos)\.json/.test(request.url())) data.push(request.url());
+  });
+
+  await page.keyboard.press('Control+k');
+  await dialog.waitFor();
+  assert.equal(await searchTrigger.getAttribute('aria-expanded'), 'true');
+  assert(await input.evaluate(node => node === document.activeElement));
+  assert.equal(await status.textContent(), 'Accesos rápidos');
+  assert.equal(data.length, 0, 'Abrir el buscador no debe descargar el catálogo');
+
+  await dialog.getByRole('button', { name: 'Aguaje', exact: true }).click();
+  const aguaje = dialog.getByRole('option', { name: /Especie Aguaje Mauritia flexuosa/ });
+  await aguaje.waitFor();
+  await status.filter({ hasText: /\bresultados?\b/ }).waitFor();
+  assert.match(await options.first().textContent(), /Aguaje/, 'El título exacto debe ocupar el primer lugar');
+  assert.equal(await aguaje.getAttribute('href'), new URL('flora.html#flora-caso-aguaje', base).href);
+  await input.press('ArrowDown');
+  assert.equal(await input.getAttribute('aria-activedescendant'), await options.nth(1).getAttribute('id'));
+  await input.press('ArrowUp');
+
+  await input.fill('rios de madre de dios');
+  await dialog.getByRole('option', { name: /Ríos de Madre de Dios/ }).first().waitFor();
+  assert.match(await options.first().textContent(), /Ríos de Madre de Dios/);
+  await input.fill('zzzzzzz');
+  assert.match(await status.textContent(), /Sin resultados/);
+  assert.equal(await input.getAttribute('aria-expanded'), 'false');
+  await dialog.getByRole('button', { name: 'Borrar búsqueda' }).click();
+  assert.equal(await input.inputValue(), '');
+
+  await dialog.getByRole('button', { name: 'Fuentes', exact: true }).click();
+  const more = dialog.getByRole('button', { name: 'Mostrar más resultados' });
+  await more.waitFor();
+  const count = await options.count();
+  await more.click();
+  assert((await options.count()) > count);
+  await input.fill('anuario forestal 2022');
+  await dialog.getByRole('option', { name: /Anuario Forestal y de Fauna Silvestre 2022/ }).waitFor();
+  assert.match(await options.first().getAttribute('href'), /biblioteca\.html#titulo-doc-anuario-2022$/);
+
+  await page.keyboard.press('Escape');
+  await dialog.waitFor({ state: 'hidden' });
+  assert.equal(await searchTrigger.getAttribute('aria-expanded'), 'false');
+
+  await searchTrigger.click();
+  await dialog.getByRole('button', { name: 'Especies', exact: true }).click();
+  await input.fill('jagura');
+  await dialog.getByRole('option', { name: /Jaguar Panthera onca/ }).waitFor();
+  assert.match(await status.textContent(), /Coincidencias aproximadas/);
+  assert.equal(data.length, 3, 'Los catálogos se deben reutilizar durante la visita');
+  await input.press('Enter');
+  const ficha = page.getByRole('dialog', { name: 'Jaguar' });
+  await ficha.waitFor();
+  assert(await ficha.getByText('Panthera onca', { exact: true }).last().isVisible());
+  await page.keyboard.press('Escape');
+  await ficha.waitFor({ state: 'hidden' });
+};
+
 const verifyExperience = async browser => {
   const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
   const page = await context.newPage();
@@ -68,19 +132,7 @@ const verifyExperience = async browser => {
   assert.equal(await page.evaluate(async () => (await fetch('/manifest.json')).ok), true, 'manifest.json no responde');
   assert.equal(await page.evaluate(async () => (await fetch('/service-worker.js')).ok), true, 'service-worker.js no responde');
 
-  await searchTrigger.click();
-  const dialog = page.locator('.eco-search-dialog');
-  assert.equal(await dialog.evaluate(node => node.open), true, 'La búsqueda global no abre');
-  assert.equal(await searchTrigger.getAttribute('aria-expanded'), 'true', 'El botón no refleja la búsqueda abierta');
-  const searchInput = dialog.locator('input[type="search"]');
-  assert.equal(await searchInput.getAttribute('role'), 'combobox', 'El campo de búsqueda debe exponer semántica combobox');
-  await searchInput.fill('aguaje');
-  await page.waitForTimeout(120);
-  assert((await dialog.locator('.eco-search-result').count()) > 0, 'La búsqueda no encuentra aguaje');
-  assert(await searchInput.getAttribute('aria-activedescendant'), 'La búsqueda debe anunciar el resultado activo');
-  await page.keyboard.press('Escape');
-  assert.equal(await dialog.evaluate(node => node.open), false, 'Escape no cierra la búsqueda');
-  assert.equal(await searchTrigger.getAttribute('aria-expanded'), 'false', 'El botón no refleja la búsqueda cerrada');
+  await assertBusqueda(page, searchTrigger);
 
   const faunaTab = page.getByRole('tab', { name: /fauna/i });
   await faunaTab.click();
@@ -119,6 +171,15 @@ const verifyExperience = async browser => {
   const mobile = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   const mobilePage = await mobile.newPage();
   await mobilePage.goto(new URL('territorio.html', base).href, { waitUntil: 'domcontentloaded' });
+  const searchMobile = mobilePage.getByRole('button', { name: 'Buscar en EcoSelva' });
+  await searchMobile.tap();
+  const mobileDialog = mobilePage.getByRole('dialog', { name: 'Buscar en el sitio' });
+  await mobileDialog.waitFor();
+  const searchBounds = await mobileDialog.boundingBox();
+  assert(searchBounds && searchBounds.x >= 0 && searchBounds.x + searchBounds.width <= 390);
+  await mobileDialog.getByRole('button', { name: 'Cerrar búsqueda' }).tap();
+  await mobileDialog.waitFor({ state: 'hidden' });
+  assert(await searchMobile.evaluate(node => node === document.activeElement));
   const canvas = mobilePage.locator('.selva-territorio-canvas');
   await canvas.scrollIntoViewIfNeeded();
   await mobilePage.locator('.selva-territorio-svg').waitFor({ timeout: 10000 });

@@ -315,8 +315,8 @@ document.addEventListener("DOMContentLoaded", () => {
             && Array.isArray(group.species) && group.species.length > 0
             && group.species.every(species => Array.isArray(species) && species.slice(0, 2).length === 2
                 && species.slice(0, 2).every(value => typeof value === 'string' && value.trim()));
-        const openGroup = async button => {
-            if (faunaModal.open) return;
+        const openGroup = async (button, speciesName) => {
+            if (!button || faunaModal.open) return;
             button.disabled = true; button.setAttribute("aria-busy", "true");
             try {
                 if (!faunaGroups) {
@@ -338,7 +338,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 faunaModal.querySelector(".selva-fauna-foto-credito").replaceChildren(
                     document.createTextNode(`Foto: ${group.author} · `), link("Wikimedia Commons", group.photoSource),
                     document.createTextNode(" · "), link(group.license, group.licenseUrl), document.createTextNode(`. ${group.photoPlace}.`));
-                showGroup(); window.ecoDialog.open(faunaModal, button);
+                showGroup();
+                window.ecoDialog.open(faunaModal, button);
+                const species = speciesName && group.species.find(entry => entry[0] === speciesName);
+                if (species) showSpecies(species);
             } catch {
                 faunaGroups = undefined;
                 const feedback = element("p", "No se pudo cargar una ficha completa. Puedes volver a intentarlo.", "eco-document-error");
@@ -359,6 +362,17 @@ document.addEventListener("DOMContentLoaded", () => {
         };
         biodiversity.addEventListener('eco:panelopen', prepareFaunaActions);
         prepareFaunaActions();
+        const params = new URLSearchParams(location.search);
+        const group = params.get('fauna');
+        const speciesName = params.get('especie');
+        if (group && speciesName) {
+            const host = [...biodiversity.querySelectorAll('[data-fauna-actions]')]
+                .find(node => node.dataset.faunaActions === group);
+            if (host) {
+                document.getElementById('selva-biodiversidad-tab-fauna').click();
+                openGroup(host.querySelector('.selva-fauna-explorar'), speciesName);
+            }
+        }
     }
 
     const storyModal = document.querySelector("#selva-historia-modal");
@@ -1053,114 +1067,135 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 })();
 
-/* mejoras-experiencia.js */
-/* Mejoras progresivas de experiencia: búsqueda global, PWA y lectura comparativa. */
+/* busqueda.js */
+/* Buscador global de secciones, especies y fuentes de EcoSelva. */
 (() => {
-    const ROOT = `${location.origin}/`;
-    const normaliza = value => String(value || '')
-        .normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    'use strict';
 
-    const url = path => new URL(path.replace(/^\//, ''), ROOT).href;
+    const LIMIT = 8;
+    const tipos = { seccion: 'Sección', especie: 'Especie', fuente: 'Fuente' };
+    const collation = new Intl.Collator('es', { sensitivity: 'base' });
+    const normalizar = text => String(text ?? '').normalize('NFD')
+        .replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+    const palabras = text => normalizar(text).split(' ').filter(Boolean);
+    const conectores = new Set(['a', 'de', 'del', 'el', 'en', 'la', 'las', 'los', 'para', 'por', 'un', 'una', 'y']);
+    const consultas = ['Aguaje', 'Jaguar', 'Ríos', 'Cartografía'];
+    const lupa = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>';
 
-    const entradasBase = [
-        ['Inicio', '/', 'EcoSelva Madre de Dios educación ambiental'],
-        ['Conoce Madre de Dios', '/#conoce-madre-de-dios', 'ubicación provincias distritos Tambopata Manu Tahuamanu'],
-        ['Territorio y mapa', '/territorio.html', 'atlas mapa capas territorio'],
-        ['Bosques y cobertura', '/territorio.html#territorio-bosques', 'bosques cobertura vegetal terraza pacal castañales'],
-        ['Ríos', '/territorio.html#territorio-rios', 'ríos agua cuencas meandros cochas Madre de Dios Tambopata Inambari Las Piedras Manu Heath'],
-        ['Humedales y aguajales', '/territorio.html#territorio-humedales', 'humedales aguajales lagunas pantanos Mauritia flexuosa'],
-        ['Cambios ambientales', '/ambiente.html#presiones', 'deforestación incendios contaminación minería aluvial'],
-        ['Ciencia y monitoreo', '/ambiente.html#monitoreo', 'campo SIG satélites NDVI NBR monitoreo'],
-        ['Datos y fuentes del territorio', '/territorio.html#territorio-metodologia', 'fuentes metodología datos cartografía'],
-        ['Historia de Madre de Dios', '/historia.html', 'historia pueblos procesos hitos'],
-        ['Áreas naturales protegidas', '/areas-protegidas.html', 'ANP SERNANP parques reservas conservación'],
-        ['Flora de Madre de Dios', '/flora.html', 'flora maderables no maderables medicinales alimenticias'],
-        ['Castaña amazónica', '/fichas/castana.html', 'castaña Bertholletia excelsa ficha especie'],
-        ['Biodiversidad', '/#biodiversidad', 'flora fauna mamíferos aves reptiles anfibios'],
-        ['Ambiente', '/ambiente.html', 'ambiente cambios conservación monitoreo presiones'],
-        ['Investigaciones', '/#investigaciones', 'ciencia estudios investigación'],
-        ['Biblioteca', '/biblioteca.html', 'biblioteca documentos mapas estudios'],
-        ['Fuentes y metodología', '/fuentes-metodologia.html', 'fuentes metodología revisión datos'],
-        ['Sobre EcoSelva', '/#quienes-somos', 'misión visión iniciativa EcoSelva'],
-        ['Colabora', '/#colabora', 'participar investigación colaborar'],
-        ['Contacto', '/#contacto', 'contacto EcoSelva']
-    ].map(([title, href, keywords]) => ({ title, href: url(href), keywords, type: 'Sección' }));
+    const secciones = [
+        ['Territorio y atlas', '/territorio.html', 'Mapa interactivo de Madre de Dios', 'mapa visor capas geografía cartografía'],
+        ['Conoce Madre de Dios', '/#conoce-madre-de-dios', 'Ubicación, provincias y distritos', 'Tambopata Manu Tahuamanu Puerto Maldonado'],
+        ['Áreas naturales protegidas', '/areas-protegidas.html', 'Reservas y parques de Madre de Dios', 'ANP SERNANP conservación Tambopata Manu'],
+        ['Biblioteca', '/biblioteca.html', 'Documentos, mapas e investigaciones', 'catálogo publicaciones archivos'],
+        ['Bosques y cobertura', '/territorio.html#territorio-bosques', 'Tipos de bosque y cobertura vegetal', 'terraza pacal castañales'],
+        ['Ríos de Madre de Dios', '/territorio.html#territorio-rios', 'Agua, cuencas y meandros', 'rio cochas Tambopata Inambari Las Piedras Manu Heath'],
+        ['Humedales y aguajales', '/territorio.html#territorio-humedales', 'Ecosistemas acuáticos del territorio', 'aguaje lagunas pantanos Mauritia flexuosa'],
+        ['Cambios ambientales', '/ambiente.html#presiones', 'Presiones sobre los bosques y el agua', 'deforestación incendios contaminación minería aluvial'],
+        ['Ciencia y monitoreo', '/ambiente.html#monitoreo', 'Cómo se estudian los cambios del paisaje', 'campo SIG satélites NDVI NBR'],
+        ['Datos y fuentes del territorio', '/territorio.html#territorio-metodologia', 'Criterios y límites de lectura del atlas', 'metodología cartografía'],
+        ['Historia de Madre de Dios', '/historia.html', 'Pueblos, procesos históricos y memoria', 'caucho hitos cronología'],
+        ['Flora de Madre de Dios', '/flora.html', 'Plantas, productos y usos del bosque', 'maderables medicinales alimenticias'],
+        ['Biodiversidad', '/#biodiversidad', 'Flora y fauna de Madre de Dios', 'mamíferos aves reptiles anfibios'],
+        ['Ambiente', '/ambiente.html', 'Cambios, evidencia y conservación', 'monitoreo presiones'],
+        ['Investigaciones', '/#investigaciones', 'Ciencia y datos en EcoSelva', 'estudios investigación'],
+        ['Fuentes y metodología', '/fuentes-metodologia.html', 'Selección y revisión de las fuentes', 'datos referencias criterios'],
+        ['Sobre EcoSelva', '/#quienes-somos', 'Propósito, misión y visión', 'iniciativa educación ambiental'],
+        ['Colabora con EcoSelva', '/#colabora', 'Formas de participar y aportar', 'investigación colaborar'],
+        ['Contacto', '/#contacto', 'Consultas y sugerencias', 'correo email'],
+        ['Inicio', '/', 'Portada de EcoSelva Madre de Dios', 'inicio']
+    ];
 
-    let entradas = [...entradasBase];
-    let datosCargados = false;
-
-    const agregarTitulosPagina = () => {
-        const vistos = new Set(entradas.map(item => item.href));
-        document.querySelectorAll('main h1, main h2, main h3').forEach(heading => {
-            const anchor = heading.id || heading.closest('[id]')?.id;
-            if (!anchor) return;
-            const href = `${location.href.split('#')[0]}#${anchor}`;
-            if (vistos.has(href)) return;
-            vistos.add(href);
-            entradas.push({ title: heading.textContent.trim(), href, keywords: heading.textContent, type: 'En esta página' });
-        });
-    };
-
-    const cargarDatos = async () => {
-        if (datosCargados) return;
-        datosCargados = true;
-        const tareas = [
-            fetch(url('/datos/fauna/fichas.json')).then(r => r.ok ? r.json() : null).then(data => {
-                if (!data || typeof data !== 'object') return;
-                Object.values(data).forEach(group => {
-                    if (!group || !Array.isArray(group.species)) return;
-                    group.species.forEach(species => {
-                        if (!Array.isArray(species) || !species[0]) return;
-                        entradas.push({
-                            title: species[0],
-                            href: url('/#biodiversidad'),
-                            keywords: `${species[1] || ''} ${group.name || ''} fauna especie`,
-                            type: 'Fauna'
-                        });
-                    });
-                });
-            }).catch(() => {}),
-            fetch(url('/datos/flora/lectura.json')).then(r => r.ok ? r.json() : null).then(data => {
-                if (!data || !Array.isArray(data.recursos)) return;
-                data.recursos.forEach(item => {
-                    if (!item?.nombre) return;
-                    entradas.push({
-                        title: item.nombre,
-                        href: item.id === 'castana' ? url('/fichas/castana.html') : url('/flora.html'),
-                        keywords: `${item.nombre_cientifico || ''} flora recurso especie`,
-                        type: 'Flora'
-                    });
-                });
-            }).catch(() => {})
-        ];
-        await Promise.allSettled(tareas);
-    };
-
-    const crearBusqueda = () => {
-        agregarTitulosPagina();
-
-        let trigger = document.querySelector('.eco-search-trigger');
-        if (!trigger) {
-            trigger = document.createElement('button');
-            trigger.type = 'button';
-            trigger.className = 'eco-search-trigger';
-            trigger.setAttribute('aria-haspopup', 'dialog');
-            trigger.setAttribute('aria-controls', 'eco-search-dialog');
-            trigger.setAttribute('aria-label', 'Buscar en EcoSelva');
-            trigger.setAttribute('aria-keyshortcuts', 'Control+K Meta+K');
-            trigger.setAttribute('aria-expanded', 'false');
-            trigger.innerHTML = '<span aria-hidden="true">⌕</span><span>Buscar en EcoSelva…</span><kbd>Ctrl K</kbd>';
-
-            const host = document.querySelector('.menu.container') || document.querySelector('.eco-global-header > .eco-wide');
-            if (host) {
-                host.append(trigger);
-            } else {
-                trigger.classList.add('eco-search-trigger--floating');
-                document.body.append(trigger);
-            }
+    // Una sola edición, incluida la transposición de dos letras consecutivas.
+    const casiIguales = (a, b) => {
+        if (Math.abs(a.length - b.length) > 1) return false;
+        let i = 0;
+        while (i < a.length && a[i] === b[i]) i++;
+        if (a.length === b.length) {
+            if (a.slice(i + 1) === b.slice(i + 1)) return true;
+            return a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2);
         }
-        if (trigger.dataset.ecoSearchReady === 'true') return;
-        trigger.dataset.ecoSearchReady = 'true';
+        const [corta, larga] = a.length < b.length ? [a, b] : [b, a];
+        return corta.slice(i) === larga.slice(i + 1);
+    };
+
+    const puntuar = (item, consulta, tokens, aproximada) => {
+        let puntos = 0;
+        for (const token of tokens) {
+            if (item.tituloPalabras.includes(token)) puntos += 18;
+            else if (item.tituloPalabras.some(word => word.startsWith(token))) puntos += 12;
+            else if (item.claves.includes(token)) puntos += 8;
+            else if (item.claves.some(word => word.startsWith(token))) puntos += 5;
+            else if (aproximada && token.length >= 5 && item.tituloPalabras.some(word => casiIguales(word, token))) puntos += 2;
+            else return 0;
+        }
+        if (item.normalizado === consulta) return puntos + 85;
+        if (item.normalizado.startsWith(consulta + ' ')) return puntos + 38;
+        if (item.normalizado.includes(consulta)) return puntos + 22;
+        return puntos;
+    };
+
+    const texto = (tag, value, className) => {
+        const el = document.createElement(tag);
+        el.textContent = value;
+        if (className) el.className = className;
+        return el;
+    };
+
+    function iniciarBusqueda() {
+        const trigger = document.querySelector('.eco-search-trigger');
+        if (!trigger || !window.ecoDialog) return;
+        const base = new URL('/', location.href);
+        const registros = new Map();
+        const agregar = ({ title, href, detalle, keywords, tipo }) => {
+            if (!title?.trim() || registros.has(href)) return;
+            registros.set(href, {
+                title, href, detalle, tipo,
+                normalizado: normalizar(title),
+                tituloPalabras: palabras(title),
+                claves: [...new Set(palabras([detalle, keywords].join(' ')))]
+            });
+        };
+        secciones.forEach(([title, href, detalle, keywords]) => agregar({ title, href, detalle, keywords, tipo: 'seccion' }));
+        let paginaIndexada = false;
+        const indexarPagina = () => {
+            if (paginaIndexada) return;
+            paginaIndexada = true;
+            const pathname = location.pathname === '/index.html' ? '/' : location.pathname;
+            document.querySelectorAll('main :is(h2, h3)[id]').forEach(heading => {
+                if (heading.closest('[data-eco-library-item], [data-flora-caso], dialog, [hidden]')) return;
+                const container = heading.closest('section[id], article[id]');
+                const href = pathname + '#' + encodeURIComponent(container?.id || heading.id);
+                agregar({ title: heading.textContent.trim(), href, detalle: document.title.split('|')[0].trim(), tipo: 'seccion' });
+            });
+        };
+
+        const datos = [
+            {
+                tipo: 'especie', ruta: 'datos/fauna/fichas.json',
+                agregar: data => Object.entries(data).forEach(([grupo, ficha]) => {
+                    ficha.species?.forEach(([title, cientifico]) => {
+                        const params = new URLSearchParams({ fauna: grupo, especie: title });
+                        agregar({ title, href: '/?' + params + '#biodiversidad', detalle: cientifico,
+                            keywords: ficha.name + ' fauna', tipo: 'especie' });
+                    });
+                })
+            },
+            {
+                tipo: 'especie', ruta: 'datos/flora/lectura.json',
+                agregar: data => data.recursos.forEach(item => agregar({
+                    title: item.nombre, href: item.id === 'castana' ? '/fichas/castana.html' : '/flora.html#flora-caso-' + item.id,
+                    detalle: item.nombre_cientifico, keywords: 'flora planta', tipo: 'especie'
+                }))
+            },
+            {
+                tipo: 'fuente', ruta: 'datos/biblioteca/documentos.json',
+                agregar: data => data.documentos.forEach(doc => agregar({
+                    title: doc.titulo, href: '/biblioteca.html#titulo-' + doc.id,
+                    detalle: [doc.autor, doc.anio].filter(Boolean).join(' · '),
+                    keywords: [doc.tipo, doc.tema].join(' '), tipo: 'fuente'
+                }))
+            }
+        ];
 
         const shortcut = trigger.querySelector('kbd');
         if (shortcut && /Mac|iPhone|iPad/i.test(navigator.platform || navigator.userAgent)) shortcut.textContent = '⌘ K';
@@ -1169,132 +1204,265 @@ document.addEventListener('DOMContentLoaded', () => {
         dialog.id = 'eco-search-dialog';
         dialog.className = 'eco-search-dialog';
         dialog.setAttribute('aria-labelledby', 'eco-search-title');
-        dialog.innerHTML = `
-            <div class="eco-search-shell">
-                <header class="eco-search-head">
-                    <div><span class="eco-eyebrow">EcoSelva</span><h2 id="eco-search-title">Buscar en el sitio</h2></div>
-                    <template data-eco-search-controls><button type="button" class="eco-search-close" aria-label="Cerrar búsqueda">×</button></template>
-                </header>
-                <label class="eco-search-field">
-                    <span class="sr-only">Buscar especies, capas o temas</span>
-                    <span aria-hidden="true">⌕</span>
-                    <input type="search" role="combobox" aria-autocomplete="list" aria-controls="eco-search-results" aria-expanded="false" autocomplete="off" spellcheck="false" placeholder="Busca una especie, capa o tema…">
-                </label>
-                <p class="eco-search-help">Prueba “aguaje”, “ríos”, “jaguar”, “ciencia” o “fuentes”.</p>
-                <div id="eco-search-results" class="eco-search-results" role="listbox" aria-label="Resultados de búsqueda"></div>
-                <footer><span>↑ ↓ navegar</span><span>Enter abrir</span><span>Esc cerrar</span></footer>
-            </div>`;
+        dialog.innerHTML =
+            '<div class="eco-search-shell">' +
+                '<header class="eco-search-head"><div><span>EcoSelva</span><h2 id="eco-search-title">Buscar en el sitio</h2></div>' +
+                    '<button type="button" class="eco-search-close" aria-label="Cerrar búsqueda">×</button></header>' +
+                '<div class="eco-search-controls"><div class="eco-search-field">' + lupa +
+                    '<input type="search" role="combobox" aria-label="Buscar en EcoSelva" aria-autocomplete="list" aria-controls="eco-search-results" aria-expanded="false" autocomplete="off" enterkeyhint="search" placeholder="Tema, especie o fuente">' +
+                    '<button type="button" class="eco-search-clear" aria-label="Borrar búsqueda" hidden>×</button></div>' +
+                    '<div class="eco-search-filters" role="group" aria-label="Tipo de resultado">' +
+                        '<button type="button" data-tipo="todo" aria-pressed="true">Todo</button>' +
+                        '<button type="button" data-tipo="seccion" aria-pressed="false">Secciones</button>' +
+                        '<button type="button" data-tipo="especie" aria-pressed="false">Especies</button>' +
+                        '<button type="button" data-tipo="fuente" aria-pressed="false">Fuentes</button>' +
+                    '</div></div>' +
+                '<div class="eco-search-scroll"><div class="eco-search-suggestions"><p>Prueba con</p><div></div></div>' +
+                    '<p class="eco-search-status" role="status"></p>' +
+                    '<div id="eco-search-results" class="eco-search-results" role="listbox" aria-label="Resultados de búsqueda" hidden></div>' +
+                    '<button type="button" class="eco-search-retry" hidden>Volver a intentar</button>' +
+                    '<button type="button" class="eco-search-more" hidden>Mostrar más resultados</button>' +
+                '</div>' +
+                '<footer class="eco-search-keys" aria-hidden="true"><span><kbd>↑</kbd> <kbd>↓</kbd> Navegar</span>' +
+                    '<span><kbd>Enter</kbd> Abrir</span><span><kbd>Esc</kbd> Cerrar</span></footer>' +
+            '</div>';
         document.body.append(dialog);
 
         const input = dialog.querySelector('input');
+        const clear = dialog.querySelector('.eco-search-clear');
+        const filters = [...dialog.querySelectorAll('[data-tipo]')];
+        const suggestions = dialog.querySelector('.eco-search-suggestions');
+        const scroll = dialog.querySelector('.eco-search-scroll');
+        const status = dialog.querySelector('.eco-search-status');
         const results = dialog.querySelector('.eco-search-results');
-        const controlsTemplate = dialog.querySelector('[data-eco-search-controls]');
-        let activos = [];
-        let seleccionado = 0;
-
-        const sincronizarSeleccion = () => {
-            const links = [...results.querySelectorAll('.eco-search-result')];
-            links.forEach((node, index) => node.setAttribute('aria-selected', String(index === seleccionado)));
-            const active = links[seleccionado];
-            if (active) input.setAttribute('aria-activedescendant', active.id);
-            else input.removeAttribute('aria-activedescendant');
+        const more = dialog.querySelector('.eco-search-more');
+        const retry = dialog.querySelector('.eco-search-retry');
+        let tipo = 'todo';
+        let limite = LIMIT;
+        let activo = -1;
+        let opciones = [];
+        let seleccionManual = false;
+        const viewport = window.visualViewport;
+        const ajustarAltura = () => {
+            if (viewport && dialog.open) dialog.style.setProperty('--eco-search-viewport', viewport.height + 'px');
         };
+        viewport?.addEventListener('resize', ajustarAltura);
 
-        const pintar = () => {
-            const q = normaliza(input.value);
-            const tokens = q.split(/\s+/).filter(Boolean);
-            activos = entradas
-                .map(item => ({ item, haystack: normaliza(`${item.title} ${item.keywords} ${item.type}`) }))
-                .filter(record => !tokens.length || tokens.every(token => record.haystack.includes(token)))
-                .slice(0, 10)
-                .map(record => record.item);
-            seleccionado = Math.min(seleccionado, Math.max(0, activos.length - 1));
-            results.replaceChildren();
-            if (!activos.length) {
-                const empty = document.createElement('p');
-                empty.className = 'eco-search-empty';
-                empty.textContent = 'No encontré coincidencias. Prueba con otro término.';
-                results.append(empty);
+        const seleccionar = (index, desplazar = false) => {
+            opciones[activo]?.setAttribute('aria-selected', 'false');
+            activo = index;
+            const option = opciones[activo];
+            if (!option) {
                 input.removeAttribute('aria-activedescendant');
                 return;
             }
-            activos.forEach((item, index) => {
+            option.setAttribute('aria-selected', 'true');
+            input.setAttribute('aria-activedescendant', option.id);
+            if (desplazar) option.scrollIntoView({ block: 'nearest' });
+        };
+
+        const render = ({ reset = false } = {}) => {
+            if (reset) seleccionManual = false;
+            const consulta = normalizar(input.value);
+            const tokens = consulta.split(' ').filter(Boolean);
+            const utiles = tokens.filter(token => !conectores.has(token));
+            const terminos = utiles.length ? utiles : tokens;
+            const inicio = !consulta && tipo === 'todo';
+            const corto = consulta.length === 1;
+            const relevantes = datos.filter(fuente => tipo === 'todo' || tipo === fuente.tipo);
+            const cargando = relevantes.some(fuente => fuente.estado === 'cargando');
+            const incompleto = relevantes.some(fuente => fuente.estado === 'error');
+            let total = [];
+            let aproximada = false;
+
+            if (!corto) {
+                const candidatos = [...registros.values()].filter(item => tipo === 'todo' || item.tipo === tipo);
+                if (!consulta) total = inicio ? candidatos.slice(0, 4) : candidatos;
+                else {
+                    const ordenar = flexible => candidatos
+                        .map(item => ({ item, score: puntuar(item, consulta, terminos, flexible) }))
+                        .filter(record => record.score)
+                        .sort((a, b) => b.score - a.score || collation.compare(a.item.title, b.item.title))
+                        .map(record => record.item);
+                    total = ordenar(false);
+                    if (!total.length && !cargando) {
+                        total = ordenar(true);
+                        aproximada = total.length > 0;
+                    }
+                }
+            }
+
+            const seleccionado = seleccionManual && opciones[activo]?.getAttribute('href');
+            const visibles = total.slice(0, limite);
+            opciones = visibles.map((item, index) => {
                 const link = document.createElement('a');
-                link.id = `eco-search-result-${index}`;
-                link.href = item.href;
+                link.id = 'eco-search-result-' + index;
+                const destino = new URL(item.href, base);
+                if (!destino.search && destino.pathname === '/' && location.pathname === '/index.html') {
+                    destino.pathname = location.pathname;
+                }
+                link.href = destino.href;
                 link.className = 'eco-search-result';
+                link.tabIndex = -1;
                 link.setAttribute('role', 'option');
-                link.setAttribute('aria-selected', String(index === seleccionado));
-                link.innerHTML = `<span><strong></strong><small></small></span><i aria-hidden="true">↗</i>`;
-                link.querySelector('strong').textContent = item.title;
-                link.querySelector('small').textContent = item.type;
-                link.addEventListener('mousemove', () => {
-                    seleccionado = index;
-                    sincronizarSeleccion();
-                });
-                results.append(link);
+                link.setAttribute('aria-selected', 'false');
+                const copy = texto('span', '', 'eco-search-result-copy');
+                copy.append(texto('strong', item.title));
+                if (item.detalle) copy.append(texto('small', item.detalle));
+                const arrow = texto('span', '→', 'eco-search-result-arrow');
+                arrow.setAttribute('aria-hidden', 'true');
+                link.append(texto('span', tipos[item.tipo], 'eco-search-result-type'), copy, arrow);
+                return link;
             });
-            sincronizarSeleccion();
+            activo = -1;
+            results.replaceChildren(...opciones);
+            results.hidden = opciones.length === 0;
+            input.setAttribute('aria-expanded', String(dialog.open && opciones.length > 0));
+            const preserved = opciones.findIndex(option => option.getAttribute('href') === seleccionado);
+            seleccionar(preserved >= 0 ? preserved : opciones.length ? 0 : -1);
+            suggestions.hidden = !inicio;
+            clear.hidden = input.value === '';
+            retry.hidden = corto || inicio || !incompleto || cargando;
+            more.hidden = total.length <= limite;
+            if (reset) scroll.scrollTop = 0;
+            if (inicio) status.textContent = 'Accesos rápidos';
+            else if (corto) status.textContent = 'Escribe al menos dos caracteres.';
+            else if (cargando) status.textContent = 'Buscando en el catálogo…';
+            else if (!total.length) status.textContent = incompleto
+                ? 'No hay coincidencias en el contenido disponible. Parte del catálogo no se pudo cargar.'
+                : 'Sin resultados. Prueba con un nombre, una palabra más corta u otro filtro.';
+            else {
+                const count = total.length === 1 ? '1 resultado' : total.length + ' resultados';
+                status.textContent = (aproximada ? 'Coincidencias aproximadas · ' : '') + count +
+                    (incompleto ? ' · Catálogo parcial' : '');
+            }
         };
 
-        const sincronizarCierre = () => {
-            trigger.setAttribute('aria-expanded', 'false');
-            input.setAttribute('aria-expanded', 'false');
-            input.removeAttribute('aria-activedescendant');
-        };
-        const cerrar = () => {
-            sincronizarCierre();
-            if (dialog.open) dialog.close();
-        };
-        const asegurarControles = () => {
-            let close = dialog.querySelector('.eco-search-close');
-            if (close) return close;
-            dialog.querySelector('.eco-search-head').append(controlsTemplate.content.cloneNode(true));
-            close = dialog.querySelector('.eco-search-close');
-            close.addEventListener('click', cerrar);
-            return close;
-        };
-        const abrir = async () => {
-            if (dialog.open) return;
-            asegurarControles();
-            trigger.setAttribute('aria-expanded', 'true');
-            input.setAttribute('aria-expanded', 'true');
-            dialog.showModal();
-            input.value = '';
-            seleccionado = 0;
-            pintar();
-            requestAnimationFrame(() => input.focus());
-            await cargarDatos();
-            pintar();
+        const cargar = ({ reintentar = false } = {}) => {
+            datos.filter(fuente => (tipo === 'todo' || fuente.tipo === tipo) &&
+                (!fuente.estado || (reintentar && fuente.estado === 'error'))).forEach(async fuente => {
+                fuente.estado = 'cargando';
+                try {
+                    const response = await fetch(window.ecoResourceURL(fuente.ruta), { signal: AbortSignal.timeout(8000) });
+                    if (!response.ok) throw new Error('Catálogo no disponible');
+                    fuente.agregar(await response.json());
+                    fuente.estado = 'listo';
+                } catch {
+                    fuente.estado = 'error';
+                }
+                if (dialog.open) render();
+            });
         };
 
-        trigger.addEventListener('click', abrir);
-        dialog.addEventListener('click', event => { if (event.target === dialog) cerrar(); });
-        dialog.addEventListener('close', () => {
-            sincronizarCierre();
-            dialog.querySelector('.eco-search-close')?.remove();
+        const actualizar = () => {
+            limite = LIMIT;
+            if (tipo === 'especie' || tipo === 'fuente' || normalizar(input.value).length >= 2) cargar();
+            render({ reset: true });
+        };
+
+        consultas.forEach(query => {
+            const button = texto('button', query);
+            button.type = 'button';
+            button.addEventListener('click', () => {
+                input.value = query;
+                actualizar();
+                input.focus();
+            });
+            suggestions.lastElementChild.append(button);
         });
-        input.addEventListener('input', () => { seleccionado = 0; pintar(); });
+
+        const abrir = origin => {
+            if (dialog.open) {
+                input.focus();
+                return;
+            }
+            indexarPagina();
+            input.value = '';
+            tipo = 'todo';
+            filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.tipo === tipo)));
+            if (!window.ecoDialog.open(dialog, origin)) return;
+            ajustarAltura();
+            trigger.setAttribute('aria-expanded', 'true');
+            actualizar();
+            input.focus({ preventScroll: true });
+        };
+        window.ecoDialog.register(dialog, {
+            closeSelector: '.eco-search-close',
+            onClose: () => {
+                trigger.setAttribute('aria-expanded', 'false');
+                input.setAttribute('aria-expanded', 'false');
+                input.removeAttribute('aria-activedescendant');
+            }
+        });
+
+        trigger.addEventListener('click', () => abrir(trigger));
+        input.addEventListener('input', actualizar);
+        clear.addEventListener('click', () => {
+            input.value = '';
+            actualizar();
+            input.focus();
+        });
+        filters.forEach(button => button.addEventListener('click', () => {
+            tipo = button.dataset.tipo;
+            filters.forEach(filter => filter.setAttribute('aria-pressed', String(filter === button)));
+            actualizar();
+        }));
+        retry.addEventListener('click', () => { cargar({ reintentar: true }); render(); input.focus(); });
+        more.addEventListener('click', () => {
+            const anterior = opciones.length;
+            limite += LIMIT;
+            render();
+            input.focus({ preventScroll: true });
+            seleccionManual = true;
+            seleccionar(anterior, true);
+        });
+
+        results.addEventListener('pointermove', event => {
+            if (event.pointerType !== 'mouse') return;
+            const index = opciones.indexOf(event.target.closest('.eco-search-result'));
+            if (index >= 0 && index !== activo) {
+                seleccionManual = true;
+                seleccionar(index);
+            }
+        });
+        results.addEventListener('click', event => {
+            if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            const option = event.target.closest('.eco-search-result');
+            if (option) window.ecoDialog.close(dialog, { restoreFocus: false });
+        });
         input.addEventListener('keydown', event => {
-            if (!activos.length) return;
+            if (event.isComposing || !opciones.length) return;
             if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
                 event.preventDefault();
-                seleccionado = (seleccionado + (event.key === 'ArrowDown' ? 1 : -1) + activos.length) % activos.length;
-                sincronizarSeleccion();
+                const paso = event.key === 'ArrowDown' ? 1 : -1;
+                seleccionManual = true;
+                seleccionar((activo + paso + opciones.length) % opciones.length, true);
             } else if (event.key === 'Enter') {
                 event.preventDefault();
-                location.href = activos[seleccionado].href;
+                opciones[activo]?.click();
             }
         });
         dialog.addEventListener('keydown', event => {
-            if (event.key === 'Escape') { event.preventDefault(); cerrar(); trigger.focus({ preventScroll: true }); }
+            if (event.key !== 'Escape' || event.isComposing) return;
+            event.preventDefault();
+            window.ecoDialog.close(dialog);
         });
         document.addEventListener('keydown', event => {
-            if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
-                event.preventDefault(); abrir();
-            }
+            if (event.defaultPrevented || event.isComposing || (!event.ctrlKey && !event.metaKey) || event.altKey || event.key.toLowerCase() !== 'k') return;
+            if (document.querySelector('dialog[open]:not(.eco-search-dialog)')) return;
+            event.preventDefault();
+            abrir(document.activeElement === document.body ? trigger : document.activeElement);
         });
-    };
+    }
+
+    document.addEventListener('DOMContentLoaded', iniciarBusqueda);
+})();
+
+/* mejoras-experiencia.js */
+/* Mejoras progresivas de experiencia: PWA y lectura comparativa. */
+(() => {
+    const ROOT = `${location.origin}/`;
+    const url = path => new URL(path.replace(/^\//, ''), ROOT).href;
 
     const crearComparacionFauna = () => {
         const grid = document.querySelector('#selva-biodiversidad-panel-fauna .selva-biodiversidad-stats');
@@ -1338,7 +1506,6 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     document.addEventListener('DOMContentLoaded', () => {
-        crearBusqueda();
         crearComparacionFauna();
         activarPWA();
     });

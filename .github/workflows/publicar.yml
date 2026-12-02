@@ -51,6 +51,7 @@ jobs:
           node --check flora.js
           node --check territorio.js
           node --check mejoras-experiencia.js
+          node --check busqueda.js
           node --check mejoras-territorio.js
           node --check service-worker.js
           node --check assets/eco-base.js

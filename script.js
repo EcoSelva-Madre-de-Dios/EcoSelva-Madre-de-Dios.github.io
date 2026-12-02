@@ -248,8 +248,8 @@ document.addEventListener("DOMContentLoaded", () => {
             && Array.isArray(group.species) && group.species.length > 0
             && group.species.every(species => Array.isArray(species) && species.slice(0, 2).length === 2
                 && species.slice(0, 2).every(value => typeof value === 'string' && value.trim()));
-        const openGroup = async button => {
-            if (faunaModal.open) return;
+        const openGroup = async (button, speciesName) => {
+            if (!button || faunaModal.open) return;
             button.disabled = true; button.setAttribute("aria-busy", "true");
             try {
                 if (!faunaGroups) {
@@ -271,7 +271,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 faunaModal.querySelector(".selva-fauna-foto-credito").replaceChildren(
                     document.createTextNode(`Foto: ${group.author} · `), link("Wikimedia Commons", group.photoSource),
                     document.createTextNode(" · "), link(group.license, group.licenseUrl), document.createTextNode(`. ${group.photoPlace}.`));
-                showGroup(); window.ecoDialog.open(faunaModal, button);
+                showGroup();
+                window.ecoDialog.open(faunaModal, button);
+                const species = speciesName && group.species.find(entry => entry[0] === speciesName);
+                if (species) showSpecies(species);
             } catch {
                 faunaGroups = undefined;
                 const feedback = element("p", "No se pudo cargar una ficha completa. Puedes volver a intentarlo.", "eco-document-error");
@@ -292,6 +295,17 @@ document.addEventListener("DOMContentLoaded", () => {
         };
         biodiversity.addEventListener('eco:panelopen', prepareFaunaActions);
         prepareFaunaActions();
+        const params = new URLSearchParams(location.search);
+        const group = params.get('fauna');
+        const speciesName = params.get('especie');
+        if (group && speciesName) {
+            const host = [...biodiversity.querySelectorAll('[data-fauna-actions]')]
+                .find(node => node.dataset.faunaActions === group);
+            if (host) {
+                document.getElementById('selva-biodiversidad-tab-fauna').click();
+                openGroup(host.querySelector('.selva-fauna-explorar'), speciesName);
+            }
+        }
     }
 
     const storyModal = document.querySelector("#selva-historia-modal");
