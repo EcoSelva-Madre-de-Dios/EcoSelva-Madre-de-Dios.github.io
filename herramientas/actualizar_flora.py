@@ -28,7 +28,7 @@ def fragments(model):
         steps = ''.join(f'<li><h4>{e(step["etapa"])}</h4><p>{e(step["texto"])}</p></li>' for step in item['pasos'])
         flow += f'<article class="flora-caso" id="flora-caso-{id}" data-flora-caso="{id}" aria-labelledby="flora-caso-{id}-titulo"><h3 id="flora-caso-{id}-titulo">{e(item["nombre"])}</h3><p><em>{e(item["nombre_cientifico"])}</em></p><p class="eco-card-scope">{e(item["alcance"])}</p><ol class="flora-pasos" aria-label="Del bosque al producto: {e(item["nombre"])}">{steps}</ol>{citations(item["fuentes"], model)}</article>\n'
     sources = '<ol class="flora-references">'
-    registry = json.loads((ROOT / 'datos/fuentes.json').read_text())
+    registry = json.loads((ROOT / 'datos/fuentes.json').read_text(encoding='utf-8'))
     documents = {doc['id']: doc for doc in registry['documentos']}
     for id, source in model['fuentes'].items():
         document = documents[registry['flora'][id]]
@@ -56,8 +56,8 @@ def generated_html(html, model):
 
 
 def check_generated():
-    html = (ROOT / 'flora.html').read_text()
-    model = json.loads((ROOT / 'datos/flora/lectura.json').read_text())
+    html = (ROOT / 'flora.html').read_text(encoding='utf-8')
+    model = json.loads((ROOT / 'datos/flora/lectura.json').read_text(encoding='utf-8'))
     if generated_html(html, model) != html:
         raise ValueError('Flora: los recorridos, fuentes o especies difieren del modelo. Ejecuta herramientas/actualizar_flora.py.')
 
@@ -68,6 +68,6 @@ if __name__ == '__main__':
         print('Flora: contenido y modelo sincronizados.')
     else:
         path = ROOT / 'flora.html'
-        model = json.loads((ROOT / 'datos/flora/lectura.json').read_text())
-        path.write_text(generated_html(path.read_text(), model))
+        model = json.loads((ROOT / 'datos/flora/lectura.json').read_text(encoding='utf-8'))
+        path.write_text(generated_html(path.read_text(encoding='utf-8'), model), encoding='utf-8', newline='\n')
         print('Flora: recorridos, fuentes y campos de especies actualizados.')

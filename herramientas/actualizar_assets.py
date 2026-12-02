@@ -16,7 +16,7 @@ GROUPS = {
 def rendered(target, sources):
     parts = []
     for name in sources:
-        source = (ROOT / name).read_text()
+        source = (ROOT / name).read_text(encoding='utf-8')
         if name.endswith('.css'):
             source = re.sub(r'url\(([\"\']?)(images/[^)\"\']+)\1\)', lambda m: 'url(' + m[1] + '../' + m[2] + m[1] + ')', source)
         parts.append('/* ' + name + ' */\n' + source)
@@ -24,7 +24,7 @@ def rendered(target, sources):
 
 def check_generated():
     for target, sources in GROUPS.items():
-        if not (ROOT / target).is_file() or (ROOT / target).read_text() != rendered(target, sources):
+        if not (ROOT / target).is_file() or (ROOT / target).read_text(encoding='utf-8') != rendered(target, sources):
             raise ValueError('Assets desincronizados: ejecuta herramientas/actualizar_assets.py.')
 
 if __name__ == '__main__':
@@ -34,5 +34,5 @@ if __name__ == '__main__':
         for target, sources in GROUPS.items():
             path = ROOT / target
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(rendered(target, sources))
+            path.write_text(rendered(target, sources), encoding='utf-8', newline='\n')
     print('CSS y JavaScript agrupados y sincronizados.')

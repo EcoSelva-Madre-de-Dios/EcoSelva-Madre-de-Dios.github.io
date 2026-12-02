@@ -5,7 +5,7 @@ from html import escape as e
 import json
 import re
 from actualizar_navegacion import fragments
-root=Path(__file__).resolve().parents[1];registry=json.loads((root/'datos/fuentes.json').read_text());docs=registry['documentos']
+root=Path(__file__).resolve().parents[1];registry=json.loads((root/'datos/fuentes.json').read_text(encoding='utf-8'));docs=registry['documentos']
 def icon(name):return f'<svg class="eco-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="images/ecoselva-iconos.svg#{name}"></use></svg>'
 def button(doc):return f'<button class="eco-button" type="button" data-eco-document="{doc["id"]}" aria-haspopup="dialog">{"Previsualizar" if doc.get("pdf") else "Contexto y fuente"} <span class="eco-arrow" aria-hidden="true">↗</span></button>'
 def card(d):
@@ -16,7 +16,7 @@ def card(d):
  download=f'<a class="eco-text-link" href="{e(d["pdf"])}" target="_blank" rel="noopener noreferrer">PDF / descarga ↗</a>' if d.get('pdf') else f'<a class="eco-text-link" href="{e(d["url"])}" target="_blank" rel="noopener noreferrer">Consultar original ↗</a>'
  return f'''<article class="eco-card eco-doc-card" data-eco-card="{'document' if d.get('pdf') else 'article'}" data-eco-library-item data-tema="{d['tema']}" data-document-id="{d['id']}" aria-labelledby="titulo-{d['id']}">
 <div class="eco-doc-cover">{cover}<span>{'PDF' if d.get('pdf') else 'FUENTE'}</span></div><div class="eco-card-content"><p class="eco-eyebrow">{e(d['tipo'])} · {d['anio'] or 'Sin fecha indicada'}</p><h3 id="titulo-{d['id']}"{title_lang}>{e(d['titulo'])}</h3><p class="eco-card-secondary">{e(d['autor'])}</p><p class="eco-card-scope">{e(d['alcance'])}</p><div class="eco-doc-meta">{meta}</div><div class="eco-card-actions">{button(d)}{download}</div><a class="eco-card-context" href="{e(d['contexto'])}">Cómo lo usamos en EcoSelva →</a></div></article>'''
-analytics=(root/'index.html').read_text().split('<head>',1)[1].split('<meta',1)[0]
+analytics=(root/'index.html').read_text(encoding='utf-8').split('<head>',1)[1].split('<meta',1)[0]
 feature=next(d for d in docs if d['id']=='doc-osinfor')
 html=f'''<!DOCTYPE html>
 <html lang="es-PE"><head>{analytics}<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><meta name="theme-color" content="#173c2d">
@@ -39,9 +39,9 @@ html = re.sub(r'<footer class="eco-pie eco-wide">.*?</footer>', lambda _: footer
 html = html.replace('assets/eco-base.css', 'assets/eco-editorial.css').replace('assets/eco-base.js', 'assets/eco-editorial.js')
 pagina=root/'biblioteca.html'
 def check_generated():
- if json.loads((root/'datos/biblioteca/documentos.json').read_text()) != {'revision':registry['revision_editorial'],'documentos':docs}:
+ if json.loads((root/'datos/biblioteca/documentos.json').read_text(encoding='utf-8')) != {'revision':registry['revision_editorial'],'documentos':docs}:
   raise ValueError('Biblioteca: catálogo derivado desincronizado del registro único.')
- if pagina.read_text()!=html:
+ if pagina.read_text(encoding='utf-8')!=html:
   raise ValueError('Biblioteca desincronizada: ejecuta herramientas/actualizar_biblioteca.py.')
 
 if __name__=='__main__':
@@ -49,7 +49,7 @@ if __name__=='__main__':
   check_generated()
   print('Biblioteca sincronizada con el catálogo.')
  elif not sys.argv[1:]:
-  pagina.write_text(html)
-  (root/'datos/biblioteca/documentos.json').write_text(json.dumps({'revision':registry['revision_editorial'],'documentos':docs},ensure_ascii=False,indent=2)+'\n')
+  pagina.write_text(html, encoding='utf-8', newline='\n')
+  (root/'datos/biblioteca/documentos.json').write_text(json.dumps({'revision':registry['revision_editorial'],'documentos':docs},ensure_ascii=False,indent=2)+'\n', encoding='utf-8', newline='\n')
   print('Biblioteca actualizada; revisa verificar_sitio.py antes de publicar.')
  else:sys.exit('Uso: python herramientas/actualizar_biblioteca.py [--check]')

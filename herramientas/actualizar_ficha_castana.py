@@ -44,7 +44,7 @@ def record_detail(record):
     def field(label, key, content=None):
         value = str(record[key])
         return f'<dt>{label}</dt><dd data-campo="{key}" data-valor="{escape(value, quote=True)}">{content if content is not None else escape(value)}</dd>'
-    doc_id = next(doc['id'] for doc in json.loads(MODEL.read_text())['documentos'] if doc['título'] == record['publicación'])
+    doc_id = next(doc['id'] for doc in json.loads(MODEL.read_text(encoding='utf-8'))['documentos'] if doc['título'] == record['publicación'])
     methodology = '../fuentes-metodologia.html#metodo-castana-' + record['id']
     fields = [field('Definición', 'definición', link(methodology, 'Consultar la definición del indicador →')),
               field('Fuente', 'fuente', f'<a href="#{doc_id}" data-eco-context="#{doc_id}">Referencia del documento original</a>'),
@@ -79,7 +79,7 @@ def fragments(model):
     result['tabla'] = '<div class="ficha-tabla-marco" role="region" tabindex="0" aria-label="Tabla de registros de castaña, desplazable horizontalmente"><table class="ficha-tabla"><caption>Producción registrada: cada valor conserva su categoría y ámbito</caption><thead><tr><th scope="col">Categoría</th><th scope="col">Ámbito</th><th scope="col">Año</th><th scope="col">Valor</th><th scope="col">Unidad</th><th scope="col">Referencia</th></tr></thead><tbody aria-label="Serie regional con cáscara">' + regional + '</tbody><tbody class="ficha-serie-separada" aria-label="Registros fuera de la serie regional con cáscara">' + separate + '</tbody></table></div>'
     result['comparacion'] = '<div class="ficha-comparacion"><div><h4>Registro regional</h4><p>Su ámbito es Madre de Dios.</p><a href="#registro-2021" data-eco-record="#registro-2021">Consultar el respaldo regional →</a></div><div><h4>Registro nacional</h4><p>Su ámbito es Perú; permanece fuera de la serie regional.</p><a href="#registro-peru-2021" data-eco-record="#registro-peru-2021">Consultar el respaldo nacional →</a></div></div>'
     result['registros'] = '<div class="ficha-registros">' + ''.join(record_detail(r) for r in model['indicadores']) + '</div>'
-    preview_ids = {doc["id"] for doc in json.loads((ROOT / "datos/fuentes.json").read_text())["documentos"]}
+    preview_ids = {doc["id"] for doc in json.loads((ROOT / "datos/fuentes.json").read_text(encoding='utf-8'))["documentos"]}
     groups = []
     for group, title, intro in [('primaria', 'Fuentes primarias · Madre de Dios', 'Documentos oficiales y estudios originales que sostienen el contenido regional.'), ('complementaria', 'Lectura complementaria · Brasil', 'Estudios originales para entender procesos biológicos. Su ámbito no es Madre de Dios.')]:
         cards = []
@@ -117,8 +117,8 @@ def render_csv(model):
 
 
 def check_generated():
-    model = json.loads(MODEL.read_text())
-    if render_html(model, HTML.read_text()) != HTML.read_text() or render_csv(model) != CSV.read_bytes():
+    model = json.loads(MODEL.read_text(encoding='utf-8'))
+    if render_html(model, HTML.read_text(encoding='utf-8')) != HTML.read_text(encoding='utf-8') or render_csv(model) != CSV.read_bytes():
         raise ValueError('Ficha desincronizada: ejecuta python herramientas/actualizar_ficha_castana.py después de revisar los datos.')
 
 
@@ -127,10 +127,10 @@ if __name__ == '__main__':
         check_generated()
         print('Ficha y CSV sincronizados con los datos revisados.')
     elif not sys.argv[1:]:
-        model = json.loads(MODEL.read_text())
-        content = render_html(model, HTML.read_text())
+        model = json.loads(MODEL.read_text(encoding='utf-8'))
+        content = render_html(model, HTML.read_text(encoding='utf-8'))
         csv_content = render_csv(model)
-        HTML.write_text(content)
+        HTML.write_text(content, encoding='utf-8', newline='\n')
         CSV.write_bytes(csv_content)
         print('Fragmentos de la ficha y CSV actualizados. Ejecuta verificar_sitio.py antes de publicar.')
     else:

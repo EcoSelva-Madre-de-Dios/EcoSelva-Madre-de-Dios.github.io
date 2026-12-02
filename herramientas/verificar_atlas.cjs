@@ -34,16 +34,29 @@ let browser;
   const report = [];
   for (const [width,height] of sizes) {
     const context = await browser.newContext({viewport:{width,height},reducedMotion:'reduce'});
-    const page = await context.newPage(), errors = [], requests = [];
+    const page = await context.newPage(), errors = [], requests = [], failedRequests = [];
     await page.route(/googletagmanager|google-analytics/,route => route.abort());
-    page.on('pageerror',e => errors.push(e.message));
+    page.on('pageerror',e => errors.push(e.stack || e.message));
     page.on('request',r => requests.push(r.url()));
+    page.on('requestfailed', request => {
+      if (request.url().startsWith(base)) {
+        failedRequests.push(`${request.url()} · ${request.failure()?.errorText}`);
+      }
+    });
     page.on('response',r => {if(r.url().startsWith(base) && r.status()>=400) errors.push(r.status()+' '+r.url());});
     for (const file of pages) {
       await page.goto(new URL(file,base).href,{waitUntil:'domcontentloaded'});
+      await page.evaluate(() => document.fonts.ready.then(() => undefined));
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth),false,file+': desborde a '+width);
-      const gutters = await page.locator('.container,.anp-ancho,.ficha-contenedor').evaluateAll(elements => elements.filter(e => e.offsetWidth>0).map(e => {const r=e.getBoundingClientRect();const css=getComputedStyle(e);return Math.min(r.left+parseFloat(css.paddingLeft),innerWidth-r.right+parseFloat(css.paddingRight));}));
-      assert(gutters.every(g=>g>=17),file+': margen exterior insuficiente');
+      const gutters = await page.locator('.container,.anp-ancho,.ficha-contenedor').evaluateAll(elements =>
+        elements.filter(node => node.offsetWidth > 0).map(node => {
+          const bounds = node.getBoundingClientRect();
+          const style = getComputedStyle(node);
+          const margin = Math.min(bounds.left + parseFloat(style.paddingLeft), innerWidth - bounds.right + parseFloat(style.paddingRight));
+          return { element: node.id || node.className, margin };
+        })
+      );
+      assert.deepEqual(gutters.filter(({ margin }) => margin < 17), [], `${file}: margen exterior insuficiente a ${width} px`);
     }
     requests.length=0;
     await page.goto(new URL('territorio.html',base).href,{waitUntil:'domcontentloaded'});
@@ -88,7 +101,7 @@ let browser;
     assert.equal(await page.locator('.anp-leyenda [data-anp-leyenda]:visible').count(),1);
     await page.locator('[data-anp-filtro=todos]').click();
     await page.locator('.anp-mapa').screenshot({path:path.join(os.tmpdir(),'ecoselva-atlas-anp-'+width+'.png')});
-    assert.deepEqual(errors,[]);
+    assert.deepEqual(errors, [], `Errores de página a ${width} px. Solicitudes locales fallidas: ${failedRequests.join(', ') || 'ninguna'}`);
     report.push({width,height,pages:8,territoryLabels:n,initialScaleKm:before});
     console.log('Correcto:',width+'×'+height,'ocho páginas, capas por intención, etiquetas sin colisiones y escala dinámica.');
     await context.close();

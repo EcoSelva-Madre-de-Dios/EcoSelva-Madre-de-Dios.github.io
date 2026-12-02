@@ -115,11 +115,11 @@ def navigation(prefix='', page='index.html', home=False):
 
 def fragments(page):
     prefix = '../' if '/' in page else ''
-    review = json.loads((ROOT / 'datos/fuentes.json').read_text())['revision_editorial']
+    review = json.loads((ROOT / 'datos/fuentes.json').read_text(encoding='utf-8'))['revision_editorial']
     if page == 'fichas/castana.html':
-        review = json.loads((ROOT / 'datos/fichas/castana.json').read_text())['fecha_revisión']
+        review = json.loads((ROOT / 'datos/fichas/castana.json').read_text(encoding='utf-8'))['fecha_revisión']
     elif page == 'areas-protegidas.html':
-        model = re.search(r'<script type="application/json" id="anp-datos">(.*?)</script>', (ROOT / page).read_text(), re.S)
+        model = re.search(r'<script type="application/json" id="anp-datos">(.*?)</script>', (ROOT / page).read_text(encoding='utf-8'), re.S)
         review = json.loads(model[1])['revision']
     day = date.fromisoformat(review)
     months = ('enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre')
@@ -133,7 +133,7 @@ def fragments(page):
 
 def update():
     index = ROOT / 'index.html'
-    html = index.read_text()
+    html = index.read_text(encoding='utf-8')
     home_header = '<!-- sitio:menu-principal -->\n' + navigation(home=True) + '\n<!-- /sitio:menu-principal -->'
     if '<!-- sitio:menu-principal -->' in html:
         html = re.sub(r'<!-- sitio:menu-principal -->.*?<!-- /sitio:menu-principal -->', lambda _: home_header, html, flags=re.S)
@@ -141,11 +141,11 @@ def update():
         html, count = re.subn(r'<div class="menu container">.*?</div>\s*<main id="contenido"', lambda _: home_header + '\n    <main id="contenido"', html, count=1, flags=re.S)
         if count != 1:
             raise ValueError('Menú principal no encontrado en index.html')
-    index.write_text(html)
+    index.write_text(html, encoding='utf-8', newline='\n')
 
     for page in PAGES:
         path = ROOT / page
-        html = path.read_text()
+        html = path.read_text(encoding='utf-8')
         header, footer = fragments(page)
         if '<!-- sitio:cabecera -->' in html:
             html = re.sub(r'<!-- sitio:cabecera -->.*?<!-- /sitio:cabecera -->', lambda _: header, html, flags=re.S)
@@ -157,15 +157,15 @@ def update():
             html = html.replace('</main>', '</main>\n' + footer, 1)
         else:
             raise ValueError('Pie no encontrado: ' + page)
-        path.write_text(html)
+        path.write_text(html, encoding='utf-8', newline='\n')
 
 
 def check_generated():
-    index = (ROOT / 'index.html').read_text()
+    index = (ROOT / 'index.html').read_text(encoding='utf-8')
     if navigation(home=True) not in index:
         raise ValueError('Menú principal desincronizado: index.html')
     for page in PAGES:
-        html = (ROOT / page).read_text()
+        html = (ROOT / page).read_text(encoding='utf-8')
         if not all(fragment in html for fragment in fragments(page)):
             raise ValueError('Navegación desincronizada: ' + page)
 

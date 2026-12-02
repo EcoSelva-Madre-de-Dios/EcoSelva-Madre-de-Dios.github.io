@@ -26,7 +26,7 @@ if __name__ == '__main__':
         target = destination / source.relative_to(ROOT)
         target.parent.mkdir(parents=True, exist_ok=True)
         if source.suffix == '.html':
-            html = source.read_text()
+            html = source.read_text(encoding='utf-8')
             html = re.sub(r'(<html\b[^>]*)(>)', lambda m: m[1] + ' data-eco-version="' + version + '"' + m[2], html, count=1)
 
             # El manifiesto debe estar en el documento publicado antes de ejecutar JS,
@@ -47,7 +47,7 @@ if __name__ == '__main__':
                 return match[1] + reference + match[3]
 
             html = re.sub(r'((?:src|href)=")([^"]+)(")', version_asset, html)
-            target.write_text(html)
+            target.write_text(html, encoding='utf-8', newline='\n')
         else:
             shutil.copy2(source, target)
     (destination / '.nojekyll').touch()

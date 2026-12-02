@@ -46,16 +46,16 @@ const assertAmbiente = async browser => {
     assert.equal(await page.locator('h1').count(), 1, `Ambiente debe tener un h1 a ${width}px`);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `Ambiente tiene desborde horizontal a ${width}px`);
     const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
-    assert.equal(result.violations.length, 0, `Ambiente: ${JSON.stringify(result.violations.map(item => item.id))}`);
+    const violations = result.violations.flatMap(({ id, nodes }) =>
+      nodes.map(({ target, failureSummary }) => `${id} · ${target.join(' ')}: ${failureSummary}`)
+    );
+    assert.deepEqual(violations, [], `Accesibilidad de Ambiente a ${width} px`);
     assert.deepEqual(errors, [], `Ambiente: ${errors.join('\n')}`);
     await context.close();
   }
 };
 
-(async () => {
-  await assertStaticResources();
-
-  const browser = await chromium.launch({ headless: true });
+const verifyExperience = async browser => {
   const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
   const page = await context.newPage();
 
@@ -138,8 +138,17 @@ const assertAmbiente = async browser => {
   assert(layerBox && layerBox.height < 320, 'Las capas móviles ocupan demasiado alto');
 
   await mobile.close();
-  await browser.close();
-  console.log('Correcto: recursos globales, búsqueda, PWA offline, Ambiente, comparación de fauna y gestos móviles.');
+};
+
+(async () => {
+  await assertStaticResources();
+  const browser = await chromium.launch({ headless: true });
+  try {
+    await verifyExperience(browser);
+    console.log('Correcto: recursos globales, búsqueda, PWA offline, Ambiente, comparación de fauna y gestos móviles.');
+  } finally {
+    await browser.close();
+  }
 })().catch(async error => {
   console.error(error);
   process.exitCode = 1;

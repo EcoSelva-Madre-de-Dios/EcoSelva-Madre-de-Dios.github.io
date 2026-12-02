@@ -75,7 +75,7 @@
 .ambiente-response:nth-child(2){background:#1f5d58}
 .ambiente-response:nth-child(3){color:var(--forest-deep);background:#e2dec9}
 .ambiente-response svg{width:36px;height:36px;margin-bottom:auto;fill:none;stroke:currentColor}
-.ambiente-response .eco-eyebrow{margin-top:28px;color:#e2ce8d}
+.ambiente-response .eco-eyebrow{margin-top:28px;color:#e2ce8d;opacity:1}
 .ambiente-response:nth-child(3) .eco-eyebrow{color:var(--earth-text)}
 .ambiente-response h3{margin:0;font:750 1.28rem/1.25 var(--font-heading)}
 .ambiente-response p{margin:9px 0 0;color:inherit;font-size:14px;line-height:1.55;opacity:.86}

@@ -222,7 +222,7 @@ def render():
 
 def main():
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(render(), encoding="utf-8")
+    OUTPUT.write_text(render(), encoding="utf-8", newline="\n")
     print(OUTPUT.relative_to(ROOT))
 
 

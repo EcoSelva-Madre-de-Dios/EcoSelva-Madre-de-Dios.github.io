@@ -98,7 +98,7 @@ def source_sha256(path):
 
 
 def verify_atlas_presentation():
-    model = json.loads((ROOT / 'datos/presentacion/etiquetas.json').read_text())
+    model = json.loads((ROOT / 'datos/presentacion/etiquetas.json').read_text(encoding='utf-8'))
     for name, digest in model['fuentes_sha256'].items():
         if source_sha256(ROOT / name) != digest:
             raise ValueError('Fuente de presentación modificada: ' + name)
@@ -136,10 +136,10 @@ def published_files():
         references = []
         if path.suffix == '.html':
             page = Page()
-            page.feed(path.read_text())
+            page.feed(path.read_text(encoding='utf-8'))
             references = page.resources
         elif path.suffix in ('.css', '.js'):
-            text = path.read_text()
+            text = path.read_text(encoding='utf-8')
             if path.suffix == '.css':
                 references = re.findall(r'url\(\s*[\"\']?([^\)\"\']+)', text)
             else:
@@ -152,7 +152,7 @@ def published_files():
                     for item in value: yield from collect(item)
                 elif isinstance(value, str) and value.startswith(('images/', 'datos/')) and local_path(value, ROOT) and local_path(value, ROOT).is_file():
                     yield value
-            references = list(collect(json.loads(path.read_text())))
+            references = list(collect(json.loads(path.read_text(encoding='utf-8'))))
         for reference in references:
             base = ROOT if path.suffix == '.json' or (path.suffix == '.js' and path.parent == ROOT / 'assets') else path.parent
             target = local_path(reference.strip(), base)
@@ -220,7 +220,7 @@ class AtlasPage(HTMLParser):
 
 def verify_conoce():
     page = AtlasPage()
-    homepage = (ROOT / 'index.html').read_text()
+    homepage = (ROOT / 'index.html').read_text(encoding='utf-8')
     page.feed(homepage)
     if page.sequence[:2] != ['inicio', 'conoce-madre-de-dios']:
         raise ValueError('Conoce Madre de Dios debe aparecer inmediatamente después del Hero.')
@@ -257,7 +257,7 @@ class HistoryPage(Page):
 
 
 def verify_historia():
-    html = (ROOT / 'historia.html').read_text()
+    html = (ROOT / 'historia.html').read_text(encoding='utf-8')
     structure, page = AtlasPage(), HistoryPage()
     structure.feed(html)
     page.feed(html)
@@ -277,13 +277,13 @@ def verify_historia():
             raise ValueError('Historia: hito sin verificación o sin referencias existentes.')
     if any(not reference.startswith('#fuente-') or reference[1:] not in page.ids for reference in page.citations):
         raise ValueError('Historia: enlace a fuente inexistente.')
-    homepage = (ROOT / 'index.html').read_text().split('id="conoce-historia"', 1)[1].split('</section>', 1)[0]
+    homepage = (ROOT / 'index.html').read_text(encoding='utf-8').split('id="conoce-historia"', 1)[1].split('</section>', 1)[0]
     if 'href="historia.html"' not in homepage:
         raise ValueError('Historia: falta el acceso desde el resumen de Conoce.')
 
 
 def verify_conservacion():
-    model = json.loads((ROOT / 'datos/conservacion/areas.json').read_text())
+    model = json.loads((ROOT / 'datos/conservacion/areas.json').read_text(encoding='utf-8'))
     areas = model['areas']
     codes = {'PN03', 'PN08', 'PN11', 'RN09', 'RC03', 'RC06'}
     if len(areas) != 6 or {a['codigo'] for a in areas} != codes:
@@ -305,7 +305,7 @@ def verify_conservacion():
     for source in sources.values():
         if not all(source[key] for key in ('titulo', 'fecha', 'url', 'alcance', 'institucion', 'tipo', 'revision')) or urlsplit(source['url']).scheme != 'https':
             raise ValueError('Conservación: fuente sin metadatos completos.')
-    html = (ROOT / 'areas-protegidas.html').read_text()
+    html = (ROOT / 'areas-protegidas.html').read_text(encoding='utf-8')
     page, structure = Page(), AtlasPage()
     page.feed(html)
     structure.feed(html)
@@ -318,7 +318,7 @@ def verify_conservacion():
     for area in areas:
         if area['nombre'] not in html or any(area[key] not in html for key in ('protege', 'ecosistemas', 'destacados', 'personas', 'amenaza')):
             raise ValueError('Conservación: contenido esencial debe existir en HTML.')
-    geo = json.loads((ROOT / 'datos/conservacion/anp.geojson').read_text())
+    geo = json.loads((ROOT / 'datos/conservacion/anp.geojson').read_text(encoding='utf-8'))
     if len(geo['features']) != 6 or {f['properties']['codigo'] for f in geo['features']} != codes:
         raise ValueError('Conservación: GeoJSON incompleto.')
     for f in geo['features']:
@@ -329,18 +329,18 @@ def verify_conservacion():
     zones = [node for node in svg.iter() if node.get('data-anp')]
     if len(zones) != 6 or {node.get('data-anp') for node in zones} != {a['id'] for a in areas}:
         raise ValueError('Conservación: SVG no corresponde a las seis geometrías oficiales.')
-    metadata = json.loads((ROOT / 'datos/conservacion/metadatos.json').read_text())
+    metadata = json.loads((ROOT / 'datos/conservacion/metadatos.json').read_text(encoding='utf-8'))
     if metadata['crs_procesamiento'].split(' · ')[0] != 'EPSG:32719' or metadata['crs_geojson'] != 'EPSG:4326':
         raise ValueError('Conservación: CRS desconocido.')
     if len(metadata['control_geometria']) != 6 or any(not c['valida'] or c['variacion_area_recortada_pct'] > .5 for c in metadata['control_geometria']):
         raise ValueError('Conservación: falta validación o hay simplificación excesiva.')
-    if not re.search(r'<a[^>]+href="areas-protegidas.html"', (ROOT / 'index.html').read_text()) or 'Conoce las áreas protegidas actuales →' not in (ROOT / 'historia.html').read_text():
+    if not re.search(r'<a[^>]+href="areas-protegidas.html"', (ROOT / 'index.html').read_text(encoding='utf-8')) or 'Conoce las áreas protegidas actuales →' not in (ROOT / 'historia.html').read_text(encoding='utf-8'):
         raise ValueError('Conservación: faltan accesos desde Conoce o Historia.')
 
 
 def verify_castana():
     check_generated()
-    model = json.loads((ROOT / 'datos/fichas/castana.json').read_text())
+    model = json.loads((ROOT / 'datos/fichas/castana.json').read_text(encoding='utf-8'))
     date.fromisoformat(model['fecha_revisión'])
     records = model['indicadores']
     with (ROOT / 'datos/fichas/castana-indicadores.csv').open(encoding='utf-8-sig', newline='') as source:
@@ -350,7 +350,7 @@ def verify_castana():
             raise ValueError('Castaña: faltan columnas de procedencia en el CSV.')
         csv_records = list(reader)
     html = IndicatorPage()
-    html.feed((ROOT / 'fichas/castana.html').read_text())
+    html.feed((ROOT / 'fichas/castana.html').read_text(encoding='utf-8'))
     ids = [record['id'] for record in records]
     if not records or len(ids) != len(set(ids)) or set(ids) != set(html.records) or set(ids) != html.row_ids or set(ids) != html.detail_ids or len(records) != len(csv_records):
         raise ValueError('Castaña: los registros HTML, JSON y CSV deben coincidir y tener IDs únicos.')
@@ -379,7 +379,7 @@ def verify_castana():
             if html.records[record['id']][field]['texto'].strip() != str(record[field]):
                 raise ValueError(f'Castaña: ámbito, año o unidad visible incorrectos: {record["id"]}')
         publication = html.records[record['id']]['publicación']['texto']
-        if record['publicación'] not in (ROOT / 'fichas/castana.html').read_text() or str(record['año_publicación']) not in publication:
+        if record['publicación'] not in (ROOT / 'fichas/castana.html').read_text(encoding='utf-8') or str(record['año_publicación']) not in publication:
             raise ValueError(f'Castaña: publicación sin título o fecha: {record["id"]}')
     series = [record for record in records if record['serie_regional']]
     if not series or [r['id'] for r in series] != model['serie']['registros']:
@@ -388,7 +388,7 @@ def verify_castana():
         raise ValueError('Castaña: la serie mezcla productos, unidades o ámbitos.')
     if [r['año'] for r in series] != sorted({r['año'] for r in series}):
         raise ValueError('Castaña: la serie debe tener años únicos y ordenados.')
-    page = (ROOT / 'fichas/castana.html').read_text()
+    page = (ROOT / 'fichas/castana.html').read_text(encoding='utf-8')
     for section in ('lo-esencial', 'para-entender', 'datos-evidencia'):
         if not re.search(r'<section\b[^>]*\bid="' + section + '"', page):
             raise ValueError('Castaña: las profundidades deben ser secciones continuas en el HTML.')
@@ -410,12 +410,12 @@ def verify_castana():
 
 def verify_biblioteca():
     actualizar_biblioteca.check_generated()
-    model = json.loads((ROOT / 'datos/biblioteca/documentos.json').read_text())
+    model = json.loads((ROOT / 'datos/biblioteca/documentos.json').read_text(encoding='utf-8'))
     documents = model['documentos']
     if not documents or len({doc['id'] for doc in documents}) != len(documents):
         raise ValueError('Biblioteca: catálogo vacío o documentos duplicados.')
     date.fromisoformat(model['revision'])
-    originals = '\n'.join((ROOT / page).read_text() for page in PAGES if page != 'biblioteca.html')
+    originals = '\n'.join((ROOT / page).read_text(encoding='utf-8') for page in PAGES if page != 'biblioteca.html')
     for doc in documents:
         if any(not doc.get(key) for key in ('id', 'titulo', 'autor', 'tipo', 'tema', 'alcance', 'uso', 'url', 'contexto')):
             raise ValueError('Biblioteca: falta procedencia o contexto del documento.')
@@ -430,7 +430,7 @@ def verify_biblioteca():
             context_page = Page()
             if target is None or not target.is_file():
                 raise ValueError('Biblioteca: falta un contexto de la fuente compartida.')
-            context_page.feed(target.read_text())
+            context_page.feed(target.read_text(encoding='utf-8'))
             if fragment and fragment not in context_page.ids:
                 raise ValueError('Biblioteca: ancla inexistente en un contexto de la fuente compartida.')
         context = urlsplit(doc['contexto'])
@@ -438,7 +438,7 @@ def verify_biblioteca():
         if target is None or not target.is_file() or target.suffix != '.html':
             raise ValueError('Biblioteca: falta la página de contexto.')
         page = Page()
-        page.feed(target.read_text())
+        page.feed(target.read_text(encoding='utf-8'))
         if not context.fragment or context.fragment not in page.ids:
             raise ValueError('Biblioteca: el contexto no enlaza a una fuente existente.')
         if doc.get('pdf'):
@@ -458,7 +458,7 @@ def verify_biblioteca():
 
 def verify_territorio_educativo():
     """Comprueba integración y procedencia de las fichas y capas adicionales."""
-    html = (ROOT / 'territorio.html').read_text()
+    html = (ROOT / 'territorio.html').read_text(encoding='utf-8')
     page = AtlasPage()
     page.feed(html)
     modules = ('territorio-bosques', 'territorio-castanales', 'territorio-rios',
@@ -467,24 +467,24 @@ def verify_territorio_educativo():
         raise ValueError('Territorio: capítulos fuera de su página de lectura.')
     if page.map_hosts != [('datos/presentacion/mapa-base.svg', ('explora-madre-de-dios',))]:
         raise ValueError('Territorio: debe existir un único visor del mapa original.')
-    model = json.loads((ROOT / 'datos/territorio/lectura.json').read_text())
+    model = json.loads((ROOT / 'datos/territorio/lectura.json').read_text(encoding='utf-8'))
     date.fromisoformat(model['revision'])
     if 'type="application/json"' in html or 'territorio-retorno' not in html or 'role="tablist"' in html:
         raise ValueError('Territorio: carga bajo demanda, regreso al origen y control único de capas obligatorios.')
-    topics = json.loads((ROOT / 'datos/territorio/registros-visor.json').read_text())
+    topics = json.loads((ROOT / 'datos/territorio/registros-visor.json').read_text(encoding='utf-8'))
     river_ids = {id for id, topic in topics.items() if topic.get('mode') == 'rios'}
     if set(model['rios']) != river_ids:
         raise ValueError('Territorio: no asignar fichas a ríos sin trazado ni omitir los existentes.')
     for record in model['rios'].values():
         if any(not record.get(key) for key in ('importancia', 'ambientes', 'biodiversidad', 'anp', 'fuentes')) or not set(record['fuentes']).issubset(model['fuentes']):
             raise ValueError('Territorio: ficha sin explicación o fuente comprobable.')
-    coverage = json.loads((ROOT / 'datos/territorio/cobertura-categorias.json').read_text())
+    coverage = json.loads((ROOT / 'datos/territorio/cobertura-categorias.json').read_text(encoding='utf-8'))
     # El archivo de categorías conserva su esquema original.
     forest_ids = {item['id'] for item in coverage}
     selected_ids = re.findall(r'data-territorio-explorar="([^"]+)"', html)
     if not set(selected_ids).issubset(river_ids | forest_ids):
         raise ValueError('Territorio: acceso educativo a una geometría inexistente.')
-    metadata = json.loads((ROOT / 'datos/territorio/capas-adicionales-metadatos.json').read_text())
+    metadata = json.loads((ROOT / 'datos/territorio/capas-adicionales-metadatos.json').read_text(encoding='utf-8'))
     svg_file = ROOT / 'datos/territorio/capas-adicionales.svg'
     if metadata['sha256_svg'] != source_sha256(svg_file):
         raise ValueError('Territorio: los contornos no coinciden con sus metadatos.')
@@ -532,8 +532,8 @@ class FloraPage(Page):
 
 
 def verify_flora():
-    model = json.loads((ROOT / 'datos/flora/lectura.json').read_text())
-    html = (ROOT / 'flora.html').read_text()
+    model = json.loads((ROOT / 'datos/flora/lectura.json').read_text(encoding='utf-8'))
+    html = (ROOT / 'flora.html').read_text(encoding='utf-8')
     page = FloraPage()
     page.feed(html)
     modules = ('flora-productos-usos', 'flora-maderables', 'flora-no-maderables',
@@ -552,7 +552,7 @@ def verify_flora():
         if not item['alcance'] or not item['fuentes'] or not set(item['fuentes']).issubset(model['fuentes']):
             raise ValueError('Flora: recurso sin alcance o referencias.')
     sources = model['fuentes']
-    registry = json.loads((ROOT / 'datos/fuentes.json').read_text())
+    registry = json.loads((ROOT / 'datos/fuentes.json').read_text(encoding='utf-8'))
     documents = {doc['id']: doc for doc in registry['documentos']}
     if set(registry['flora']) != set(sources):
         raise ValueError('Flora: registro principal sin correspondencia completa con las fuentes del modelo.')
@@ -590,7 +590,7 @@ def verify():
     errors = []
     pages = {}
     for entry in PAGES:
-        html = (ROOT / entry).read_text()
+        html = (ROOT / entry).read_text(encoding='utf-8')
         page = Page()
         page.feed(html)
         pages[entry] = page
@@ -624,14 +624,14 @@ def verify():
         if re.search(r'^\s*(?:<<<<<<<|=======|>>>>>>>)', html, re.M):
             errors.append(f'{entry}: conflicto de Git sin resolver.')
     for entry in PAGES:
-        html = (ROOT / entry).read_text()
+        html = (ROOT / entry).read_text(encoding='utf-8')
         head = html.split('<head>', 1)[1].split('</head>', 1)[0]
         if html.count('gtag/js?') != 1 or "gtag('config', 'G-0KG7JC82NV');" not in head or 'GTM-' in head:
             errors.append(f'{entry}: Analytics debe tener una sola instalación con ID G-0KG7JC82NV dentro de head.')
     try:
         actualizar_assets.check_generated()
         actualizar_navegacion.check_generated()
-        registry = json.loads((ROOT / 'datos/fuentes.json').read_text())
+        registry = json.loads((ROOT / 'datos/fuentes.json').read_text(encoding='utf-8'))
         urls = [urlsplit(doc['url'])._replace(fragment='').geturl() for doc in registry['documentos']]
         if len(urls) != len(set(urls)):
             raise ValueError('Fuentes: documentos duplicados en el registro principal.')
@@ -650,11 +650,11 @@ def verify():
                     destination = pages.get(str(target.relative_to(ROOT)))
                     if destination is None:
                         destination = Page()
-                        destination.feed(target.read_text())
+                        destination.feed(target.read_text(encoding='utf-8'))
                     if fragment not in destination.ids:
                         errors.append(f'{entry}: enlace entre páginas roto: {reference}')
         files = published_files()
-        robots = (ROOT / 'robots.txt').read_text().splitlines()
+        robots = (ROOT / 'robots.txt').read_text(encoding='utf-8').splitlines()
         if any(line not in robots for line in ('User-agent: *', 'Allow: /', 'Sitemap: ' + ORIGIN + '/sitemap.xml')):
             errors.append('robots.txt: faltan las instrucciones públicas o el sitemap.')
         sitemap = ET.parse(ROOT / 'sitemap.xml').getroot()
@@ -674,7 +674,7 @@ def verify():
             if reference.startswith('#') and reference[1:] not in ids:
                 errors.append(f'SVG: referencia inexistente: {reference}')
         for path in files:
-            if path.suffix == '.css' and re.search(r'font-size:\s*(?:[0-9]|1[01])px', path.read_text()):
+            if path.suffix == '.css' and re.search(r'font-size:\s*(?:[0-9]|1[01])px', path.read_text(encoding='utf-8')):
                 errors.append(f'{path.relative_to(ROOT)}: tamaño de letra menor de 12 px.')
     except (ValueError, KeyError, InvalidOperation, ET.ParseError) as error:
         errors.append(str(error))
