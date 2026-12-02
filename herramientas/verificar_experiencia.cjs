@@ -104,6 +104,7 @@ const assertBusqueda = async (page, searchTrigger) => {
   await page.keyboard.press('Escape');
   await dialog.waitFor({ state: 'hidden' });
   assert.equal(await searchTrigger.getAttribute('aria-expanded'), 'false');
+  assert.equal(await page.locator('#eco-search-dialog button').count(), 0);
 
   await searchTrigger.click();
   await dialog.getByRole('button', { name: 'Especies', exact: true }).click();

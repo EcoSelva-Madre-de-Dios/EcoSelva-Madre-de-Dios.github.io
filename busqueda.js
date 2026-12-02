@@ -71,9 +71,7 @@
         return el;
     };
 
-    function iniciarBusqueda() {
-        const trigger = document.querySelector('.eco-search-trigger');
-        if (!trigger || !window.ecoDialog) return;
+    function prepararBusqueda(trigger, dialog) {
         const base = new URL('/', location.href);
         const registros = new Map();
         const agregar = ({ title, href, detalle, keywords, tipo }) => {
@@ -130,10 +128,6 @@
         const shortcut = trigger.querySelector('kbd');
         if (shortcut && /Mac|iPhone|iPad/i.test(navigator.platform || navigator.userAgent)) shortcut.textContent = '⌘ K';
 
-        const dialog = document.createElement('dialog');
-        dialog.id = 'eco-search-dialog';
-        dialog.className = 'eco-search-dialog';
-        dialog.setAttribute('aria-labelledby', 'eco-search-title');
         dialog.innerHTML =
             '<div class="eco-search-shell">' +
                 '<header class="eco-search-head"><div><span>EcoSelva</span><h2 id="eco-search-title">Buscar en el sitio</h2></div>' +
@@ -156,8 +150,7 @@
                 '<footer class="eco-search-keys" aria-hidden="true"><span><kbd>↑</kbd> <kbd>↓</kbd> Navegar</span>' +
                     '<span><kbd>Enter</kbd> Abrir</span><span><kbd>Esc</kbd> Cerrar</span></footer>' +
             '</div>';
-        document.body.append(dialog);
-
+        const shell = dialog.firstElementChild;
         const input = dialog.querySelector('input');
         const clear = dialog.querySelector('.eco-search-clear');
         const filters = [...dialog.querySelectorAll('[data-tipo]')];
@@ -310,7 +303,11 @@
             input.value = '';
             tipo = 'todo';
             filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.tipo === tipo)));
-            if (!window.ecoDialog.open(dialog, origin)) return;
+            dialog.append(shell);
+            if (!window.ecoDialog.open(dialog, origin)) {
+                shell.remove();
+                return;
+            }
             ajustarAltura();
             trigger.setAttribute('aria-expanded', 'true');
             actualizar();
@@ -322,10 +319,10 @@
                 trigger.setAttribute('aria-expanded', 'false');
                 input.setAttribute('aria-expanded', 'false');
                 input.removeAttribute('aria-activedescendant');
+                shell.remove();
             }
         });
 
-        trigger.addEventListener('click', () => abrir(trigger));
         input.addEventListener('input', actualizar);
         clear.addEventListener('click', () => {
             input.value = '';
@@ -377,13 +374,28 @@
             event.preventDefault();
             window.ecoDialog.close(dialog);
         });
+        return abrir;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const trigger = document.querySelector('.eco-search-trigger');
+        if (!trigger || !window.ecoDialog) return;
+        const dialog = document.createElement('dialog');
+        dialog.id = 'eco-search-dialog';
+        dialog.className = 'eco-search-dialog';
+        dialog.setAttribute('aria-labelledby', 'eco-search-title');
+        document.body.append(dialog);
+        let abrir;
+        const activar = origin => {
+            abrir ??= prepararBusqueda(trigger, dialog);
+            abrir(origin);
+        };
+        trigger.addEventListener('click', () => activar(trigger));
         document.addEventListener('keydown', event => {
             if (event.defaultPrevented || event.isComposing || (!event.ctrlKey && !event.metaKey) || event.altKey || event.key.toLowerCase() !== 'k') return;
             if (document.querySelector('dialog[open]:not(.eco-search-dialog)')) return;
             event.preventDefault();
-            abrir(document.activeElement === document.body ? trigger : document.activeElement);
+            activar(document.activeElement === document.body ? trigger : document.activeElement);
         });
-    }
-
-    document.addEventListener('DOMContentLoaded', iniciarBusqueda);
+    });
 })();
