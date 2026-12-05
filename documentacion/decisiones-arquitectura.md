@@ -24,8 +24,16 @@ La fotografía del río Tambopata de Andreas König se usa en Inicio para ubicar
 
 ## Fase 01 · Arquitectura temática y destinos
 
-**Aplicada localmente, en revisión.** El punto de restauración de la Fase 00.2 es `9d29b0f269a01ab4ebe476d0cf97812ad439c02e`. Se adoptó una navegación compartida de seis accesos, con Inicio en el logotipo, Sobre EcoSelva como enlace secundario y buscador global. Los nombres breves Atlas, Conservación y Ciencia corresponden a sus categorías completas en la [arquitectura propuesta](arquitectura-informacion-v2.md).
+**Aprobada para desarrollo local.** El punto de restauración de la Fase 00.2 es `9d29b0f269a01ab4ebe476d0cf97812ad439c02e`. Se adoptó una navegación compartida de seis accesos, con Inicio en el logotipo, Sobre EcoSelva como enlace secundario y buscador global. La arquitectura aprobada quedó registrada en `47e7ec236403471a06577b162380c25268ac1f6d`. Los nombres breves Atlas, Conservación y Ciencia corresponden a sus categorías completas en la [arquitectura de información](arquitectura-informacion-v2.md).
 
 Se conservaron las nueve canónicas, los 86 puentes, los fragmentos recuperados y los enlaces parametrizados de fauna. Una pieza conserva su URL y ubicación principal; los accesos desde otras categorías enlazan ese mismo contenido. Atlas regional y visor de Áreas protegidas mantienen sus ámbitos. Aprende reúne materiales existentes mediante enlaces directos, y los futuros centros temáticos, fichas territoriales y recursos docentes se documentan como desarrollos posteriores.
 
 El menú usa controles HTML nativos para abrir los destinos sin JavaScript. La mejora progresiva organiza foco, estado activo y cierre mediante Escape. El generador de navegación mantiene la cabecera y los pies compartidos; la paleta, los tokens, los modelos de datos y la tecnología del portal son los de la línea base.
+
+## Fase 02 · Dirección artística y prototipos
+
+**Propuesta para revisión.** Se recomienda una cabecera editorial clara, una superficie de papel, titulares serif y fotografías documentales sin una capa general de oscurecimiento. La galería también muestra la cabecera verde profunda. La comparación tipográfica usa sustitutos locales hasta disponer de Source Serif 4, Inter y Manrope para una comprobación en igualdad de condiciones.
+
+La galería, sus estilos y su comportamiento viven bajo `documentacion/prototipos-fase-02/`. La Fase 02 conserva la navegación aprobada y reutiliza los scripts del menú y el buscador para probar los estados. El cierre del aviso guarda su preferencia en una clave propia de la galería. El flujo de publicación toma recursos desde las entradas del portal y excluye la galería y los resultados de prueba.
+
+La elección de fuente, la composición de marca, la variante de cabecera, los tokens y el aviso requieren revisión antes de su aplicación global. La documentación preserva separadamente los criterios científicos de los visores. [Dirección artística](direccion-artistica-v2.md) · [Sistema visual](sistema-diseno-v2.md) · [Componentes](componentes-visuales-v2.md)
