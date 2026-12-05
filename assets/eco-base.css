@@ -3120,6 +3120,7 @@ h4,
 .selva-investigaciones-editorial { margin: 18px auto 0; color: rgba(255,255,255,.88); font-family: var(--font-heading); font-size: var(--text-body); line-height: 1.5; }
 #investigaciones .selva-proximamente { max-width: 680px; margin-top: 18px; color: rgba(255,255,255,.78); font-size: var(--text-note); line-height: 1.8; }
 .selva-investigaciones-etiqueta { display: inline-block; margin-top: var(--space-4); padding: 7px 13px; border: 1px solid rgba(255,255,255,.25); border-radius: 6px; color: var(--sand); font-size: var(--text-credit); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.selva-investigaciones-pausa { display: flex; width: fit-content; min-height: 44px; margin: var(--space-2) auto 0; }
 @media (max-width: 1024px) { #investigaciones { min-height: 390px; padding-block: 40px; } }
 @media (max-width: 640px) { #investigaciones { min-height: 360px; padding-block: 36px; } .selva-investigaciones-contenido { width: calc(100% - 36px); } #investigaciones .selva-proximamente { font-size: var(--text-credit); line-height: 1.65; } .selva-investigaciones-editorial { margin-top: 14px; } .selva-investigaciones-etiqueta { margin-top: 18px; } }
 @media (prefers-reduced-motion: reduce) { #investigaciones .selva-investigaciones-video { opacity: 0; transition: none; } }

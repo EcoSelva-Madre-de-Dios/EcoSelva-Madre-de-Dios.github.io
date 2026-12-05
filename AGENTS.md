@@ -1,0 +1,16 @@
+# Instrucciones para trabajar en EcoSelva
+
+## Propósito y criterios editoriales
+
+- Mantén EcoSelva Madre de Dios como portal independiente de educación ambiental, divulgación científica y conocimiento regional. Preserva su identidad amazónica y el lema «Educar para preservar».
+- Conserva datos, explicaciones y referencias científicas. Cita fuentes verificables y distingue observaciones documentadas, estimaciones, interpretaciones y ejemplos. Nunca inventes cifras, fuentes o créditos.
+- Mantén rutas públicas y enlaces históricos, incluidos los fragmentos, las fichas y los puentes. Actualiza el [inventario de rutas](documentacion/inventario-rutas.md) cuando se acuerde un destino distinto.
+- Conserva créditos, licencias, procedencia, fecha, ámbito y límites de las imágenes y de los datos. Identifica las ilustraciones conceptuales. Aplica los criterios de los controles de [Historia](documentacion/control-historia.md) y [Áreas protegidas](documentacion/control-areas-protegidas.md) para información sobre pueblos indígenas en aislamiento.
+- Preserva geometrías, propiedades, orden, identificadores, CRS, metadatos y vínculos de los visores. Registra cualquier corrección de un dato con la evidencia y la decisión que la respalda. Consulta el [inventario cartográfico](documentacion/inventario-cartografico.md) y el [control de datos de ubicación](documentacion/control-datos-conoce.md).
+
+## Fuentes y derivados
+
+- Modifica CSS y JS fuente antes de regenerar los paquetes de `assets/`. Mantén el registro bibliográfico en `datos/fuentes.json` y los modelos de Flora y Castaña bajo `datos/`. Regenera las secciones de HTML, el catálogo JSON, las descargas y los paquetes a partir de sus fuentes.
+- Mantén el encabezado y el pie compartidos desde `herramientas/actualizar_navegacion.py`. Genera y verifica en UTF-8. Consulta [ACTUALIZAR-GITHUB.md](ACTUALIZAR-GITHUB.md) para el flujo y sus comandos.
+- Mantén el diseño adaptable, teclado, foco, contraste y alternativas de lectura. Consulta los controles de [diseño adaptable](documentacion/control-diseno-responsive.md), [interacciones](documentacion/control-interacciones.md), [lectura](documentacion/control-lectura-clara.md) e [imágenes](documentacion/auditoria-imagenes.md).
+- Prefiere cambios pequeños y verificables, con soluciones mantenibles y pocas dependencias. Ejecuta las pruebas pertinentes, comprueba el artefacto local y documenta las limitaciones. Solicita autorización expresa del propietario para publicar. Registra las decisiones transversales en [Decisiones de arquitectura](documentacion/decisiones-arquitectura.md).

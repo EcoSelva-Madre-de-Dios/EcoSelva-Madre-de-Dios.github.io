@@ -81,7 +81,7 @@ self.addEventListener('fetch', event => {
         if (response.ok) await cache.put(request, response.clone());
         return response;
       } catch {
-        return (await matchIgnoringVersion(request)) || (await caches.match('/index.html')) || new Response(
+        return (await caches.match(request)) || (await matchIgnoringVersion(request)) || (await caches.match('/index.html')) || new Response(
           '<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>EcoSelva sin conexión</title><body style="font-family:system-ui;padding:2rem;max-width:42rem;margin:auto"><h1>EcoSelva sin conexión</h1><p>Esta página todavía no fue almacenada en este dispositivo. Vuelve a conectarte una vez para guardarla automáticamente.</p><p><a href="/">Ir al inicio guardado</a></p></body></html>',
           { headers: { 'Content-Type': 'text/html; charset=utf-8' } }
         );

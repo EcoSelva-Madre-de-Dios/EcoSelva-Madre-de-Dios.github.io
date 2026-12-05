@@ -1,41 +1,8 @@
 /* Visor y lectura de Territorio: conserva los datos cartográficos originales. */
-const redirectLegacyTerritoryHash = () => {
-    const legacyDestination = new Map([
-        ["#territorio-conexiones", "territorio.html#territorio-humedales"],
-        ["#territorio-conexiones-titulo", "territorio.html#territorio-humedales"],
-        ["#territorio-beneficios", "territorio.html#territorio-humedales"],
-        ["#territorio-beneficios-titulo", "territorio.html#territorio-humedales"],
-        ["#territorio-cambios", "ambiente.html#presiones"],
-        ["#territorio-cambios-titulo", "ambiente.html#presiones"],
-        ["#territorio-ciencia", "ambiente.html#monitoreo"],
-        ["#territorio-ciencia-titulo", "ambiente.html#monitoreo"],
-        ["#territorio-actividades", "index.html#investigaciones"],
-        ["#territorio-actividades-titulo", "index.html#investigaciones"],
-        ["#territorio-funcion-bosque", "territorio.html#territorio-bosques"],
-        ["#territorio-funcion-rio", "territorio.html#territorio-rios"],
-        ["#territorio-funcion-humedal", "territorio.html#territorio-humedales"],
-        ["#territorio-fuente-cincia", "ambiente.html#fuente-cincia"],
-        ["#territorio-fuente-mercurio", "ambiente.html#fuente-mercurio"],
-        ["#territorio-fuente-incendios", "ambiente.html#fuente-incendios"],
-        ["#territorio-fuente-geobosques", "ambiente.html#fuente-geobosques"],
-        ["#territorio-fuente-satelites", "ambiente.html#fuente-satelites"],
-        ["#conoce-geografia", "territorio.html#territorio-rios"],
-        ["#conoce-personas", "historia.html#territorio"],
-        ["#conoce-fuentes-geografia", "fuentes-metodologia.html#metodologia-conoce"],
-        ["#conoce-fuentes-personas", "historia.html#fuentes"]
-    ]).get(location.hash);
-    if (legacyDestination) {
-        location.replace(legacyDestination);
-        return true;
-    }
-    return false;
-};
-window.addEventListener("hashchange", redirectLegacyTerritoryHash);
 document.addEventListener("DOMContentLoaded", () => {
-    if (redirectLegacyTerritoryHash()) return;
     const revealReference = () => {
         let target; try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch { return; }
-        if (!target) return;
+        if (!target || target.matches(".eco-legacy-bridge")) return;
         let ancestor = target;
         while (ancestor) { if (ancestor.localName === "details") ancestor.open = true; ancestor = ancestor.parentElement; }
         requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
@@ -345,28 +312,90 @@ document.addEventListener("DOMContentLoaded", () => {
                 const labels = { provincias: "Provincia · límite de referencia", distritos: "Distrito · límite de referencia", bosques: "Cobertura vegetal · categoría oficial", rios: "Río · trazado cartográfico", humedales: (topic.waterType || "Humedal") + " · MasaAgua", anp: topic.category + " · SERNANP" };
                 const type = node("span", "selva-territorio-tipo-ficha", labels[topic.mode]); const heading = node("h3", "", topic.name); const text = node("p", "", topic.text);
                 const details = node("dl", "selva-territorio-metadatos"); compactMetadata(topic, education).forEach(([label, value]) => details.append(node("dt", "", label), node("dd", "", value)));
-                const back = node("button", "selva-territorio-ficha-volver", "← Volver a la lista"); back.type = "button"; back.addEventListener("click", () => { clearSelection(); options.querySelector("input,button,select")?.focus({preventScroll: true}); });
+                const back = node("button", "selva-territorio-ficha-volver", "← Volver a la lista"); back.type = "button"; back.addEventListener("click", () => {
+                    clearSelection();
+                    const record = [...options.querySelectorAll("[data-territorio-tema]")].find(button => button.dataset.territorioTema === key);
+                    (record || options.querySelector(".territorio-busqueda"))?.focus({ preventScroll: true });
+                });
+                heading.tabIndex = -1;
                 card.replaceChildren(back, type, heading, text, details); appendLearning(key, card);
                 if (topic.source) { const link = node("a", "selva-territorio-registro-abrir", topic.reference + " →"); link.href = topic.source; card.append(link); }
             };
-            const clearSelection = () => { selectedKey = null; tooltip.hidden = true; filterForest(null); updateFeatures(); buildOptions(); showCard(null); updateLegend(); updateMapLabels(); };
-            const select = (key, interact = true) => {
-                if (!topics[key]) return; const mode = topics[key].mode; if (!isEnabled(mode)) activateMode(mode); if (activeMode !== mode) setMode(mode); selectedKey = key;
-                helper.hidden = true;
-                if (mode === "bosques") filterForest(key); updateFeatures(); buildOptions(); showCard(key); updateLegend(); updateMapLabels(); tooltip.hidden = true;
-                const feature = features.find(item => item.dataset.mapaFeature === key); if (feature && interact && mode !== "bosques") zoomFeature(feature);
+            const updateOptionsSelection = () => {
+                options.querySelectorAll("[data-territorio-tema]").forEach(button => {
+                    button.setAttribute("aria-pressed", String(button.dataset.territorioTema === selectedKey));
+                });
             };
-            const searchableList = (mode, keys) => {
-                const searchLabel = node("label", "territorio-busqueda-label", "Buscar en " + modes[mode].name.toLowerCase()); const search = node("input", "territorio-busqueda"); search.type = "search"; search.placeholder = "Escribe un nombre"; searchLabel.append(search); options.append(searchLabel);
-                const count = node("p", "territorio-resultados", keys.length + " registros disponibles"); const list = node("div", "territorio-lista-registros"); options.append(count, list);
+            const clearSelection = () => {
+                selectedKey = null;
+                tooltip.hidden = true;
+                filterForest(null);
+                updateFeatures();
+                updateOptionsSelection();
+                showCard(null);
+                updateLegend();
+                updateMapLabels();
+            };
+            const select = (key, interact = true) => {
+                if (!topics[key]) return;
+                const focusWasInPanel = options.contains(document.activeElement) || card.contains(document.activeElement);
+                const mode = topics[key].mode;
+                if (!isEnabled(mode)) activateMode(mode);
+                if (activeMode !== mode) setMode(mode);
+                selectedKey = key;
+                helper.hidden = true;
+                if (mode === "bosques") filterForest(key);
+                updateFeatures();
+                updateOptionsSelection();
+                showCard(key);
+                updateLegend();
+                updateMapLabels();
+                tooltip.hidden = true;
+                if (focusWasInPanel) card.querySelector("h3")?.focus({ preventScroll: true });
+                const feature = features.find(item => item.dataset.mapaFeature === key);
+                if (feature && interact && mode !== "bosques") zoomFeature(feature);
+            };
+            const searchableList = (mode, keys, initialQuery) => {
+                const searchLabel = node("label", "territorio-busqueda-label", "Buscar en " + modes[mode].name.toLowerCase()); const search = node("input", "territorio-busqueda"); search.type = "search"; search.value = initialQuery; search.placeholder = "Escribe un nombre"; searchLabel.append(search); options.append(searchLabel);
+                const count = node("p", "territorio-resultados", keys.length + " registros disponibles"); count.setAttribute("role", "status"); const list = node("div", "territorio-lista-registros"); options.append(count, list);
                 const render = () => { const query = search.value.trim().normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); const filtered = keys.filter(key => topics[key].name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().includes(query)); count.textContent = filtered.length + (filtered.length === 1 ? " registro disponible" : " registros disponibles"); list.replaceChildren(); filtered.forEach(key => { const button = node("button", "selva-territorio-acceso"); button.type = "button"; button.dataset.territorioTema = key; button.setAttribute("aria-pressed", String(selectedKey === key)); const badge = mode === "bosques" ? node("i", "selva-territorio-color") : icon(mode === "anp" ? "conservacion" : mode === "humedales" ? (topics[key].waterType === "Laguna" ? "laguna" : "pantano") : modes[mode].icon); if (mode === "bosques") badge.style.backgroundColor = forestColors[key]; const content = node("span", ""); content.append(node("strong", "", topics[key].name)); const secondary = mode === "anp" ? topics[key].category : mode === "distritos" ? topics[key].metadata.find(item => item[0] === "Provincia")?.[1] : mode === "bosques" ? topics[key].micro : mode === "humedales" ? topics[key].waterType : "Seleccionar y ampliar"; content.append(node("small", "", secondary)); button.append(badge, content); button.addEventListener("click", () => select(key)); button.addEventListener("pointerenter", event => highlight(key, event)); button.addEventListener("pointerleave", () => highlight(null)); button.addEventListener("focus", () => highlight(key)); button.addEventListener("blur", () => highlight(null)); list.append(button); }); };
                 search.addEventListener("input", render); render();
             };
-            const buildOptions = () => {
-                options.replaceChildren(); if (!activeMode) return;
-                if (activeMode === "anp") { const filters = node("div", "territorio-filtros-anp"); filters.setAttribute("role", "group"); filters.setAttribute("aria-label", "Filtrar áreas por categoría"); [["todos", "Todas"], ["Parque Nacional", "Parques"], ["Reserva Nacional", "Reserva nacional"], ["Reserva Comunal", "Reservas comunales"]].forEach(([value, label]) => { const button = node("button", "", label); button.type = "button"; button.setAttribute("aria-pressed", String(activeFilters.anp === value)); button.addEventListener("click", () => { activeFilters.anp = value; if (selectedKey && !visibleKeys("anp").includes(selectedKey)) selectedKey = null; updateFeatures(); buildOptions(); showCard(selectedKey); updateMapLabels(); }); filters.append(button); }); options.append(filters); }
-                if (activeMode === "humedales") { const filters = node("div", "selva-territorio-filtros-agua"); filters.setAttribute("role", "group"); filters.setAttribute("aria-label", "Filtrar humedales por tipo registrado"); [["todos", "Todos", "humedales"], ["Laguna", "Lagunas", "laguna"], ["Pantano", "Pantanos", "pantano"]].forEach(([value, label, glyph]) => { const button = node("button", ""); button.type = "button"; button.setAttribute("aria-pressed", String(activeFilters.humedales === value)); button.append(icon(glyph), node("span", "", label)); button.addEventListener("click", () => { activeFilters.humedales = value; if (selectedKey && !visibleKeys("humedales").includes(selectedKey)) selectedKey = null; updateFeatures(); buildOptions(); showCard(selectedKey); updateMapLabels(); }); filters.append(button); }); options.append(filters); }
-                searchableList(activeMode, visibleKeys(activeMode));
+            const buildOptions = (query = "") => {
+                options.replaceChildren();
+                if (!activeMode) return;
+                const mode = activeMode;
+                const categories = mode === "anp" ? [
+                    ["todos", "Todas"], ["Parque Nacional", "Parques"], ["Reserva Nacional", "Reserva nacional"], ["Reserva Comunal", "Reservas comunales"]
+                ] : mode === "humedales" ? [
+                    ["todos", "Todos", "humedales"], ["Laguna", "Lagunas", "laguna"], ["Pantano", "Pantanos", "pantano"]
+                ] : null;
+                if (categories) {
+                    const filters = node("div", mode === "anp" ? "territorio-filtros-anp" : "selva-territorio-filtros-agua");
+                    filters.setAttribute("role", "group");
+                    filters.setAttribute("aria-label", mode === "anp" ? "Filtrar áreas por categoría" : "Filtrar humedales por tipo registrado");
+                    categories.forEach(([value, label, glyph]) => {
+                        const button = node("button", "");
+                        button.type = "button";
+                        if (glyph) button.append(icon(glyph));
+                        button.append(node("span", "", label));
+                        button.setAttribute("aria-pressed", String(activeFilters[mode] === value));
+                        button.addEventListener("click", () => {
+                            const search = options.querySelector(".territorio-busqueda");
+                            const currentQuery = search.value;
+                            activeFilters[mode] = value;
+                            if (selectedKey && !visibleKeys(mode).includes(selectedKey)) selectedKey = null;
+                            updateFeatures();
+                            buildOptions(currentQuery);
+                            options.querySelector('button[aria-pressed="true"]')?.focus({ preventScroll: true });
+                            showCard(selectedKey);
+                            updateMapLabels();
+                        });
+                        filters.append(button);
+                    });
+                    options.append(filters);
+                }
+                searchableList(mode, visibleKeys(mode), query);
             };
             const setMode = mode => {
                 activeMode = mode; selectedKey = null; tooltip.hidden = true; filterForest(null); territory.dataset.territorioActivo = mode; setView([0, 0, 600, 510], false);
@@ -540,18 +569,8 @@ document.addEventListener("DOMContentLoaded", () => {
         if (reading && index) {
             reading.classList.add("is-enhanced");
 
-            const activity = reading.querySelector(".territorio-practica");
-            const oldActivityAnchor = document.getElementById("territorio-actividades");
-            let activityPanel = null;
-            if (activity) {
-                activityPanel = document.createElement("div");
-                activityPanel.className = "territorio-capitulo territorio-actividades-panel";
-                activityPanel.id = "territorio-actividades";
-                activityPanel.setAttribute("aria-labelledby", "territorio-actividades-titulo");
-                oldActivityAnchor?.remove();
-                reading.querySelector("#territorio-metodologia")?.before(activityPanel);
-                activityPanel.append(activity);
-            }
+            const activityPanel = reading.querySelector("#territorio-actividades");
+            let revealActivityStep;
 
             const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
             const makeInteractiveDeck = (grid, name) => {
@@ -761,10 +780,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 buttons.forEach((button, buttonIndex) => button.addEventListener("click", () => selectStep(buttonIndex)));
                 previous.addEventListener("click", () => selectStep(Math.max(0, currentStep - 1), true));
                 next.addEventListener("click", () => selectStep(Math.min(steps.length - 1, currentStep + 1), true));
+                revealActivityStep = target => {
+                    const selected = steps.indexOf(target.closest(".territorio-actividad"));
+                    if (selected >= 0) selectStep(selected);
+                };
                 selectStep(0);
             }
 
-            const panelIds = ["territorio-bosques", "territorio-rios", "territorio-humedales", "territorio-metodologia"];
+            const panelIds = ["territorio-bosques", "territorio-rios", "territorio-humedales", "territorio-actividades", "territorio-metodologia"];
             const panels = panelIds.map(id => document.getElementById(id)).filter(Boolean);
             const tabs = [...index.querySelectorAll('a[href^="#territorio-"]')].filter(link => panelIds.includes(link.hash.slice(1)));
             const shell = document.createElement("div");
@@ -837,6 +860,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 const selected = panels.indexOf(targetPanel);
                 if (selected < 0) return false;
                 activatePanel(selected, { updateUrl: false, animate });
+                if (targetPanel === activityPanel) revealActivityStep?.(target);
                 return true;
             };
             reading.addEventListener("click", event => {

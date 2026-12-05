@@ -4,7 +4,7 @@ const { default: AxeBuilder } = require('@axe-core/playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const base = process.argv[2] || 'http://127.0.0.1:8765/';
-const pages = ['index.html', 'flora.html', 'territorio.html', 'biblioteca.html', 'historia.html', 'areas-protegidas.html', 'fichas/castana.html', 'fuentes-metodologia.html'];
+const pages = ['index.html', 'flora.html', 'territorio.html', 'ambiente.html', 'biblioteca.html', 'historia.html', 'areas-protegidas.html', 'fichas/castana.html', 'fuentes-metodologia.html'];
 const results = [];
 async function accessible(page, selector) {
     let builder = new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']);
@@ -137,6 +137,19 @@ async function accessible(page, selector) {
             const checked = await page.locator(selector).evaluateAll(inputs => inputs.filter(input => input.checked).length);
             assert.equal(checked, 0, 'El visor debe iniciar sin capas activas');
         }
+        await page.locator('[data-territorio-capa="rios"]').check();
+        const atlasSearch = page.locator('.territorio-busqueda');
+        await atlasSearch.fill('Tambopata');
+        const tambopata = page.locator('.territorio-lista-registros').getByRole('button', { name: /Río Tambopata/ });
+        assert.equal(await page.locator('.territorio-lista-registros button').count(), 1);
+        await tambopata.press('Enter');
+        const riverHeading = page.locator('.selva-territorio-ficha h3');
+        assert.equal(await riverHeading.innerText(), 'Río Tambopata');
+        assert(await riverHeading.evaluate(element => element === document.activeElement), 'La ficha debe recibir el foco');
+        assert.equal(await atlasSearch.inputValue(), 'Tambopata');
+        await page.getByRole('button', { name: /Volver a la lista/ }).click();
+        assert(await tambopata.evaluate(element => element === document.activeElement), 'El foco debe regresar al resultado');
+        assert.equal(await atlasSearch.inputValue(), 'Tambopata');
         for (const mode of ['rios', 'bosques', 'humedales']) {
             await page.locator(`[data-territorio-capa="${mode}"]`).check();
             assert.equal(await page.locator('.selva-territorio-layout').getAttribute('data-territorio-activo'), mode);
@@ -160,8 +173,10 @@ async function accessible(page, selector) {
         assert.equal(await page.locator('[data-territorio-overlay="anp"]:visible').count(), 0);
         assert.equal(await page.locator('[data-territorio-capa]:checked,[data-territorio-overlay-toggle]:checked').count(), 0);
         const territoryTabs = page.locator('.territorio-selector-shell .territorio-indice [role="tab"]');
-        assert.equal(await territoryTabs.count(), 4, 'Territorio debe ofrecer cuatro temas vinculados con las capas');
-        assert.equal(await page.locator('#territorio-conexiones,#territorio-cambios,#territorio-ciencia,#territorio-actividades').count(), 0, 'Territorio no debe repetir Ambiente, Ciencia ni actividades');
+        assert.equal(await territoryTabs.count(), 5, 'Territorio debe ofrecer las cuatro lecturas y la práctica');
+        for (const [id, url] of [['territorio-cambios', 'ambiente.html#presiones'], ['territorio-ciencia', 'ambiente.html#monitoreo']]) {
+            assert.equal(await page.locator('#' + id).getAttribute('href'), url, 'Ambiente debe conservar el destino propio');
+        }
         assert.equal(await page.locator('.territorio-selector-shell .territorio-indice [aria-selected="true"]').count(), 1);
         assert.equal(await page.locator('.territorio-aula > .territorio-capitulo:visible').count(), 1);
         await page.getByRole('tab', { name: 'Bosques', exact: true }).click();
@@ -179,7 +194,21 @@ async function accessible(page, selector) {
             await page.getByRole('tab', { name: 'Datos y fuentes', exact: true }).click();
             assert(await page.locator('#territorio-metodologia').isVisible());
             assert.equal(await page.locator('#territorio-metodologia .territorio-method-links a').count(), 4);
-            assert.equal(await page.locator('#territorio-metodologia .territorio-contexto-grid').count(), 0, 'Datos y fuentes no debe repetir geografía ni personas');
+            assert.equal(await page.locator('#territorio-metodologia .territorio-contexto-grid').count(), 0, 'Datos y fuentes debe mantener su alcance cartográfico');
+            await page.goto(new URL('index.html#territorio-actividades', base).href);
+            await page.waitForURL('**/territorio.html#territorio-actividades');
+            assert(await page.getByRole('heading', { name: 'Practica cómo leer un paisaje' }).isVisible());
+            await page.locator('[data-territorio-respuesta="rio"]').click();
+            assert.match(await page.locator('[data-territorio-quiz] [role="status"]').innerText(), /Correcto/);
+            await page.goto(new URL('territorio.html#territorio-funcion-rio', base).href);
+            assert(await page.locator('#territorio-funcion-rio').isVisible());
+            for (const [group, value] of [['bosque', 'carbono'], ['rio', 'agua'], ['humedal', 'regulacion']]) {
+                await page.locator('#territorio-funcion-' + group).selectOption(value);
+            }
+            await page.getByRole('button', { name: 'Comprobar relaciones' }).click();
+            assert.match(await page.locator('[data-territorio-relaciona] [role="status"]').innerText(), /Correcto/);
+            await page.getByRole('button', { name: /Siguiente/ }).click();
+            assert(await page.getByRole('heading', { name: 'Comprueba antes de concluir' }).isVisible());
             await page.goto(new URL('territorio.html#territorio-ciencia', base).href);
             await page.waitForURL('**/ambiente.html#monitoreo');
         }
@@ -207,7 +236,7 @@ async function accessible(page, selector) {
         assert(await page.locator('[data-eco-document="doc-osinfor"]').evaluate(e => document.activeElement === e));
         assert.equal(errors.length, 0, errors.join('\n'));
         results.push({ width, pages: pages.length, fauna: 4, flora: 5, humedales: 174, provincias: 3, distritos: 11, anp: 6, retorno: true });
-        console.log('Correcto: ocho páginas y recorridos a ' + width + ' px.');
+        console.log('Correcto: nueve páginas y recorridos a ' + width + ' px.');
         await context.close();
     }
     const delayed = await browser.newContext({ viewport: { width: 390, height: 920 }, reducedMotion: 'reduce' });
@@ -245,9 +274,19 @@ async function accessible(page, selector) {
     for (const file of ['index.html', 'flora.html', 'territorio.html']) {
         await page.goto(new URL(file, base).href);
         assert(await page.locator('main').isVisible());
+        if (file === 'index.html') assert(await page.getByRole('heading', { name: 'Cifras de fauna citadas por CEPLAN' }).isVisible());
         if (file === 'flora.html') assert.equal(await page.locator('[data-flora-caso]:visible').count(), 5);
         if (file === 'territorio.html') assert(await page.getByRole('link', { name: 'Ver el mapa', exact: true }).isVisible());
     }
+    await page.goto(new URL('territorio.html#territorio-actividades', base).href);
+    assert.equal(await page.locator('#territorio-actividades .territorio-actividad:visible').count(), 3);
+    const answer = page.locator('[data-territorio-quiz] noscript p');
+    assert(await answer.isVisible());
+    assert.match(await answer.innerText(), /^Respuesta: un río/);
+    const link = page.locator('#territorio-ciencia');
+    await page.goto(new URL('territorio.html#territorio-ciencia', base).href);
+    assert(await link.isVisible());
+    assert.equal(await link.getAttribute('href'), 'ambiente.html#monitoreo');
     await noJS.close();
     await browser.close();
     if (process.env.ECOSELVA_QA_RESULT) fs.writeFileSync(process.env.ECOSELVA_QA_RESULT, JSON.stringify(results, null, 2));

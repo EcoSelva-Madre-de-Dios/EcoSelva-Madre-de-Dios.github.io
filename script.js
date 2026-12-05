@@ -8,14 +8,19 @@ document.addEventListener("DOMContentLoaded", () => {
     const researchVideo = document.querySelector(".selva-investigaciones-video");
     if (researchVideo) {
         const section = researchVideo.closest("#investigaciones");
+        const toggle = section.querySelector("[data-investigaciones-video-toggle]");
         const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
         const connection = navigator.connection;
         let inView = false;
         let loaded = false;
+        let pausedByReader = false;
         let attempt = 0;
+        const motionAllowed = () => !reducedMotion.matches && !connection?.saveData && !["slow-2g", "2g"].includes(connection?.effectiveType);
         const updateVideo = () => {
             const token = ++attempt;
-            const allowed = inView && !document.hidden && !reducedMotion.matches && !connection?.saveData && !["slow-2g", "2g"].includes(connection?.effectiveType);
+            toggle.hidden = !motionAllowed();
+            toggle.textContent = pausedByReader ? "Reproducir vídeo de fondo" : "Pausar vídeo de fondo";
+            const allowed = inView && !document.hidden && !pausedByReader && motionAllowed();
             if (!allowed) {
                 researchVideo.pause();
                 section.classList.remove("is-video-playing");
@@ -29,12 +34,16 @@ document.addEventListener("DOMContentLoaded", () => {
             }
             researchVideo.play().then(() => {
                 if (token === attempt && !researchVideo.paused) section.classList.add("is-video-playing");
-            }).catch(() => section.classList.remove("is-video-playing"));
+            }).catch(() => { if (token === attempt) section.classList.remove("is-video-playing"); });
         };
+        toggle.addEventListener("click", () => {
+            pausedByReader = !pausedByReader;
+            updateVideo();
+        });
         researchVideo.addEventListener("error", () => section.classList.remove("is-video-playing"));
         researchVideo.addEventListener("waiting", () => section.classList.remove("is-video-playing"));
         researchVideo.addEventListener("playing", () => {
-            if (!reducedMotion.matches && inView && !document.hidden) section.classList.add("is-video-playing");
+            if (motionAllowed() && inView && !document.hidden && !pausedByReader) section.classList.add("is-video-playing");
         });
         reducedMotion.addEventListener("change", updateVideo);
         connection?.addEventListener("change", updateVideo);
@@ -114,7 +123,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     const biodiversity = document.querySelector("#biodiversidad");
     if (biodiversity) {
-        const tabs = [...biodiversity.querySelectorAll('[role="tab"]')];
+        const tabList = biodiversity.querySelector(".selva-biodiversidad-tabs");
+        const tabs = [...tabList.querySelectorAll('[role="tab"]')];
         const activateTab = (activeTab, moveFocus = false) => {
             tabs.forEach((tab) => {
                 const selected = tab === activeTab;
@@ -140,6 +150,17 @@ document.addEventListener("DOMContentLoaded", () => {
                 activateTab(tabs[nextIndex], true);
             });
         });
+        const tabForHash = () => tabs.find(tab => "#" + tab.getAttribute("aria-controls") === location.hash);
+        const revealTabFromHash = () => {
+            const targetTab = tabForHash();
+            if (!targetTab) return false;
+            activateTab(targetTab);
+            document.getElementById(targetTab.getAttribute("aria-controls"))?.scrollIntoView({ block: "start" });
+            return true;
+        };
+        tabList.hidden = false;
+        if (!revealTabFromHash()) activateTab(tabs[0]);
+        window.addEventListener("hashchange", revealTabFromHash);
     }
 
     const floraCounters = [...document.querySelectorAll(".selva-flora-stats [data-flora-count]")];

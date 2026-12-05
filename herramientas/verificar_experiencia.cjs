@@ -82,6 +82,11 @@ const assertBusqueda = async (page, searchTrigger) => {
   assert.equal(await input.getAttribute('aria-activedescendant'), await options.nth(1).getAttribute('id'));
   await input.press('ArrowUp');
 
+  await input.fill('ambiente');
+  const ambiente = dialog.locator('a[role="option"][href$="/ambiente.html"]');
+  await ambiente.first().waitFor();
+  assert.equal(await ambiente.first().getAttribute('href'), new URL('ambiente.html', base).href);
+
   await input.fill('rios de madre de dios');
   await dialog.getByRole('option', { name: /Ríos de Madre de Dios/ }).first().waitFor();
   assert.match(await options.first().textContent(), /Ríos de Madre de Dios/);
@@ -105,6 +110,8 @@ const assertBusqueda = async (page, searchTrigger) => {
   await dialog.waitFor({ state: 'hidden' });
   assert.equal(await searchTrigger.getAttribute('aria-expanded'), 'false');
   assert.equal(await page.locator('#eco-search-dialog button').count(), 0);
+  assert.equal(await page.locator('.eco-search-trigger').count(), 1);
+  assert(await searchTrigger.evaluate(node => node === document.activeElement));
 
   await searchTrigger.click();
   await dialog.getByRole('button', { name: 'Especies', exact: true }).click();
@@ -168,6 +175,24 @@ const verifyExperience = async browser => {
   await context.close();
 
   await assertAmbiente(browser);
+
+  const videoContext = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  try {
+    const research = await videoContext.newPage();
+    await research.goto(new URL('index.html', base).href);
+    await research.locator('#investigaciones').scrollIntoViewIfNeeded();
+    const video = research.locator('#investigaciones-video');
+    await research.waitForFunction(() => document.getElementById('investigaciones-video').currentTime > 0.1);
+    await research.getByRole('button', { name: 'Pausar vídeo de fondo' }).press('Enter');
+    assert(await video.evaluate(element => element.paused));
+    await research.getByRole('button', { name: 'Reproducir vídeo de fondo' }).press('Enter');
+    await research.waitForFunction(() => !document.getElementById('investigaciones-video').paused);
+    await research.emulateMedia({ reducedMotion: 'reduce' });
+    await research.waitForFunction(() => document.getElementById('investigaciones-video').paused);
+    assert(!(await research.locator('[data-investigaciones-video-toggle]').isVisible()));
+  } finally {
+    await videoContext.close();
+  }
 
   const mobile = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   const mobilePage = await mobile.newPage();

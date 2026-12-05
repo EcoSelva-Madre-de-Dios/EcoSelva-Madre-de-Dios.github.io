@@ -3,7 +3,7 @@ const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const base = process.argv[2] || 'http://127.0.0.1:8765/';
-const pages = ['index.html','flora.html','territorio.html','historia.html','areas-protegidas.html','biblioteca.html','fuentes-metodologia.html','fichas/castana.html'];
+const pages = ['index.html','flora.html','territorio.html','ambiente.html','historia.html','areas-protegidas.html','biblioteca.html','fuentes-metodologia.html','fichas/castana.html'];
 let browser;
 async function position(page, trigger, dialog, close) {
   await trigger.scrollIntoViewIfNeeded();
@@ -31,11 +31,31 @@ async function position(page, trigger, dialog, close) {
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'Desborde: '+file);
       assert.equal(await page.locator('time').evaluateAll(items=>items.filter(e=>/revisión|revisado|revisada/i.test(e.parentElement.textContent+' '+(e.parentElement.previousElementSibling?.textContent||''))&&!e.closest('footer')).length),0,'Revisión fuera del pie: '+file);
       assert.equal(await page.locator('footer.eco-global-footer time,footer.selva-pie-final time').count(),1,'Debe haber una revisión única: '+file);
-      assert.deepEqual(await page.locator('img').evaluateAll(items=>items.filter(e=>!e.hasAttribute('width')||!e.hasAttribute('height')||(e.loading!=='lazy'&&!/logo/i.test(e.getAttribute('src')||''))).map(e=>e.getAttribute('src'))),[],'Imágenes sin dimensiones/carga diferida: '+file);
+      const invalidImages = await page.locator('img').evaluateAll((images, pageName) =>
+        images.filter(image => {
+          const source = image.getAttribute('src') || '';
+          const hero = pageName === 'ambiente.html' && source === 'images/agua-madre-de-dios.jpg' && image.fetchPriority === 'high';
+          const deferred = image.loading === 'lazy' || /logo/i.test(source) || hero;
+          return !image.hasAttribute('width') || !image.hasAttribute('height') || !deferred;
+        }).map(image => image.getAttribute('src')), file);
+      assert.deepEqual(invalidImages, [], 'Imágenes sin dimensiones/carga diferida: ' + file);
       assert.equal(await page.locator('dialog:not([open]) button').count(),0,'Controles creados dentro de un diálogo cerrado: '+file);
       const images=await page.locator('img[src]').evaluateAll(items=>items.map(e=>new URL(e.src).pathname).filter(src=>/\.(jpg|jpeg|png|webp)$/i.test(src)&&!/logo/i.test(src)));
       for(const src of images){
-        assert(!photos.has(src),'Fotografía repetida: '+src+' en '+photos.get(src)+' y '+file);
+        const reuseOfTambopata =
+          src === new URL('images/rio-tambopata-andreas-koenig.jpg', base).pathname &&
+          photos.get(src) === 'index.html' && file === 'territorio.html';
+        const reuseOfIllustration =
+          src === new URL('images/agua-madre-de-dios.jpg', base).pathname &&
+          photos.get(src) === 'index.html' && file === 'ambiente.html';
+        assert(!photos.has(src) || reuseOfTambopata || reuseOfIllustration, 'Fotografía repetida: '+src+' en '+photos.get(src)+' y '+file);
+        if (reuseOfIllustration) {
+          assert.match(await page.locator('.ambiente-hero-visual figcaption').textContent(), /Vista satelital ilustrativa aportada a EcoSelva/);
+        }
+        if (reuseOfTambopata) {
+          const caption = page.locator('.territorio-foto-observa figcaption');
+          assert.match(await caption.textContent(), /Andreas König.*Wikimedia Commons.*CC BY-SA 3\.0/);
+        }
         photos.set(src,file);
       }
       const notes=await page.locator('.eco-block-sources,.ficha-nota,.eco-footer-review').evaluateAll(items=>items.filter(e=>e.getClientRects().length).map(e=>parseFloat(getComputedStyle(e).fontSize)));

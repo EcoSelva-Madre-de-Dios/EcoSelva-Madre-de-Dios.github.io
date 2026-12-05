@@ -16,7 +16,7 @@
         const figure = document.createElement('figure');
         figure.className = 'selva-fauna-comparacion';
         figure.setAttribute('aria-labelledby', 'selva-fauna-comparacion-titulo');
-        figure.innerHTML = '<figcaption><strong id="selva-fauna-comparacion-titulo">Comparación visual de las cifras registradas</strong><span>La longitud es relativa al valor más alto de estos cuatro grupos.</span></figcaption><div class="selva-fauna-comparacion-barras"></div><p>Lectura orientativa: compara cifras documentadas, no abundancia de individuos ni porcentaje de toda la fauna regional.</p>';
+        figure.innerHTML = '<figcaption><strong id="selva-fauna-comparacion-titulo">Comparación visual de las cifras citadas</strong><span>La longitud es relativa al valor más alto de estos cuatro grupos.</span></figcaption><div class="selva-fauna-comparacion-barras"></div><p>Lectura orientativa: compara cifras documentadas, no abundancia de individuos ni porcentaje de toda la fauna regional.</p>';
         const bars = figure.querySelector('.selva-fauna-comparacion-barras');
         records.forEach(record => {
             const row = document.createElement('div');
