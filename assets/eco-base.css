@@ -5103,7 +5103,7 @@ body.eco-site .conoce-modal[data-conoce-tipo="provincia"] {
     #conoce-madre-de-dios::after { content: none; }
 }
 
-/* Conoce: mayor escala y mejor uso del ancho disponible. */
+/* Portada territorial: mapa y cifras a la izquierda, fichas y fuentes a la derecha. */
 .eco-site.eco-home #conoce-madre-de-dios > .conoce-cabecera,
 .eco-site.eco-home #conoce-madre-de-dios > .conoce-modulos {
     width: min(var(--layout-max), calc(100% - 2 * var(--page-gutter)));
@@ -5111,125 +5111,25 @@ body.eco-site .conoce-modal[data-conoce-tipo="provincia"] {
 }
 
 #conoce-madre-de-dios > .conoce-cabecera {
-    padding-bottom: clamp(24px, 3vw, 38px);
-}
-
-#conoce-madre-de-dios .conoce-cabecera h2 {
-    font-size: clamp(2.45rem, 4.2vw, 4.25rem);
-}
-
-#conoce-madre-de-dios .conoce-introduccion {
-    max-width: 860px;
-    font-size: clamp(1.05rem, 1rem + .25vw, 1.28rem);
+    padding-bottom: clamp(20px, 2.3vw, 32px);
 }
 
 #conoce-madre-de-dios .conoce-arranque-grid {
     width: 100%;
-    grid-template-columns: minmax(0, 1.72fr) minmax(390px, .86fr);
-    align-items: start;
-    gap: clamp(24px, 2.4vw, 38px);
+    grid-template-columns: minmax(0, 1.17fr) minmax(0, 1fr);
+    grid-template-areas: "ubicacion provincias" "ubicacion fuentes";
+    grid-template-rows: 1fr auto;
+    align-items: stretch;
+    gap: 12px clamp(20px, 2.5vw, 36px);
+    margin-bottom: clamp(24px, 3vw, 40px);
 }
 
 #conoce-madre-de-dios .conoce-arranque-grid > #conoce-ubicacion,
 #conoce-madre-de-dios .conoce-arranque-grid > #conoce-provincias {
+    width: 100%;
     height: auto;
-}
-
-#conoce-madre-de-dios .conoce-arranque-grid > #conoce-ubicacion {
-    padding: clamp(24px, 2.4vw, 36px);
-}
-
-#conoce-madre-de-dios .conoce-arranque-grid #conoce-ubicacion .conoce-ubicacion-grid {
-    grid-template-columns: minmax(390px, 1.04fr) minmax(360px, .96fr);
-    gap: clamp(28px, 3vw, 48px);
-}
-
-#conoce-madre-de-dios .conoce-arranque-grid #conoce-ubicacion .conoce-localizador {
-    max-width: 500px;
-    padding: 14px;
-}
-
-#conoce-madre-de-dios .conoce-arranque-grid #conoce-ubicacion .conoce-datos > div {
-    min-height: 104px;
-    padding: 16px 18px;
-}
-
-#conoce-madre-de-dios .conoce-arranque-grid > #conoce-provincias {
-    padding: clamp(22px, 2.2vw, 30px);
-}
-
-#conoce-madre-de-dios #conoce-provincias .conoce-modulo-cabecera {
-    margin-bottom: 18px;
-}
-
-#conoce-madre-de-dios #conoce-provincias .conoce-modulo-cabecera h3 {
-    font-size: clamp(1.45rem, 2.1vw, 1.9rem);
-}
-
-#conoce-madre-de-dios .conoce-arranque-grid #conoce-provincias .conoce-provincias {
-    gap: 13px;
-}
-
-#conoce-madre-de-dios .conoce-arranque-grid #conoce-provincias .conoce-provincia > summary {
-    min-height: 126px;
-    grid-template-columns: 58px minmax(0, 1fr);
-    gap: 5px 13px;
-    padding: 16px 35% 16px 16px;
-}
-
-#conoce-madre-de-dios #conoce-provincias .conoce-provincia-emblema {
-    width: 58px;
-    height: 58px;
-}
-
-#conoce-madre-de-dios #conoce-provincias .conoce-provincia > summary > strong {
-    font-size: 1.12rem;
-}
-
-#conoce-madre-de-dios #conoce-provincias .conoce-provincia-cantidad,
-#conoce-madre-de-dios #conoce-provincias .conoce-provincia-abrir {
-    font-size: .8rem;
-}
-
-@media (max-width: 1180px) {
-    #conoce-madre-de-dios .conoce-arranque-grid {
-        grid-template-columns: minmax(0, 1fr);
-        width: 100%;
-    }
-
-    #conoce-madre-de-dios .conoce-arranque-grid #conoce-provincias .conoce-provincias {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 760px) {
-    .eco-site.eco-home #conoce-madre-de-dios > .conoce-cabecera,
-    .eco-site.eco-home #conoce-madre-de-dios > .conoce-modulos {
-        width: calc(100% - 2 * var(--page-gutter));
-    }
-
-    #conoce-madre-de-dios .conoce-arranque-grid #conoce-ubicacion .conoce-ubicacion-grid,
-    #conoce-madre-de-dios .conoce-arranque-grid #conoce-provincias .conoce-provincias {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    #conoce-madre-de-dios .conoce-arranque-grid > #conoce-ubicacion,
-    #conoce-madre-de-dios .conoce-arranque-grid > #conoce-provincias {
-        padding: 18px;
-    }
-
-    #conoce-madre-de-dios .conoce-arranque-grid #conoce-ubicacion .conoce-localizador {
-        max-width: 520px;
-    }
-
-    #conoce-madre-de-dios .conoce-arranque-grid #conoce-provincias .conoce-provincia > summary {
-        min-height: 112px;
-    }
-}
-
-/* El mapa y las provincias se integran directamente en el fondo territorial. */
-#conoce-madre-de-dios .conoce-arranque-grid > #conoce-ubicacion,
-#conoce-madre-de-dios .conoce-arranque-grid > #conoce-provincias {
+    min-width: 0;
+    margin: 0;
     padding: 0;
     border: 0;
     border-radius: 0;
@@ -5237,6 +5137,217 @@ body.eco-site .conoce-modal[data-conoce-tipo="provincia"] {
     box-shadow: none;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
+}
+
+#conoce-madre-de-dios .conoce-arranque-grid > #conoce-ubicacion {
+    grid-area: ubicacion;
+}
+
+#conoce-madre-de-dios .conoce-arranque-grid > #conoce-provincias {
+    grid-area: provincias;
+    display: flex;
+    flex-direction: column;
+}
+
+#conoce-madre-de-dios .conoce-arranque-grid > :is(#conoce-ubicacion, #conoce-provincias) .conoce-modulo-cabecera {
+    margin: 0 0 12px;
+}
+
+#conoce-madre-de-dios .conoce-arranque-grid > :is(#conoce-ubicacion, #conoce-provincias) .conoce-modulo-cabecera h3 {
+    margin: 0;
+    font-size: clamp(1.23rem, 1.8vw, 1.65rem);
+    line-height: 1.25;
+}
+
+#conoce-madre-de-dios .conoce-arranque-grid #conoce-ubicacion .conoce-ubicacion-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+}
+
+#conoce-madre-de-dios .conoce-arranque-grid #conoce-ubicacion .conoce-localizador {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 12px;
+    box-shadow: none;
+}
+
+#conoce-madre-de-dios #conoce-ubicacion .conoce-localizador figcaption {
+    max-width: none;
+    margin-top: 6px;
+    font-size: .8125rem;
+    line-height: 1.4;
+}
+
+#conoce-madre-de-dios #conoce-ubicacion .conoce-datos {
+    grid-template-columns: minmax(0, 1.2fr) repeat(2, minmax(0, .8fr)) minmax(0, 1.3fr);
+    gap: 0;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: rgb(255 253 248 / 86%);
+}
+
+#conoce-madre-de-dios .conoce-arranque-grid #conoce-ubicacion .conoce-datos > div {
+    justify-content: flex-start;
+    gap: 3px;
+    min-height: 0;
+    padding: 8px 11px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+}
+
+#conoce-madre-de-dios .conoce-arranque-grid #conoce-ubicacion .conoce-datos > div + div {
+    border-inline-start: 1px solid var(--line);
+}
+
+#conoce-madre-de-dios #conoce-ubicacion .conoce-datos dt {
+    display: block;
+    margin: 0;
+    font-size: .8125rem;
+}
+
+#conoce-madre-de-dios #conoce-ubicacion .conoce-datos dd {
+    font-size: clamp(1rem, 1.6vw, 1.24rem);
+    line-height: 1.25;
+}
+
+#conoce-madre-de-dios #conoce-ubicacion .conoce-datos .conoce-dato-capital {
+    font-size: clamp(.875rem, 1.2vw, 1.1rem);
+}
+
+#conoce-madre-de-dios .conoce-arranque-grid #conoce-provincias .conoce-provincias {
+    flex: 1;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    gap: 10px;
+}
+
+#conoce-madre-de-dios .conoce-arranque-grid #conoce-provincias .conoce-provincia {
+    border-top-width: 1px;
+    border-inline-start: 3px solid #2f7d4c;
+}
+
+#conoce-madre-de-dios .conoce-arranque-grid #conoce-provincias .conoce-provincia > summary {
+    display: grid;
+    grid-template-columns: 45px minmax(0, 1fr);
+    gap: 4px 12px;
+    min-height: 96px;
+    padding: 10px max(58px, 30%) 10px 14px;
+    line-height: 1.3;
+}
+
+#conoce-madre-de-dios .conoce-arranque-grid #conoce-provincias .conoce-provincia:not([open]) > summary {
+    height: 100%;
+}
+
+#conoce-madre-de-dios #conoce-provincias .conoce-provincia > summary:focus-visible {
+    outline-offset: -3px;
+}
+
+#conoce-madre-de-dios #conoce-provincias .conoce-provincia-emblema {
+    width: 45px;
+    height: 45px;
+    grid-row: 1 / 3;
+}
+
+#conoce-madre-de-dios #conoce-provincias .conoce-provincia > summary > strong {
+    grid-row: 1;
+    font-size: clamp(1rem, 1.5vw, 1.25rem);
+}
+
+#conoce-madre-de-dios #conoce-provincias .conoce-provincia-cantidad {
+    grid-row: 2;
+    font-size: .8125rem;
+    white-space: normal;
+}
+
+#conoce-madre-de-dios #conoce-provincias .conoce-provincia-abrir {
+    position: absolute;
+    inset: 50% 12px auto auto;
+    translate: 0 -50%;
+    display: grid;
+    width: 30px;
+    height: 30px;
+    place-items: center;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--forest-deep);
+    font-size: 1rem;
+    line-height: 1;
+    box-shadow: 0 1px 5px rgb(16 46 34 / 16%);
+}
+
+.eco-site #conoce-madre-de-dios .conoce-arranque-grid > .eco-block-sources--compact {
+    grid-area: fuentes;
+    margin: 0;
+}
+
+#conoce-madre-de-dios .conoce-fuentes-metodo {
+    margin: 0;
+    padding: 0 14px 12px;
+    font-size: .875rem;
+}
+
+@media (max-width: 780px) {
+    #conoce-madre-de-dios .conoce-arranque-grid {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "ubicacion" "provincias" "fuentes";
+        grid-template-rows: auto;
+        row-gap: 18px;
+    }
+
+    #conoce-madre-de-dios .conoce-arranque-grid #conoce-provincias .conoce-provincias {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    #conoce-madre-de-dios .conoce-arranque-grid #conoce-provincias .conoce-provincia > summary {
+        padding-inline-end: 48px;
+    }
+
+    #conoce-madre-de-dios #conoce-provincias .conoce-provincia > summary::before,
+    #conoce-madre-de-dios #conoce-provincias .conoce-provincia > summary::after {
+        display: none;
+    }
+}
+
+@media (max-width: 700px) {
+    #conoce-madre-de-dios .conoce-arranque-grid #conoce-provincias .conoce-provincias {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    #conoce-madre-de-dios .conoce-arranque-grid #conoce-provincias .conoce-provincia > summary {
+        min-height: 72px;
+        padding-block: 8px;
+        padding-inline-end: max(54px, 25%);
+    }
+
+    #conoce-madre-de-dios #conoce-provincias .conoce-provincia > summary::before {
+        display: block;
+    }
+
+    #conoce-madre-de-dios #conoce-provincias .conoce-provincia > summary::after {
+        display: block;
+        background: linear-gradient(90deg, #fff 0 66%, rgb(255 255 255 / 92%) 72%, transparent 94%);
+    }
+
+    #conoce-madre-de-dios #conoce-provincias .conoce-provincia > summary:hover::after {
+        background: linear-gradient(90deg, #f8fbf4 0 66%, rgb(248 251 244 / 92%) 72%, transparent 94%);
+    }
+
+    #conoce-madre-de-dios #conoce-ubicacion .conoce-datos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #conoce-madre-de-dios .conoce-arranque-grid #conoce-ubicacion .conoce-datos > div:nth-child(3) {
+        border-inline-start: 0;
+    }
+
+    #conoce-madre-de-dios .conoce-arranque-grid #conoce-ubicacion .conoce-datos > div:nth-child(n + 3) {
+        border-top: 1px solid var(--line);
+    }
 }
 
 /* ecoselva.css */
@@ -6775,22 +6886,17 @@ html:has(dialog[open]){overflow:hidden}
   padding-top:var(--home-section-space);
   padding-bottom:var(--home-section-space);
 }
-.eco-home #conoce-madre-de-dios>.conoce-cabecera{
-  display:grid;
-  grid-template-columns:minmax(320px,.85fr) minmax(0,1.15fr);
-  gap:0 var(--space-5);
-  align-items:end;
-}
-.eco-home #conoce-madre-de-dios>.conoce-cabecera>.selva-microetiqueta,
-.eco-home #conoce-madre-de-dios>.conoce-cabecera>h2{
-  grid-column:1;
+.eco-home #conoce-madre-de-dios>.conoce-cabecera>.selva-microetiqueta{
   text-align:left;
 }
+.eco-home #conoce-madre-de-dios>.conoce-cabecera>h2{
+  margin-block:8px 6px;
+}
 .eco-home #conoce-madre-de-dios>.conoce-cabecera>.conoce-introduccion{
-  grid-column:2;
-  grid-row:1/3;
-  align-self:end;
   margin:0;
+  max-width:65ch;
+  font-size:clamp(1rem, .9rem + .4vw, 1.15rem);
+  line-height:1.55;
 }
 
 .eco-home #sabias-que>.container{
@@ -6924,13 +7030,11 @@ html:has(dialog[open]){overflow:hidden}
 }
 
 @media(max-width:767px){
-  .eco-home #conoce-madre-de-dios>.conoce-cabecera,
   .eco-home #sabias-que>.container,
   .eco-site.eco-home #biodiversidad,
   .eco-home #ambiente>.container{
     display:block;
   }
-  .eco-home #conoce-madre-de-dios>.conoce-cabecera>.conoce-introduccion,
   .eco-home #sabias-que>.container>.selva-seccion-intro,
   .eco-home #biodiversidad>.selva-biodiversidad-intro,
   .eco-home #ambiente>.container>.selva-seccion-intro{
@@ -7295,3 +7399,122 @@ html:has(dialog[open]){overflow:hidden}
   .selva-fauna-comparacion-fila{grid-template-columns:78px minmax(0,1fr) 38px;gap:8px}
 }
 @media(prefers-reduced-motion:reduce){.eco-search-dialog::backdrop{backdrop-filter:none}}
+
+/* conoce-atlas.css */
+/* Acceso al atlas en la portada, dentro de Conoce Madre de Dios. */
+.eco-home #explora-madre-de-dios {
+  padding-block: clamp(20px, 2.5vw, 34px);
+}
+
+.eco-home #explora-madre-de-dios .eco-territorio-preview-heading {
+  margin-bottom: 14px;
+}
+
+.eco-home #explora-madre-de-dios .eco-territorio-preview-heading .eco-eyebrow {
+  margin-bottom: 3px;
+}
+
+.eco-home #explora-madre-de-dios .eco-preview-map {
+  grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr);
+  border-radius: var(--radius-lg);
+}
+
+.eco-home #explora-madre-de-dios .eco-territorio-photo {
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-height: 258px;
+}
+
+.eco-home #explora-madre-de-dios .eco-territorio-photo img {
+  /* La altura del panel determina el encuadre, con el crédito en su propia fila. */
+  height: 0;
+  min-height: 100%;
+  object-position: 54% 65%;
+}
+
+.eco-home #explora-madre-de-dios .eco-territorio-photo figcaption {
+  padding: 9px 14px;
+  font-size: var(--text-credit);
+  line-height: 1.5;
+}
+
+.eco-home #explora-madre-de-dios .eco-territorio-preview-content {
+  padding: clamp(16px, 2.5vw, 34px);
+}
+
+.eco-home #explora-madre-de-dios .eco-territorio-preview-content > .eco-eyebrow {
+  margin-bottom: 4px;
+  color: var(--green-natural);
+  font-size: var(--text-credit);
+}
+
+.eco-home #explora-madre-de-dios .eco-territorio-preview-content h4 {
+  margin-bottom: 8px;
+  font-size: clamp(19px, 1.35rem + .25vw, 25px);
+}
+
+.eco-home #explora-madre-de-dios .eco-territorio-preview-content > p:not(.eco-eyebrow) {
+  max-width: 58ch;
+  font-size: clamp(15px, .9rem + .2vw, 17px);
+  line-height: 1.55;
+}
+
+.eco-home #explora-madre-de-dios .eco-territorio-preview-rutas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 13px 0;
+}
+
+.eco-home #explora-madre-de-dios .eco-territorio-preview-rutas a {
+  display: inline-flex;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 11px;
+  line-height: 1.3;
+}
+
+.eco-home #explora-madre-de-dios .eco-territorio-preview-rutas svg {
+  box-sizing: border-box;
+  flex: 0 0 19px;
+  width: 19px;
+  height: 19px;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  fill: currentColor;
+}
+
+.eco-home #explora-madre-de-dios .eco-territorio-preview-rutas b {
+  display: none;
+}
+
+.eco-home #explora-madre-de-dios .eco-territorio-preview-rutas a:hover {
+  transform: none;
+}
+
+@media (max-width: 740px) {
+  .eco-home #explora-madre-de-dios .eco-preview-map {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .eco-home #explora-madre-de-dios .eco-territorio-photo {
+    grid-template-rows: auto auto;
+    min-height: 0;
+  }
+
+  .eco-home #explora-madre-de-dios .eco-territorio-photo img {
+    height: clamp(136px, 25vw, 185px);
+    min-height: 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .eco-home #explora-madre-de-dios .eco-territorio-preview-rutas a {
+    padding-inline: 8px;
+  }
+
+  .eco-home #explora-madre-de-dios .eco-territorio-preview-rutas svg {
+    display: none;
+  }
+}
