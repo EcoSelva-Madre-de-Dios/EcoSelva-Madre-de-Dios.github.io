@@ -38,8 +38,13 @@ html:has(dialog[open]){overflow:hidden}
   position:relative;z-index:1;display:block;width:auto;height:68px;max-height:68px;object-fit:contain;
   filter:drop-shadow(0 0 8px rgb(239 216 143 / 38%)) drop-shadow(0 3px 7px rgb(0 0 0 / 30%))
 }
-.eco-site .menu .selva-menu-toggle{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
+.eco-site .menu #menu.selva-menu-toggle{display:none;position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
 .eco-site .menu .selva-menu-control{display:none}
+.eco-site .menu .eco-nav-secondary{
+  display:inline-flex;flex:0 0 auto;align-items:center;min-height:44px;padding:6px 4px;
+  color:#f7f4ea;font:650 var(--text-note)/1.25 var(--font-heading);white-space:nowrap
+}
+.eco-site .menu .eco-nav-secondary:is(:hover,:focus-visible,[aria-current]){color:#f4dda1;text-decoration:underline;text-underline-offset:4px}
 .eco-site .menu .navbar{display:flex;min-width:0;flex:1;align-items:center;justify-content:flex-end}
 .eco-site .menu .selva-nav-principal{display:flex;min-width:0;align-items:center;justify-content:flex-end;gap:clamp(1px,.35vw,6px);margin:0;padding:0;list-style:none}
 .eco-site .menu .selva-nav-principal>li{min-width:0;list-style:none}
@@ -79,20 +84,13 @@ html:has(dialog[open]){overflow:hidden}
 .eco-site .menu .selva-nav-desplegable>details[open]>summary::before{transform:scaleX(1)}
 .eco-site .menu .selva-nav-desplegable{position:relative}
 .eco-site .menu .selva-nav-mega-panel{
-  position:absolute;z-index:30;top:calc(100% + 6px);left:0;width:min(500px,calc(100vw - 2 * var(--page-gutter)));
+  position:absolute;z-index:30;top:calc(100% + 6px);right:0;width:min(468px,calc(100vw - 2 * var(--page-gutter)));
   padding:14px;border:1px solid rgb(231 215 164 / 20%);border-radius:14px;
   color:#f6f3e9;background:rgb(13 58 40 / 98%);box-shadow:0 24px 64px rgb(2 20 13 / 34%);
-  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);animation:selva-nav-mega-entrada 170ms ease-out
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)
 }
-.eco-site .menu .selva-nav-desplegable--biodiversidad .selva-nav-mega-panel{width:min(380px,calc(100vw - 2 * var(--page-gutter)))}
-.eco-site .menu .selva-nav-desplegable--ecoselva .selva-nav-mega-panel{right:0;left:auto;width:min(400px,calc(100vw - 2 * var(--page-gutter)))}
-.eco-site .menu .selva-nav-mega-eyebrow{
-  max-width:none;margin:0 0 8px;padding:0 3px;color:#e3d39c;font:700 10.5px/1.4 var(--font-heading);
-  letter-spacing:.14em;text-transform:uppercase
-}
+.eco-site .menu :is(.selva-nav-desplegable--region,.selva-nav-desplegable--naturaleza) .selva-nav-mega-panel{left:0;right:auto}
 .eco-site .menu .selva-nav-mega-panel ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:0;padding:0;list-style:none}
-.eco-site .menu .selva-nav-desplegable--biodiversidad .selva-nav-mega-panel ul,
-.eco-site .menu .selva-nav-desplegable--ecoselva .selva-nav-mega-panel ul{grid-template-columns:1fr}
 .eco-site .menu .selva-nav-mega-panel li{min-width:0;list-style:none}
 .eco-site .menu .selva-nav-mega-link{
   display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:9px;min-height:58px;
@@ -106,20 +104,19 @@ html:has(dialog[open]){overflow:hidden}
 }
 .eco-site .menu .selva-nav-mega-link>span{display:grid;gap:2px;min-width:0}
 .eco-site .menu .selva-nav-mega-link strong{color:inherit;font:650 13.5px/1.25 var(--font-heading)}
-.eco-site .menu .selva-nav-mega-link small{max-width:none;color:#d3ddd6;font:400 11.5px/1.3 var(--font-body)}
+.eco-site .menu .selva-nav-mega-link small{max-width:none;color:#d3ddd6;font:400 12px/1.3 var(--font-body)}
 .eco-site .menu .selva-nav-mega-link>b{color:#d9c789;font:500 16px/1 var(--font-body);opacity:.7}
 .eco-site .menu .selva-nav-mega-link:is(:hover,:focus-visible),
 .eco-site .menu .selva-nav-mega-link[aria-current]{
   border-color:rgb(231 215 164 / 16%);color:#fff;background:rgb(255 255 255 / 9%);transform:translateY(-1px)
 }
-.eco-site .menu :is(a,summary,label):focus-visible{outline:3px solid #e1bd58;outline-offset:3px}
+.eco-site .menu :is(a,summary,label):focus-visible,
+.eco-site .menu .selva-menu-toggle:focus-visible+label{outline:3px solid #e1bd58;outline-offset:3px}
 
 /* Pie compartido. */
 .eco-site .eco-global-footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--space-4);padding-block:var(--space-5);border-top:1px solid var(--line);font-size:var(--text-note);overflow-wrap:anywhere}
 .eco-site .eco-global-footer nav{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-4)}
 .eco-site .eco-global-footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--forest)}
-
-@keyframes selva-nav-mega-entrada{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
 
 @media(max-width:1180px){
   .eco-site .menu.container,
@@ -127,8 +124,9 @@ html:has(dialog[open]){overflow:hidden}
   .eco-site .menu .logo{margin-right:auto}
   .eco-site .menu .logo img,
   .eco-site .menu.selva-menu-scrolled .logo img{height:62px;max-height:62px}
+  .eco-site .menu #menu.selva-menu-toggle{display:block}
   .eco-site .menu .selva-menu-control{
-    position:relative;order:3;display:inline-flex;min-height:44px;align-items:center;gap:9px;margin:0;
+    position:relative;display:inline-flex;min-height:44px;align-items:center;gap:9px;margin:0;
     padding:8px 12px;border:1px solid rgb(231 215 164 / 24%);border-radius:10px;color:#f7f4ea;
     font:650 var(--text-note)/1.2 var(--font-heading);cursor:pointer
   }
@@ -152,14 +150,9 @@ html:has(dialog[open]){overflow:hidden}
   .eco-site .menu .selva-nav-desplegable>details>summary{justify-content:space-between;width:100%;min-height:48px;padding:11px 13px;text-align:left}
   .eco-site .menu .selva-nav-principal>li>a::after,
   .eco-site .menu .selva-nav-desplegable>details>summary::before{display:none}
-  .eco-site .menu .selva-nav-mega-panel,
-  .eco-site .menu .selva-nav-desplegable--biodiversidad .selva-nav-mega-panel,
-  .eco-site .menu .selva-nav-desplegable--ecoselva .selva-nav-mega-panel{
-    position:static;width:100%;margin:4px 0 9px;padding:12px;border-radius:12px;background:rgb(255 255 255 / 5%);box-shadow:none;animation:none
+  .eco-site .menu .selva-nav-mega-panel{
+    position:static;width:100%;margin:4px 0 9px;padding:12px;border-radius:12px;background:rgb(255 255 255 / 5%);box-shadow:none
   }
-  .eco-site .menu .selva-nav-mega-panel ul,
-  .eco-site .menu .selva-nav-desplegable--biodiversidad .selva-nav-mega-panel ul,
-  .eco-site .menu .selva-nav-desplegable--ecoselva .selva-nav-mega-panel ul{grid-template-columns:repeat(2,minmax(0,1fr))}
   .eco-site .menu .selva-nav-mega-link{min-height:68px}
 }
 
@@ -168,9 +161,8 @@ html:has(dialog[open]){overflow:hidden}
   .eco-site .menu.container.selva-menu-scrolled{padding-inline:18px}
   .eco-site .menu .navbar{right:10px;left:10px;padding:10px}
   .eco-site .menu .selva-menu-control>span:last-child{display:none}
-  .eco-site .menu .selva-nav-mega-panel ul,
-  .eco-site .menu .selva-nav-desplegable--biodiversidad .selva-nav-mega-panel ul,
-  .eco-site .menu .selva-nav-desplegable--ecoselva .selva-nav-mega-panel ul{grid-template-columns:1fr}
+  .eco-site .menu .eco-nav-secondary{font-size:12px}
+  .eco-site .menu .selva-nav-mega-panel ul{grid-template-columns:1fr}
   .eco-site .menu .selva-nav-mega-link{min-height:62px;grid-template-columns:38px minmax(0,1fr) auto;padding:9px}
   .eco-site .menu .selva-nav-mega-link>svg{width:38px;height:38px}
   .eco-site .menu .selva-nav-mega-link small{display:none}

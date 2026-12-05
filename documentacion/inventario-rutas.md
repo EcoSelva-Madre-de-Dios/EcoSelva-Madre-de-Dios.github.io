@@ -18,6 +18,37 @@ Versión de referencia de producción `c0ad648`, con los destinos de la integrac
 
 `/index.html` sirve el mismo Inicio que `/`. Conservar `/#ambiente`, `/#programas`, `/#biblioteca` y `/#explora-madre-de-dios`. Los fragmentos `#conoce-fuentes-ubicacion` y `#conoce-fuentes-provincias` identifican el bloque compartido de fuentes de ubicación y provincias. Los enlaces a fauna pueden incluir `?fauna=mamiferos&especie=Jaguar#biodiversidad`. La ficha de Castaña enlaza `/datos/fichas/castana-indicadores.csv` y `/datos/fichas/castana.json`.
 
+## Matriz de migración · Fase 01
+
+**Vigente** identifica una pieza existente. **Reorganizar** identifica un trabajo editorial posterior que parte de esa pieza. **Futuro** identifica una necesidad sin destino nuevo publicado en esta fase. Las letras corresponden a las [familias de plantillas](plantillas-editoriales-v2.md).
+
+| Ruta o fragmento actual | Contenido existente | Categoría principal | Destino propuesto | Plantilla | Dependencias | Estado | Históricos asociados |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `/` y `/index.html` | Identidad, historias y entradas de exploración | Inicio | `/` | A | Cabecera compartida, portada y aviso piloto | Vigente; portada por reorganizar | `#inicio`, `#seguir-explorando` |
+| `/#conoce-madre-de-dios` | Ubicación, provincias, capitales y distritos | Nuestra región | Mismo fragmento | B, E | Localizador, tres minimapas, fuentes de ubicación | Vigente; fichas independientes futuras | `#conoce-fuentes-ubicacion`, `#conoce-fuentes-provincias` |
+| `/#conoce-provincia-tambopata`, `#conoce-provincia-manu`, `#conoce-provincia-tahuamanu` | Fichas provinciales desplegables | Nuestra región | Mismos fragmentos | E | Controles Conoce, minimapas y créditos | Vigente | Conservar los tres enlaces directos |
+| `/territorio.html#conoce-geografia` | Relieve, clima y cuencas | Nuestra región | Mismo fragmento | C | Fuentes regionales, localizador y lecturas del Atlas | Vigente | `#conoce-geografia-titulo`, `#conoce-fuentes-geografia` |
+| `/historia.html` y `/historia.html#transformaciones` | Historia, hitos y cambios sociales y económicos | Nuestra región | Misma ruta y capítulo | C | Cronología, fuentes históricas y criterios PIACI | Vigente; organización temática posterior | `#territorio`, `#memoria` y `#fuentes` en Historia |
+| `/territorio.html#conoce-personas` | Lenguas, comunidades, bosque y trabajo | Nuestra región | Mismo fragmento | C | Fuentes BDPI y estudios de Castaña | Vigente | `#conoce-personas-titulo`, `#conoce-fuentes-personas` |
+| `/#biodiversidad` | Flora y fauna en cifras | Naturaleza | Mismo fragmento | B | Pestañas accesibles, fuentes y alcance de recuentos | Vigente | `/#programas` |
+| `/#selva-biodiversidad-panel-fauna` | Grupos y ejemplos de fauna | Naturaleza | Mismo fragmento y URL parametrizadas | B, D | JSON de fauna, modales y buscador | Vigente; ficha autónoma futura | `/?fauna=mamiferos&especie=Jaguar#biodiversidad` |
+| `/flora.html` | Plantas, recursos y productos forestales | Naturaleza | Misma ruta | C | Modelo Flora y referencias | Vigente | 48 puentes de Flora en la lista histórica |
+| `/territorio.html#territorio-bosques`, `#territorio-rios`, `#territorio-humedales` | Lecturas de ecosistemas | Naturaleza | Mismos capítulos en Territorio | C | Lecturas HTML, selección de capas y fuentes | Vigente; conexión temática posterior | `#territorio-castanales`, `#territorio-aguajales`, `#territorio-conexiones`, `#territorio-beneficios` |
+| `/fichas/castana.html` | Ficha, indicadores, documentos y descargas | Naturaleza | Misma ruta | D | JSON, generador, CSV y derechos de imagen | Vigente; modelo de nuevas fichas | `#lo-esencial`, `#para-entender`, `#datos-evidencia` y descargas |
+| `/territorio.html` | Atlas regional y seis capas | Atlas | Misma ruta | F | SVG, GeoJSON, atributos, orden, CRS, fichas y metadatos | Vigente | `/#explora-madre-de-dios`, `#territorio-panel` y anclas de fuentes |
+| `/areas-protegidas.html#explorar` | Visor temático | Atlas, acceso transversal | Mismo fragmento dentro de Áreas protegidas | F | Base cartográfica separada y sus metadatos | Vigente | `#explorar` en la página de conservación |
+| `/fuentes-metodologia.html#metodologia-cartografica` | Trazabilidad, escalas y límites de mapas | Ciencia, acceso desde Atlas | Mismo fragmento | C | Inventario cartográfico y referencias | Vigente | `#metodologia-capas-atlas` y fuentes por capa |
+| `/ambiente.html` y `#presiones` | Deforestación, contaminación, minería e incendios | Ambiente y conservación | Misma ruta y fragmento | C | Citas y evidencia ambiental original | Vigente | `/#ambiente` y puentes previos de cambios |
+| `/ambiente.html#respuestas` | Respuestas de conservación | Ambiente y conservación | Mismo fragmento | C | Fuentes de vigilancia, manejo y conservación | Vigente; restauración como lectura específica futura | Conservar `#respuestas` |
+| `/areas-protegidas.html` | Fichas y contexto de áreas protegidas | Ambiente y conservación | Misma ruta | C, F | Metadatos, fuentes y criterios PIACI | Vigente | Visor `#explorar` y enlaces a fuentes |
+| `/flora.html#flora-manejo` | Manejo y aprovechamiento forestal | Naturaleza, acceso desde Conservación | Mismo fragmento | C | Guías, estudios y referencias de Flora | Vigente | `/#flora-manejo` |
+| `/#investigaciones` | Estudios sobre bosques y conocimientos de recolectores | Ciencia y conocimiento | Mismo fragmento | B, C | Biblioteca y estudios originales | Vigente; cobertura temática posterior | Conservar `#investigaciones` |
+| `/biblioteca.html` | 78 referencias y sus contextos | Ciencia y conocimiento | Misma ruta | H | Registro principal `datos/fuentes.json` y catálogo derivado | Vigente; facetas posteriores | `/#biblioteca` y cada `#titulo-*` |
+| `/ambiente.html#monitoreo` y `/fuentes-metodologia.html` | Métodos de campo, satélite, criterios y fuentes | Ciencia, con contexto ambiental en Ambiente | Mismos destinos | C | Fuentes, citas y advertencias científicas | Vigente | Puentes `#territorio-ciencia*` y referencias de Ambiente |
+| `/territorio.html#territorio-actividades` | Práctica de tres pasos | Aprende, dentro de Territorio | Mismo fragmento | G | Formulario, fotografía acreditada y respuestas HTML | Vigente | 2 puentes de actividad y 3 anclas de funciones |
+| `/flora.html#flora-recorrido`, `/historia.html#memoria`, `/fichas/castana.html#glosario` | Recorridos de plantas, preguntas históricas y glosario de la ficha | Ubicación original, acceso desde Aprende | Mismos fragmentos | G, C, D | Lecturas, preguntas, definiciones y notas | Vigente; recursos docentes y glosario amplio futuros | Puente de Flora y enlaces propios |
+| `/#quienes-somos`, `/#colabora`, `/#contacto` | Misión, visión, colaboración y contacto | Sobre EcoSelva | Mismos fragmentos | I | Datos de contacto, principios editoriales y créditos | Vigente; ficha institucional propia futura | Conservar los tres fragmentos |
+
 ## Revisión de los veinte destinos que diferían
 
 | ID en Inicio | Rama auditada | Main | Integración local |

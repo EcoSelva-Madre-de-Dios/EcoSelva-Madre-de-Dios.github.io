@@ -1,0 +1,90 @@
+# Arquitectura de información de EcoSelva 2.0
+
+Propuesta de la Fase 01 para revisión. La navegación preliminar ya conecta los contenidos disponibles. El propósito, los públicos y los principios permanentes se recogen en la [visión oficial](vision-ecoselva-v2.md).
+
+## Mapa del sitio
+
+~~~mermaid
+flowchart TD
+    IN["Inicio · /"]
+    RE["Nuestra región"]
+    NA["Naturaleza"]
+    AT["Atlas interactivo"]
+    CO["Ambiente y conservación"]
+    CI["Ciencia y conocimiento"]
+    AP["Aprende · Aula EcoSelva"]
+    SO["Sobre EcoSelva"]
+    IN --> RE & NA & AT & CO & CI & AP & SO
+    RE --> UB["Ubicación y provincias · /#conoce-madre-de-dios"]
+    RE --> GE["Geografía y personas · /territorio.html#conoce-geografia y #conoce-personas"]
+    RE --> HI["Historia, pueblos y transformaciones · /historia.html"]
+    NA --> BI["Biodiversidad y fauna · /#biodiversidad"]
+    NA --> FL["Flora y recursos forestales · /flora.html"]
+    NA --> CA["Castaña · /fichas/castana.html"]
+    NA --> PA["Bosques, ríos y humedales · capítulos de /territorio.html"]
+    AT --> AR["Visor regional · /territorio.html"]
+    AT -. "visor temático" .-> AN["Áreas protegidas · /areas-protegidas.html"]
+    AT -. "cartografía y fuentes" .-> FM["Fuentes y metodología · /fuentes-metodologia.html"]
+    CO --> AM["Ambiente, presiones y respuestas · /ambiente.html"]
+    CO --> AN
+    CO -. "manejo" .-> FL
+    CI --> IE["Investigaciones · /#investigaciones"]
+    CI --> BB["Biblioteca · /biblioteca.html"]
+    CI --> FM
+    CI -. "métodos de observación" .-> AM
+    AP --> AC["Práctica · /territorio.html#territorio-actividades"]
+    AP -. "recorridos" .-> FL
+    AP -. "preguntas de memoria" .-> HI
+    AP -. "glosario y ficha" .-> CA
+    SO --> PR["Misión, visión y contacto · /#quienes-somos, #colabora, #contacto"]
+    SO -. "principios y créditos" .-> FM
+    CA --> DA["Indicadores de castaña · CSV y JSON"]
+    BB --> OR["Fuentes, catálogos y documentos originales"]
+~~~
+
+El [inventario de rutas](inventario-rutas.md) detalla las nueve canónicas, los capítulos, los fragmentos, los puentes y las dependencias. Los enlaces transversales llevan a una pieza existente en su ubicación principal.
+
+## Función y alcance por categoría
+
+| Categoría | Disponible para navegar | Reorganización editorial posterior | Desarrollo futuro |
+| --- | --- | --- | --- |
+| Inicio | Presentación, historias breves y accesos regionales y temáticos. | Ordenar las entradas por intención y distinguir presentación de exploración. | Portada definitiva en su fase de diseño. |
+| Nuestra región | Ubicación, clima, provincias y distritos, lecturas de Historia, personas y cambios económicos. | Separar la explicación geográfica de la tarea de consultar capas. Organizar cultura y economía junto a sus fuentes. | Fichas territoriales autónomas cuando haya contenido y trazabilidad suficientes. |
+| Naturaleza | Biodiversidad, flora, fauna, bosques, ríos, humedales, manejo y ficha de Castaña. | Relacionar procesos ecológicos, ambientes y especies. Mantener contexto y procedencia de las cifras. | Fichas verificadas de otras especies y más recorridos sobre ecosistemas. |
+| Atlas interactivo | Visor regional de seis capas, visor de Áreas protegidas, explicaciones cartográficas. | Orientar por tarea y enlazar cada capa con su lectura y su fuente. | Nuevas capas solo tras revisión de geometría, método, procedencia y alcance. |
+| Ambiente y conservación | Presiones ambientales, monitoreo, respuestas, áreas protegidas y manejo forestal en Flora. | Diferenciar observaciones, investigaciones y medidas de gestión. | Material documentado sobre restauración y seguimiento con ámbito y fechas. |
+| Ciencia y conocimiento | Investigaciones, Biblioteca con 78 referencias, métodos de observación y metodología. | Hacer visibles los tipos ya registrados y relacionar artículo, informe, mapa, dato y recurso educativo. Los datos de Castaña tienen acceso propio. | Nuevas síntesis y catálogos cuando existan criterios de clasificación aprobados. |
+| Aprende · Aula EcoSelva | Práctica de Territorio, recorridos de Flora, preguntas de Historia, lectura del Atlas y glosario de Castaña. | Agrupar por objetivo de aprendizaje y hacer visibles las fuentes, respuestas y alternativas HTML. | Guías docentes, infografías revisadas y glosario ambiental más amplio. |
+| Sobre EcoSelva | Propósito, misión, visión, colaboración, contacto, metodología y créditos en contexto. | Reunir principios y responsabilidad editorial con acceso secundario. | Página institucional propia cuando la información justifique una lectura autónoma. |
+
+La Biblioteca conserva la clasificación y los registros vigentes. El campo de tipo ya distingue artículos científicos, publicaciones académicas, fuentes e informes institucionales, normas, documentos y servicios cartográficos. Un registro puede enlazar lecturas, conjuntos de datos o actividades relacionadas conservando su categoría documental original.
+
+## Navegación principal y secundaria
+
+| Control principal | Destinos en la navegación compartida |
+| --- | --- |
+| Nuestra región | Ubicación y provincias; Geografía y clima; Historia regional; Pueblos y cultura. |
+| Naturaleza | Biodiversidad; Flora; Fauna; Bosques amazónicos; Ríos; Humedales; Ficha de castaña. |
+| Atlas | Atlas regional; Mapa de áreas protegidas; Fuentes de los mapas. |
+| Conservación | Ambiente de Madre de Dios; Áreas protegidas; Manejo del bosque. |
+| Ciencia | Investigaciones; Biblioteca; Cómo se investiga; Fuentes y metodología. |
+| Aprende | Leer un paisaje; Recorridos de flora; Preguntas de historia; Glosario de la castaña. |
+
+El logotipo abre Inicio. Sobre EcoSelva tiene acceso secundario en la cabecera y el pie. El buscador permanece junto al menú. En móvil, el botón Menú descubre la misma lista. Los desplegables nativos admiten teclado y los destinos se conservan con JavaScript desactivado.
+
+- **Migas de pan.** Orientan en páginas interiores a partir de un padre con contenido real. Historia vuelve a Nuestra región; la ficha de Castaña vuelve a Flora; Territorio identifica su función de Atlas. Los capítulos mantienen su identificación en la URL.
+- **Índice interno.** En lecturas largas, empieza por temas comprensibles y enlaza encabezados estables. El índice de Territorio da paso a la práctica y la ficha de Castaña conserva sus tres niveles de lectura.
+- **Siguiente lectura y regreso.** Ofrece una acción principal con un destino explícito. También da un camino para regresar a la categoría, sin depender del botón Atrás ni de resultados de búsqueda antiguos.
+- **Referencias.** Ubica la cita junto a la afirmación, ofrece el contexto de uso y conserva el original y el enlace profundo. En capas y tablas, destaca fecha, ámbito, método y límites.
+- **Fichas y cartografía.** «Castaña → castañales → manejo → estudios» enlaza [ficha](../fichas/castana.html), [castañales](../territorio.html#territorio-castanales), [manejo](../flora.html#flora-manejo) e [investigaciones](../index.html#investigaciones). «Río Tambopata → cuencas → Atlas → áreas protegidas» enlaza la [lectura de ríos](../territorio.html#territorio-rios), el [visor regional](../territorio.html) y el [mapa temático](../areas-protegidas.html#explorar).
+- **Aula transversal.** Las lecturas remiten a una actividad relacionada cuando existe. Territorio ofrece una salida a su práctica; Historia enlaza [memoria](../historia.html#memoria) y sus [fuentes](../historia.html#fuentes). El menú Aprende reúne estos accesos para quien llega con una intención educativa.
+
+## Modelo de profundidad
+
+| Nivel | Qué permite hacer | Aplicación con contenido actual |
+| --- | --- | --- |
+| Descubre | Orientarse y reconocer un asunto mediante lenguaje cotidiano, imágenes acreditadas y una pregunta concreta. | Localizador de Madre de Dios, fauna en portada y lo esencial de Castaña. |
+| Comprende | Explicar un proceso, comparar ambientes o poner a prueba una interpretación. | Recorridos de Flora, lectura del Atlas, práctica de paisaje y capítulos de Historia. |
+| Profundiza | Examinar datos, método, limitaciones y referencias originales. | Biblioteca, metadatos de mapas e indicadores y descargas de Castaña. |
+
+La profundidad funciona como criterio editorial flexible. La ficha de Castaña usa tramos explícitos; la Biblioteca sirve directamente a la consulta de evidencia; un mapa combina orientación, lectura y metadatos. Los [recorridos de usuario](recorridos-usuario-v2.md) y las [familias de plantillas](plantillas-editoriales-v2.md) desarrollan esos usos.

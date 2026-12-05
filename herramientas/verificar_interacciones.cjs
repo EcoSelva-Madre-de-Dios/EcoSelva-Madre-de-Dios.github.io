@@ -6,6 +6,65 @@ const fs = require('node:fs');
 const base = process.argv[2] || 'http://127.0.0.1:8765/';
 const pages = ['index.html', 'flora.html', 'territorio.html', 'ambiente.html', 'biblioteca.html', 'historia.html', 'areas-protegidas.html', 'fichas/castana.html', 'fuentes-metodologia.html'];
 const results = [];
+const sections = ['Nuestra región', 'Naturaleza', 'Atlas', 'Conservación', 'Ciencia', 'Aprende'];
+const primarySection = new Map([
+    ['flora.html', 'Naturaleza'], ['fichas/castana.html', 'Naturaleza'], ['historia.html', 'Nuestra región'],
+    ['territorio.html', 'Atlas'], ['ambiente.html', 'Conservación'], ['areas-protegidas.html', 'Conservación'],
+    ['biblioteca.html', 'Ciencia'], ['fuentes-metodologia.html', 'Ciencia']
+]);
+
+async function checkNavigation(page, file, width) {
+    const header = page.locator('.menu.container');
+    const nav = header.locator('#selva-menu-navegacion');
+    const summaries = nav.locator('summary');
+    assert.deepEqual(await summaries.allTextContents(), sections);
+    assert.equal(await header.locator('.logo').evaluate(link => new URL(link.href).pathname), new URL('index.html', base).pathname);
+    assert(await header.getByRole('link', { name: 'Sobre EcoSelva', exact: true }).isVisible());
+    assert.equal(await page.locator('footer').getByRole('link', { name: 'Sobre EcoSelva', exact: true }).count(), 1);
+    assert.equal(await header.getByRole('button', { name: 'Buscar en EcoSelva' }).count(), 1);
+    if (primarySection.has(file)) {
+        assert.equal(await nav.locator('summary[aria-current="true"]').textContent(), primarySection.get(file));
+        assert.equal(await nav.locator('a[aria-current="page"]').evaluate(link => new URL(link.href).pathname), new URL(file, base).pathname);
+    } else {
+        assert.equal(await header.locator('.logo').getAttribute('aria-current'), 'page');
+    }
+    const control = header.locator('.selva-menu-control');
+    const compact = await control.isVisible();
+    if (compact) {
+        await control.press('Enter');
+        assert.equal(await control.getAttribute('aria-expanded'), 'true');
+    }
+    await summaries.first().press('Enter');
+    assert(await nav.getByRole('link', { name: /Historia regional/ }).isVisible());
+    if (file === 'index.html') {
+        for (const summary of (await summaries.all()).slice(1)) {
+            await summary.press('Enter');
+            await page.waitForFunction(() => document.querySelectorAll('#selva-menu-navegacion details[open]').length === 1);
+            assert(await summary.evaluate(node => node.parentElement.open));
+            const box = await nav.locator('details[open] .selva-nav-mega-panel').boundingBox();
+            assert(box && box.x >= 0 && box.x + box.width <= width + 1);
+        }
+        if ([390, 1440].includes(width)) await accessible(page, '#selva-menu-navegacion');
+        if (compact) {
+            const origin = nav.locator('[data-nav-section=aprende] summary');
+            await page.keyboard.press('Control+K');
+            assert(await page.locator('.eco-search-dialog[open]').isVisible());
+            await page.keyboard.press('Escape');
+            await page.waitForFunction(() => document.activeElement.closest('[data-nav-section=aprende]'));
+            assert(await origin.evaluate(node => node === document.activeElement));
+        }
+    }
+    const activeSummary = await nav.locator('details[open] summary').textContent();
+    await page.keyboard.press('Escape');
+    assert.equal(await nav.locator('details[open]').count(), 0);
+    assert(await summaries.filter({ hasText: activeSummary }).evaluate(node => node === document.activeElement));
+    if (compact) {
+        await page.keyboard.press('Escape');
+        assert.equal(await control.getAttribute('aria-expanded'), 'false');
+        assert(await control.evaluate(node => node === document.activeElement));
+    }
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+}
 async function accessible(page, selector) {
     let builder = new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']);
     if (selector) builder = builder.include(selector);
@@ -28,23 +87,7 @@ async function accessible(page, selector) {
             assert.equal(await page.locator('h1').count(), 1, file + ': un título principal');
             assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, file + ': desborde horizontal a ' + width);
             if ([390, 1440].includes(width)) await accessible(page);
-            if (file !== 'index.html') {
-                const header = page.locator('.menu.container');
-                const menuControl = header.locator('label[for="menu"]');
-                if (await menuControl.isVisible()) await menuControl.click();
-                const region = header.locator('.selva-nav-desplegable--region details');
-                await region.locator('summary').click();
-                assert(await region.getByRole('link', { name: /Historia regional/ }).isVisible());
-                assert(await region.getByRole('link', { name: /Áreas protegidas/ }).isVisible());
-                assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
-                await page.keyboard.press('Escape');
-                assert.equal(await region.getAttribute('open'), null);
-                assert(await region.locator('summary').evaluate(e => document.activeElement === e));
-                if (await menuControl.isVisible()) {
-                    await page.keyboard.press('Escape');
-                    assert.equal(await header.locator('#menu').isChecked(), false);
-                }
-            }
+            await checkNavigation(page, file, width);
         }
         await page.goto(new URL('index.html', base).href);
         assert(await page.locator('a[href="mailto:ecoselvamadrededios@gmail.com"]').isVisible());
@@ -76,18 +119,15 @@ async function accessible(page, selector) {
             await page.keyboard.press('Escape');
             assert(await trigger.evaluate(e => e === document.activeElement));
         }
-        const menu = page.locator('label[for="menu"]');
-        if (await menu.isVisible()) {
-            await menu.click();
-            const region = page.locator('.selva-nav-desplegable--region details');
-            await region.locator('summary').click();
-            assert(await region.locator('a[href="historia.html"]').isVisible());
-            assert(await region.locator('a[href="areas-protegidas.html"]').isVisible());
-            await page.keyboard.press('Escape');
-            assert.equal(await region.getAttribute('open'), null);
-            await page.keyboard.press('Escape');
-            assert.equal(await page.locator('#menu').isChecked(), false);
-        }
+        const menu = page.locator('.selva-menu-control');
+        if (await menu.isVisible()) await menu.press('Enter');
+        const region = page.locator('[data-nav-section=region] details');
+        await region.locator('summary').press('Enter');
+        await region.getByRole('link', { name: /Ubicación y provincias/ }).press('Enter');
+        await page.waitForFunction(() => document.activeElement.id === 'conoce-madre-de-dios');
+        assert.equal(new URL(page.url()).hash, '#conoce-madre-de-dios');
+        assert.equal(await region.locator('summary').getAttribute('aria-current'), 'true');
+        if (await menu.isVisible()) assert.equal(await menu.getAttribute('aria-expanded'), 'false');
         const search = page.locator('.menu.container > .eco-search-trigger');
         assert(await search.isVisible());
         await page.keyboard.press('Control+K');
@@ -198,6 +238,7 @@ async function accessible(page, selector) {
             await page.goto(new URL('index.html#territorio-actividades', base).href);
             await page.waitForURL('**/territorio.html#territorio-actividades');
             assert(await page.getByRole('heading', { name: 'Practica cómo leer un paisaje' }).isVisible());
+            assert.equal(await page.locator('[data-nav-section=aprende] summary').getAttribute('aria-current'), 'true');
             await page.locator('[data-territorio-respuesta="rio"]').click();
             assert.match(await page.locator('[data-territorio-quiz] [role="status"]').innerText(), /Correcto/);
             await page.goto(new URL('territorio.html#territorio-funcion-rio', base).href);
@@ -271,6 +312,15 @@ async function accessible(page, selector) {
     console.log('Correcto: selección antes de la descarga, fuentes con fallo de red y reintento.');
     const noJS = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
     const page = await noJS.newPage();
+    await page.goto(new URL('index.html', base).href);
+    await page.getByRole('checkbox', { name: 'Menú principal' }).press('Space');
+    const nativeMenu = page.locator('#selva-menu-navegacion');
+    assert(await nativeMenu.isVisible());
+    const learn = nativeMenu.locator('[data-nav-section=aprende] details');
+    await learn.locator('summary').press('Enter');
+    await learn.getByRole('link', { name: /Leer un paisaje/ }).click();
+    await page.waitForURL('**/territorio.html#territorio-actividades');
+    assert(await page.getByRole('heading', { name: 'Practica cómo leer un paisaje' }).isVisible());
     for (const file of ['index.html', 'flora.html', 'territorio.html']) {
         await page.goto(new URL(file, base).href);
         assert(await page.locator('main').isVisible());

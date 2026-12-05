@@ -6,55 +6,70 @@ import json
 from datetime import date
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = {
-    'ambiente.html': ('index.html#ambiente', 'Volver a Ambiente'),
-    'flora.html': ('index.html#biodiversidad', 'Volver a Biodiversidad'),
-    'territorio.html': ('index.html#conoce-madre-de-dios', 'Volver a Conoce Madre de Dios'),
-    'historia.html': ('index.html#conoce-madre-de-dios', 'Volver a Conoce Madre de Dios'),
-    'areas-protegidas.html': ('index.html#conoce-madre-de-dios', 'Volver a Conoce Madre de Dios'),
-    'biblioteca.html': ('index.html#seguir-explorando', 'Volver a explorar'),
-    'fuentes-metodologia.html': ('territorio.html', 'Volver a Territorio'),
-    'fichas/castana.html': ('flora.html', 'Volver a Flora'),
-}
+PAGES = (
+    'ambiente.html', 'flora.html', 'territorio.html', 'historia.html',
+    'areas-protegidas.html', 'biblioteca.html', 'fuentes-metodologia.html', 'fichas/castana.html',
+)
 
-REGION_LINKS = (
-    ('index.html#conoce-madre-de-dios', 'Ubicación y provincias', 'Mapa localizador, capitales y distritos.', 'mapas'),
-    ('territorio.html', 'Territorio y atlas', 'Bosques, ríos, humedales y cartografía.', 'bosques'),
-    ('historia.html', 'Historia regional', 'Pueblos, procesos y memoria del territorio.', 'documentos'),
-    ('areas-protegidas.html', 'Áreas protegidas', 'Espacios de conservación y gestión.', 'conservacion'),
+SECTIONS = (
+    ('region', 'Nuestra región', (
+        ('index.html#conoce-madre-de-dios', 'Ubicación y provincias', 'Localizador, capitales y distritos.', 'mapas'),
+        ('territorio.html#conoce-geografia', 'Geografía y clima', 'Relieve, cuencas y climas de Madre de Dios.', 'mapas'),
+        ('historia.html', 'Historia regional', 'Pueblos, economía y cambios en el territorio.', 'documentos'),
+        ('territorio.html#conoce-personas', 'Pueblos y cultura', 'Lenguas, comunidades y saberes del bosque.', 'educacion'),
+    )),
+    ('naturaleza', 'Naturaleza', (
+        ('index.html#biodiversidad', 'Biodiversidad', 'Flora y fauna en cifras, con sus fuentes.', 'biodiversidad'),
+        ('flora.html', 'Flora', 'Plantas, productos y usos del bosque.', 'flora'),
+        ('index.html#selva-biodiversidad-panel-fauna', 'Fauna', 'Grupos y ejemplos de animales amazónicos.', 'fauna'),
+        ('territorio.html#territorio-bosques', 'Bosques amazónicos', 'Cobertura vegetal, castañales y otros ambientes.', 'bosques'),
+        ('territorio.html#territorio-rios', 'Ríos', 'Trazados, cuencas y dinámica fluvial.', 'mapas'),
+        ('territorio.html#territorio-humedales', 'Humedales', 'Lagunas, pantanos y aguajales.', 'mapas'),
+        ('fichas/castana.html', 'Ficha de castaña', 'Ecología, recolección y datos regionales.', 'flora'),
+    )),
+    ('atlas', 'Atlas', (
+        ('territorio.html', 'Atlas regional', 'Provincias, distritos, bosques, ríos y humedales.', 'mapas'),
+        ('areas-protegidas.html#explorar', 'Mapa de áreas protegidas', 'Visor temático de conservación.', 'conservacion'),
+        ('fuentes-metodologia.html#metodologia-cartografica', 'Fuentes de los mapas', 'Procedencia, escalas y límites de interpretación.', 'datos'),
+    )),
+    ('conservacion', 'Conservación', (
+        ('ambiente.html', 'Ambiente de Madre de Dios', 'Cambios en el bosque y el agua, minería e incendios.', 'conservacion'),
+        ('areas-protegidas.html', 'Áreas protegidas', 'Espacios, categorías y formas de gestión.', 'conservacion'),
+        ('flora.html#flora-manejo', 'Manejo del bosque', 'Regeneración y aprovechamiento de recursos.', 'bosques'),
+    )),
+    ('ciencia', 'Ciencia', (
+        ('index.html#investigaciones', 'Investigaciones', 'Estudios sobre el uso del bosque y la castaña.', 'ciencia'),
+        ('biblioteca.html', 'Biblioteca', 'Estudios, informes y mapas con sus fuentes.', 'biblioteca'),
+        ('ambiente.html#monitoreo', 'Cómo se investiga', 'Campo, mapas e imágenes satelitales.', 'satelite'),
+        ('fuentes-metodologia.html', 'Fuentes y metodología', 'Criterios, alcances y referencias.', 'datos'),
+    )),
+    ('aprende', 'Aprende', (
+        ('territorio.html#territorio-actividades', 'Leer un paisaje', 'Práctica de observación e interpretación en tres pasos.', 'mapas'),
+        ('flora.html#flora-recorrido', 'Recorridos de flora', 'Aprende cómo se usan y manejan las plantas.', 'flora'),
+        ('historia.html#memoria', 'Preguntas de historia', 'Reflexiona a partir de la memoria y las fuentes.', 'documentos'),
+        ('fichas/castana.html#glosario', 'Glosario de la castaña', 'Términos de la ficha de especie.', 'educacion'),
+    )),
 )
-BIODIVERSITY_LINKS = (
-    ('index.html#biodiversidad', 'Biodiversidad', 'Flora y fauna de Madre de Dios.', 'biodiversidad'),
-    ('flora.html', 'Flora', 'Plantas, productos y usos del bosque.', 'flora'),
-    ('ambiente.html', 'Ambiente', 'Cambios, presiones y conservación.', 'conservacion'),
-)
-ECOSYSTEM_LINKS = (
-    ('index.html#quienes-somos', 'Sobre EcoSelva', 'Propósito, misión y visión.', 'educacion'),
-    ('index.html#colabora', 'Colabora', 'Formas de participar y aportar.', 'colabora-acordar'),
-    ('biblioteca.html', 'Biblioteca', 'Fuentes y documentos para explorar.', 'biblioteca'),
-    ('fuentes-metodologia.html', 'Fuentes y metodología', 'Criterios, alcances y referencias.', 'datos'),
-)
+
+# Estos fragmentos históricos de la portada abren el contenido de Naturaleza.
+LINK_ALIASES = {
+    'index.html#biodiversidad': ('programas',),
+}
 
 
 def _target(href, prefix, home):
-    if home and href == 'index.html':
-        return '#inicio'
     if home and href.startswith('index.html#'):
         return href[len('index.html'):]
     return prefix + href
 
 
-def _is_current(page, href):
-    if page == 'index.html':
-        return href == 'index.html'
-    return href.split('#', 1)[0] == page
-
-
 def _item(prefix, page, home, href, title, description, icon):
-    current = ' aria-current="page"' if _is_current(page, href) else ''
+    current = ' data-nav-page aria-current="page"' if href == page else ''
+    aliases = LINK_ALIASES.get(href)
+    alias_attr = f' data-nav-aliases="{" ".join(aliases)}"' if aliases else ''
     target = escape(_target(href, prefix, home), quote=True)
     return (
-        '<li><a class="selva-nav-mega-link" href="' + target + '"' + current + '>'
+        '<li><a class="selva-nav-mega-link" href="' + target + '"' + current + alias_attr + '>'
         '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="' + prefix
         + 'images/ecoselva-iconos.svg#' + icon + '"></use></svg>'
         '<span><strong>' + escape(title) + '</strong><small>' + escape(description) + '</small></span>'
@@ -62,14 +77,13 @@ def _item(prefix, page, home, href, title, description, icon):
     )
 
 
-def _dropdown(prefix, page, home, label, eyebrow, links, modifier):
+def _dropdown(prefix, page, home, section, label, links):
     items = ''.join(_item(prefix, page, home, *item) for item in links)
-    active = ' aria-current="page"' if any(_is_current(page, item[0]) for item in links) else ''
+    active = ' aria-current="true"' if any(item[0] == page for item in links) else ''
     return (
-        f'<li class="selva-nav-desplegable selva-nav-desplegable--{modifier}"><details>'
+        f'<li class="selva-nav-desplegable selva-nav-desplegable--{section}" data-nav-section="{section}"><details name="eco-menu-tematico">'
         f'<summary{active}><span class="selva-nav-label">{escape(label)}</span></summary>'
-        '<div class="selva-nav-mega-panel"><p class="selva-nav-mega-eyebrow">' + escape(eyebrow)
-        + '</p><ul>' + items + '</ul></div></details></li>'
+        '<div class="selva-nav-mega-panel"><ul>' + items + '</ul></div></details></li>'
     )
 
 
@@ -83,31 +97,25 @@ def _search_trigger():
 
 
 def navigation(prefix='', page='index.html', home=False):
-    home_current = ' aria-current="page"' if page == 'index.html' else ''
-    menu = (
-        '<ul class="selva-nav-principal">'
-        '<li><a href="' + escape(_target('index.html', prefix, home), quote=True) + '"' + home_current + '>Inicio</a></li>'
-        + _dropdown(prefix, page, home, 'Región y territorio', 'Geografía regional', REGION_LINKS, 'region')
-        + _dropdown(prefix, page, home, 'Selva y biodiversidad', 'Nuestra selva', BIODIVERSITY_LINKS, 'biodiversidad')
-        + '<li><a href="' + escape(_target('index.html#investigaciones', prefix, home), quote=True) + '">Ciencia y datos</a></li>'
-        + _dropdown(prefix, page, home, 'EcoSelva', 'Conócenos y únete', ECOSYSTEM_LINKS, 'ecoselva')
-        + '<li><a href="' + escape(_target('index.html#contacto', prefix, home), quote=True) + '">Contacto</a></li>'
-        '</ul>'
-    )
-    logo_href = '#inicio' if home else prefix + 'index.html'
+    home_current = ' data-nav-page aria-current="page"' if home else ''
+    menu = '<ul class="selva-nav-principal">' + ''.join(
+        _dropdown(prefix, page, home, *section) for section in SECTIONS
+    ) + '</ul>'
+    logo_href = 'index.html' if home else prefix + 'index.html'
+    about_href = _target('index.html#quienes-somos', prefix, home)
     logo_loading = ' fetchpriority="high"' if home else ''
     wrapper = 'div' if home else 'header'
     classes = 'menu container eco-home-header' if home else 'menu container eco-global-header'
     return (
         f'<{wrapper} class="{classes}">'
-        f'<a href="{logo_href}" class="logo" aria-label="EcoSelva Madre de Dios · inicio">'
+        f'<a href="{logo_href}" class="logo"{home_current} aria-label="EcoSelva Madre de Dios · inicio">'
         f'<img width="256" height="256" src="{prefix}images/logo-ecoselva-educacion-256.webp" '
         f'alt="EcoSelva Madre de Dios" decoding="async"{logo_loading}></a>'
-        '<input class="selva-menu-toggle" type="checkbox" id="menu" hidden>'
-        '<label class="selva-menu-control" for="menu" role="button" tabindex="0" '
-        'aria-label="Abrir o cerrar menú" aria-controls="selva-menu-navegacion" aria-expanded="false">'
+        '<input class="selva-menu-toggle" type="checkbox" id="menu" aria-label="Menú principal" aria-controls="selva-menu-navegacion">'
+        '<label class="selva-menu-control" for="menu">'
         '<span class="selva-menu-control-lineas" aria-hidden="true"></span><span>Menú</span></label>'
         '<nav class="navbar" id="selva-menu-navegacion" aria-label="Navegación principal">' + menu + '</nav>'
+        + f'<a class="eco-nav-secondary" href="{about_href}">Sobre EcoSelva</a>'
         + _search_trigger()
         + f'</{wrapper}>'
     )
@@ -126,7 +134,7 @@ def fragments(page):
     review_text = f'{day.day} de {months[day.month-1]} de {day.year}'
     header = '<!-- sitio:cabecera -->\n' + navigation(prefix, page) + '\n<!-- /sitio:cabecera -->'
     footer = f'''<!-- sitio:pie -->
-<footer class="eco-global-footer eco-wide"><span>EcoSelva Madre de Dios</span><span class="eco-footer-review">Revisión de fuentes: <time datetime="{review}">{review_text}</time></span><nav aria-label="Enlaces del sitio"><a href="{prefix}index.html">Inicio</a><a href="{prefix}biblioteca.html">Biblioteca</a><a href="{prefix}fuentes-metodologia.html">Fuentes y metodología</a><a href="mailto:ecoselvamadrededios@gmail.com">Contacto</a><a href="#contenido">Volver al comienzo ↑</a></nav></footer>
+<footer class="eco-global-footer eco-wide"><span>EcoSelva Madre de Dios</span><span class="eco-footer-review">Revisión de fuentes: <time datetime="{review}">{review_text}</time></span><nav aria-label="Enlaces del sitio"><a href="{prefix}index.html">Inicio</a><a href="{prefix}biblioteca.html">Biblioteca</a><a href="{prefix}fuentes-metodologia.html">Fuentes y metodología</a><a href="{prefix}index.html#quienes-somos">Sobre EcoSelva</a><a href="{prefix}index.html#colabora">Colabora</a><a href="mailto:ecoselvamadrededios@gmail.com">Contacto</a><a href="#contenido">Volver al comienzo ↑</a></nav></footer>
 <!-- /sitio:pie -->'''
     return header, footer
 

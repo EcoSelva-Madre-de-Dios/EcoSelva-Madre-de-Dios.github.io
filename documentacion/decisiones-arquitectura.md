@@ -21,3 +21,11 @@ La fotografía del río Tambopata de Andreas König se usa en Inicio para ubicar
 ## 2026-12-05 · Alcance de los recuentos de fauna
 
 **Pendiente de revisión científica.** El reporte de CEPLAN de diciembre de 2024 cita los valores 214, 755, 132 y 124 al describir áreas naturales protegidas. En el pasaje no se documentan el alcance geográfico exacto, el periodo o el método de esos recuentos. Se mantienen los valores y el enlace en el registro. La descripción de lectura y de catálogo los presenta como cifras citadas por la fuente. [Informe de CEPLAN, página 23](https://cdn.www.gob.pe/uploads/document/file/7432540/6332224-19-madre-de-dios_informacion-para-el-planeamiento-con-enfoque-territorial_dic2024.pdf?v=1735362686#page=23)
+
+## Fase 01 · Arquitectura temática y destinos
+
+**Aplicada localmente, en revisión.** El punto de restauración de la Fase 00.2 es `9d29b0f269a01ab4ebe476d0cf97812ad439c02e`. Se adoptó una navegación compartida de seis accesos, con Inicio en el logotipo, Sobre EcoSelva como enlace secundario y buscador global. Los nombres breves Atlas, Conservación y Ciencia corresponden a sus categorías completas en la [arquitectura propuesta](arquitectura-informacion-v2.md).
+
+Se conservaron las nueve canónicas, los 86 puentes, los fragmentos recuperados y los enlaces parametrizados de fauna. Una pieza conserva su URL y ubicación principal; los accesos desde otras categorías enlazan ese mismo contenido. Atlas regional y visor de Áreas protegidas mantienen sus ámbitos. Aprende reúne materiales existentes mediante enlaces directos, y los futuros centros temáticos, fichas territoriales y recursos docentes se documentan como desarrollos posteriores.
+
+El menú usa controles HTML nativos para abrir los destinos sin JavaScript. La mejora progresiva organiza foco, estado activo y cierre mediante Escape. El generador de navegación mantiene la cabecera y los pies compartidos; la paleta, los tokens, los modelos de datos y la tecnología del portal son los de la línea base.

@@ -58,68 +58,14 @@ document.addEventListener("DOMContentLoaded", () => {
         currentYear.textContent = String(new Date().getFullYear());
     }
 
-    const navbar = document.querySelector(".navbar");
-    if (navbar) {
-        const navigationLinks = [...navbar.querySelectorAll('a[href^="#"]')];
-        const dropdowns = [...navbar.querySelectorAll(".selva-nav-desplegable details")];
-        const menuBar = navbar.closest(".menu");
-
+    const menuBar = document.querySelector(".menu.container");
+    if (menuBar) {
         const updateMenuSurface = () => {
-            menuBar?.classList.toggle("selva-menu-scrolled", window.scrollY > 48);
+            menuBar.classList.toggle("selva-menu-scrolled", window.scrollY > 48);
         };
-
-        const setActiveNavigationLink = (activeLink) => {
-            navigationLinks.forEach((link) => link.removeAttribute("aria-current"));
-            if (activeLink) {
-                activeLink.setAttribute("aria-current", "location");
-            }
-
-            dropdowns.forEach((dropdown) => {
-                const dropdownSummary = dropdown.querySelector("summary");
-                const activeDropdownLink = dropdown.querySelector('a[aria-current="location"]');
-                if (activeDropdownLink) {
-                    dropdownSummary.setAttribute("aria-current", "location");
-                } else {
-                    dropdownSummary.removeAttribute("aria-current");
-                }
-            });
-        };
-
-        [...navbar.querySelectorAll("a[href]")].forEach((link) => {
-            link.addEventListener("click", () => {
-                setActiveNavigationLink(link);
-            });
-        });
-
-        const updateActiveNavigation = () => {
-            const targets = navigationLinks
-                .map((link) => ({
-                    link,
-                    target: document.querySelector(link.getAttribute("href"))
-                }))
-                .filter(({ target }) => target);
-            let activeLink = targets[0]?.link;
-
-            targets.forEach(({ link, target }) => {
-                if (target.getBoundingClientRect().top <= 150) {
-                    activeLink = link;
-                }
-            });
-            setActiveNavigationLink(activeLink);
-        };
-
-        window.addEventListener("scroll", updateActiveNavigation, { passive: true });
-        window.addEventListener("resize", updateActiveNavigation);
         window.addEventListener("scroll", updateMenuSurface, { passive: true });
-        window.addEventListener("resize", updateMenuSurface);
-        window.addEventListener("hashchange", () => {
-            const activeLink = navigationLinks.find((link) => link.hash === window.location.hash);
-            if (activeLink) {
-                setActiveNavigationLink(activeLink);
-            }
-        });
+        window.addEventListener("resize", updateMenuSurface, { passive: true });
         updateMenuSurface();
-        updateActiveNavigation();
     }
     const biodiversity = document.querySelector("#biodiversidad");
     if (biodiversity) {

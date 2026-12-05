@@ -159,9 +159,6 @@
   .selva-fauna-comparacion figcaption{display:block}
   .selva-fauna-comparacion figcaption span{display:block;margin-top:4px}
 }
-@media(max-width:1180px){
-  .eco-site .menu .eco-search-trigger{order:2;margin-left:auto}
-}
 @media(max-width:520px){
   .eco-search-trigger>span:nth-child(2){display:none}
   .eco-search-trigger{width:42px;justify-content:center;padding:8px}
