@@ -55,3 +55,9 @@ El artefacto de control se genera con `herramientas/preparar_publicacion.py` des
 Chromium comprobó el foco al abrir y cerrar menús, el retorno del buscador y del comunicado, el desplazamiento del panel compacto, el cierre persistente, la respuesta y reinicio de la práctica, el zoom de la muestra cartográfica y los controles táctiles principales de al menos 44 × 44 px. Se comprobó el desbordamiento con texto al 200 % en los tres tamaños de captura y a 320 px con JavaScript desactivado. Axe registró cero hallazgos en los 15 estados examinados. La revisión en otros motores, lectores de pantalla y dispositivos físicos queda pendiente.
 
 La galería contiene 66 referencias declaradas con sus recursos y anclas locales comprobados. El artefacto local de control `f82bf1ae2fe5` contiene 125 recursos de publicación iguales al punto de restauración y `.nojekyll`. Se verificó una cobertura de cero prototipos en el artefacto. Las 37 capturas tienen los tres tamaños documentados.
+
+## Aplicación de la Fase 03
+
+La cabecera clara, el pie, el buscador y el aviso piloto se sirven en las nueve rutas. La navegación conserva seis grupos y 25 destinos. Los grupos pequeños usan un panel de una columna en escritorio y Naturaleza admite dos. En móvil, el panel desplazable incluye Sobre EcoSelva. El foco continúa visible al abrir, al recorrer los destinos y al volver a los controles.
+
+El aviso aparece plegado en el HTML. Conserva texto, sugerencias, cierre persistente y reapertura desde el pie. Si JavaScript está desactivado, el texto sigue disponible mediante el despliegue nativo y el acceso de búsqueda lleva a Biblioteca. [Rediseño e implementación](redisenio-portada-v2.md)

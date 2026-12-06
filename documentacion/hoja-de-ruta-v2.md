@@ -6,8 +6,8 @@
 | 00.1 | Conciliación y seguridad del repositorio | Completada según el informe entregado |
 | 00.2 | Integración y estabilización técnica | Aceptada; punto local `9d29b0f` |
 | 01 | Arquitectura de información | Aceptada; punto local `47e7ec2` |
-| 02 | Identidad visual y sistema de diseño | Propuestas locales listas para revisión |
-| 03 | Rediseño de la página de inicio | Pendiente |
+| 02 | Identidad visual y sistema de diseño | Aprobada para implementar; punto local `d56706d` |
+| 03 | Rediseño de la página de inicio | Implementación local en revisión |
 | 04 | Nuestra región | Pendiente |
 | 05 | Naturaleza y biodiversidad | Pendiente |
 | 06 | Atlas interactivo | Pendiente |
@@ -36,4 +36,11 @@ Las fases de diseño empiezan tras la revisión de la integración local. La aut
 
 - Dirección artística y sistema visual examinados mediante comparaciones de cabecera, tipografía, color, componentes y portada.
 - Galería y capturas locales disponibles en escritorio, tableta y móvil. El artefacto de control conserva las entradas públicas y excluye los prototipos.
-- Revisión del propietario de marca, cabecera, fuentes, tokens, aviso y propuestas editoriales antes de aplicar el sistema. La Fase 03 permanece pendiente. [Dirección artística](direccion-artistica-v2.md) · [Sistema de diseño](sistema-diseno-v2.md) · [Galería y componentes](componentes-visuales-v2.md)
+- Revisión del propietario de marca, cabecera, fuentes, tokens, aviso y propuestas editoriales antes de aplicar el sistema. La dirección editorial científica amazónica y la cabecera clara se aprobaron para la Fase 03. [Dirección artística](direccion-artistica-v2.md) · [Sistema de diseño](sistema-diseno-v2.md) · [Galería y componentes](componentes-visuales-v2.md)
+
+
+## Criterios de salida de la fase 03
+
+- Inicio presenta los nueve bloques editoriales, con lecturas, fuentes y enlaces históricos preservados.
+- La cabecera, el buscador, el aviso y el pie se comprueban en las nueve rutas.
+- El artefacto local y las capturas están disponibles para revisión. La Fase 04 queda pendiente de la revisión del resultado. [Rediseño de Inicio](redisenio-portada-v2.md)

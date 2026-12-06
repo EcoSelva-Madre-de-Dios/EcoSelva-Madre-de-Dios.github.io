@@ -380,6 +380,7 @@
     document.addEventListener('DOMContentLoaded', () => {
         const trigger = document.querySelector('.eco-search-trigger');
         if (!trigger || !window.ecoDialog) return;
+        trigger.hidden = false;
         const dialog = document.createElement('dialog');
         dialog.id = 'eco-search-dialog';
         dialog.className = 'eco-search-dialog';

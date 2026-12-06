@@ -58,15 +58,6 @@ document.addEventListener("DOMContentLoaded", () => {
         currentYear.textContent = String(new Date().getFullYear());
     }
 
-    const menuBar = document.querySelector(".menu.container");
-    if (menuBar) {
-        const updateMenuSurface = () => {
-            menuBar.classList.toggle("selva-menu-scrolled", window.scrollY > 48);
-        };
-        window.addEventListener("scroll", updateMenuSurface, { passive: true });
-        window.addEventListener("resize", updateMenuSurface, { passive: true });
-        updateMenuSurface();
-    }
     const biodiversity = document.querySelector("#biodiversidad");
     if (biodiversity) {
         const tabList = biodiversity.querySelector(".selva-biodiversidad-tabs");

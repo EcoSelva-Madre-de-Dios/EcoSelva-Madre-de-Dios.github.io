@@ -20,7 +20,8 @@ import actualizar_navegacion
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = 'https://ecoselva-madre-de-dios.github.io'
 PAGES = ('index.html', 'fuentes-metodologia.html', 'fichas/castana.html', 'historia.html', 'areas-protegidas.html', 'biblioteca.html', 'flora.html', 'territorio.html', 'ambiente.html')
-ENTRYPOINTS = PAGES + ('google46599e54e679b03a.html', 'robots.txt', 'sitemap.xml')
+ENTRYPOINTS = PAGES + ('google46599e54e679b03a.html', 'robots.txt', 'sitemap.xml',
+                      'tipografias/inter-OFL.txt', 'tipografias/source-serif-OFL.txt')
 
 
 class Page(HTMLParser):
@@ -222,15 +223,19 @@ def verify_conoce():
     page = AtlasPage()
     homepage = (ROOT / 'index.html').read_text(encoding='utf-8')
     page.feed(homepage)
-    if page.sequence[:2] != ['inicio', 'conoce-madre-de-dios']:
-        raise ValueError('Conoce Madre de Dios debe aparecer inmediatamente después del Hero.')
-    for id in ('conoce-ubicacion', 'conoce-provincias', 'explora-madre-de-dios',
-               'conoce-geografia', 'conoce-historia', 'conoce-personas'):
+    editorial = ['inicio', 'madre-de-dios-en-cifras', 'conoce-madre-de-dios',
+                 'explora-madre-de-dios', 'historias-amazonia', 'aula-ecoselva',
+                 'ambiente', 'investigaciones', 'quienes-somos']
+    if [id for id in page.sequence if id in editorial] != editorial:
+        raise ValueError('Inicio: faltan secciones editoriales o cambiaron de orden.')
+    for id in ('conoce-ubicacion', 'conoce-provincias', 'conoce-geografia', 'conoce-historia', 'conoce-personas'):
         if page.parents.get(id) != ('conoce-madre-de-dios',):
             raise ValueError('Conoce: resumen mal integrado: ' + id)
-    for id in ('biodiversidad', 'ambiente', 'investigaciones', 'quienes-somos', 'colabora'):
+    for id in ('explora-madre-de-dios', 'biodiversidad', 'ambiente', 'investigaciones', 'quienes-somos', 'colabora'):
         if page.parents.get(id) != ():
-            raise ValueError('Conoce: sección no independiente: ' + id)
+            raise ValueError('Inicio: sección no independiente: ' + id)
+    if 'fetchpriority="high"' not in homepage or 'id="portada-total-biblioteca"' not in homepage:
+        raise ValueError('Inicio: debe presentar la fotografía prioritaria y el total de la Biblioteca.')
     if page.map_hosts or 'type="application/json"' in homepage:
         raise ValueError('Inicio: el mapa y sus JSON deben cargar en Territorio, por intención del visitante.')
     for id in ('conoce-provincia-tambopata', 'conoce-provincia-manu', 'conoce-provincia-tahuamanu'):

@@ -63,17 +63,14 @@ def _target(href, prefix, home):
     return prefix + href
 
 
-def _item(prefix, page, home, href, title, description, icon):
+def _item(prefix, page, home, href, title, description, _icon):
     current = ' data-nav-page aria-current="page"' if href == page else ''
     aliases = LINK_ALIASES.get(href)
     alias_attr = f' data-nav-aliases="{" ".join(aliases)}"' if aliases else ''
     target = escape(_target(href, prefix, home), quote=True)
     return (
         '<li><a class="selva-nav-mega-link" href="' + target + '"' + current + alias_attr + '>'
-        '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="' + prefix
-        + 'images/ecoselva-iconos.svg#' + icon + '"></use></svg>'
-        '<span><strong>' + escape(title) + '</strong><small>' + escape(description) + '</small></span>'
-        '<b aria-hidden="true">→</b></a></li>'
+        '<strong>' + escape(title) + '</strong><small>' + escape(description) + '</small></a></li>'
     )
 
 
@@ -87,38 +84,57 @@ def _dropdown(prefix, page, home, section, label, links):
     )
 
 
-def _search_trigger():
+def _search_trigger(prefix):
     return (
         '<button class="eco-search-trigger" type="button" aria-haspopup="dialog" '
         'aria-controls="eco-search-dialog" aria-label="Buscar en EcoSelva" '
-        'aria-keyshortcuts="Control+K Meta+K" aria-expanded="false">'
-        '<span aria-hidden="true">⌕</span><span>Buscar en EcoSelva…</span><kbd>Ctrl K</kbd></button>'
+        'aria-keyshortcuts="Control+K Meta+K" aria-expanded="false" hidden>'
+        '<span aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="5.8"/>'
+        '<path d="m15.2 15.2 4 4"/></svg></span><span>Buscar</span></button>'
+        f'<noscript><a class="eco-search-fallback" href="{prefix}biblioteca.html">Biblioteca</a></noscript>'
+    )
+
+
+def brand(prefix='', classes='eco-marca-v2', current='', motto=False):
+    lema = '<em>Educar para preservar</em>' if motto else ''
+    return (
+        f'<a href="{prefix}index.html" class="{classes}"{current} aria-label="EcoSelva Madre de Dios · inicio">'
+        f'<span class="eco-brand-symbol"><img width="256" height="256" src="{prefix}'
+        'images/logo-ecoselva-educacion-256.webp" alt="" decoding="async"></span>'
+        f'<span class="eco-brand-name"><strong>EcoSelva</strong><span>Madre de Dios</span>{lema}</span></a>'
     )
 
 
 def navigation(prefix='', page='index.html', home=False):
     home_current = ' data-nav-page aria-current="page"' if home else ''
+    about_href = _target('index.html#quienes-somos', prefix, home)
     menu = '<ul class="selva-nav-principal">' + ''.join(
         _dropdown(prefix, page, home, *section) for section in SECTIONS
-    ) + '</ul>'
-    logo_href = 'index.html' if home else prefix + 'index.html'
-    about_href = _target('index.html#quienes-somos', prefix, home)
-    logo_loading = ' fetchpriority="high"' if home else ''
-    wrapper = 'div' if home else 'header'
-    classes = 'menu container eco-home-header' if home else 'menu container eco-global-header'
+    ) + f'<li><a class="eco-nav-secondary" href="{about_href}">Sobre EcoSelva</a></li></ul>'
     return (
-        f'<{wrapper} class="{classes}">'
-        f'<a href="{logo_href}" class="logo"{home_current} aria-label="EcoSelva Madre de Dios · inicio">'
-        f'<img width="256" height="256" src="{prefix}images/logo-ecoselva-educacion-256.webp" '
-        f'alt="EcoSelva Madre de Dios" decoding="async"{logo_loading}></a>'
-        '<input class="selva-menu-toggle" type="checkbox" id="menu" aria-label="Menú principal" aria-controls="selva-menu-navegacion">'
+        '<header class="menu container eco-menu-v2">'
+        + brand(prefix, classes='logo eco-marca-v2', current=home_current)
+        + _search_trigger(prefix)
+        + '<input class="selva-menu-toggle" type="checkbox" id="menu" aria-label="Menú principal" aria-controls="selva-menu-navegacion">'
         '<label class="selva-menu-control" for="menu">'
         '<span class="selva-menu-control-lineas" aria-hidden="true"></span><span>Menú</span></label>'
-        '<nav class="navbar" id="selva-menu-navegacion" aria-label="Navegación principal">' + menu + '</nav>'
-        + f'<a class="eco-nav-secondary" href="{about_href}">Sobre EcoSelva</a>'
-        + _search_trigger()
-        + f'</{wrapper}>'
+        '<nav class="navbar" id="selva-menu-navegacion" aria-label="Navegación principal">' + menu + '</nav></header>'
+        + pilot()
     )
+
+
+def pilot():
+    return """\n<aside class="eco-pilot-notice" aria-label="Comunicado piloto">
+  <div class="eco-pilot-notice__inner">
+    <details><summary id="eco-pilot-title"><strong>EcoSelva está en etapa piloto</strong><span>Ver comunicado</span></summary>
+      <div class="eco-pilot-notice__text">
+        <p>Estamos revisando contenidos, fuentes y herramientas para mejorar esta experiencia educativa sobre Madre de Dios. Si encuentras un error o deseas sugerir una mejora, puedes escribirnos.</p>
+        <a href="mailto:ecoselvamadrededios@gmail.com?subject=Sugerencia%20para%20EcoSelva">Enviar una sugerencia</a>
+      </div>
+    </details>
+    <button class="eco-pilot-close" type="button" aria-label="Cerrar comunicado piloto" hidden>×</button>
+  </div>
+</aside>"""
 
 
 def fragments(page):
@@ -134,7 +150,7 @@ def fragments(page):
     review_text = f'{day.day} de {months[day.month-1]} de {day.year}'
     header = '<!-- sitio:cabecera -->\n' + navigation(prefix, page) + '\n<!-- /sitio:cabecera -->'
     footer = f'''<!-- sitio:pie -->
-<footer class="eco-global-footer eco-wide"><span>EcoSelva Madre de Dios</span><span class="eco-footer-review">Revisión de fuentes: <time datetime="{review}">{review_text}</time></span><nav aria-label="Enlaces del sitio"><a href="{prefix}index.html">Inicio</a><a href="{prefix}biblioteca.html">Biblioteca</a><a href="{prefix}fuentes-metodologia.html">Fuentes y metodología</a><a href="{prefix}index.html#quienes-somos">Sobre EcoSelva</a><a href="{prefix}index.html#colabora">Colabora</a><a href="mailto:ecoselvamadrededios@gmail.com">Contacto</a><a href="#contenido">Volver al comienzo ↑</a></nav></footer>
+<footer class="eco-global-footer">{brand(prefix, motto=True)}<span class="eco-footer-review">Revisión de fuentes: <time datetime="{review}">{review_text}</time></span><nav aria-label="Enlaces del sitio"><a href="{prefix}index.html">Inicio</a><a href="{prefix}biblioteca.html">Biblioteca</a><a href="{prefix}fuentes-metodologia.html">Fuentes y metodología</a><a href="{prefix}index.html#quienes-somos">Sobre EcoSelva</a><a href="{prefix}index.html#colabora">Colabora</a><a href="mailto:ecoselvamadrededios@gmail.com">Contacto</a><a class="eco-pilot-reopen" href="#eco-pilot-title">Ver comunicado piloto</a><a href="#contenido">Volver al comienzo ↑</a></nav></footer>
 <!-- /sitio:pie -->'''
     return header, footer
 
@@ -149,6 +165,9 @@ def update():
         html, count = re.subn(r'<div class="menu container">.*?</div>\s*<main id="contenido"', lambda _: home_header + '\n    <main id="contenido"', html, count=1, flags=re.S)
         if count != 1:
             raise ValueError('Menú principal no encontrado en index.html')
+    total = len(json.loads((ROOT / 'datos/biblioteca/documentos.json').read_text(encoding='utf-8'))['documentos'])
+    html = re.sub(r'(<span id="portada-total-biblioteca">)\d+(</span>)',
+                  lambda match: f'{match[1]}{total}{match[2]}', html, count=1)
     index.write_text(html, encoding='utf-8', newline='\n')
 
     for page in PAGES:
@@ -170,6 +189,9 @@ def update():
 
 def check_generated():
     index = (ROOT / 'index.html').read_text(encoding='utf-8')
+    total = len(json.loads((ROOT / 'datos/biblioteca/documentos.json').read_text(encoding='utf-8'))['documentos'])
+    if f'<span id="portada-total-biblioteca">{total}</span>' not in index:
+        raise ValueError('Inicio: total de recursos desincronizado del catálogo.')
     if navigation(home=True) not in index:
         raise ValueError('Menú principal desincronizado: index.html')
     for page in PAGES:

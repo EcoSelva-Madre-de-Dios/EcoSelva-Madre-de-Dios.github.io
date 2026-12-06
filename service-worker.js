@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'ecoselva-2026-10-q';
+const CACHE_VERSION = 'ecoselva-v2-portada-1';
 const CORE = [
   '/',
   '/index.html',
@@ -12,6 +12,11 @@ const CORE = [
   '/fichas/castana.html',
   '/manifest.json',
   '/assets/eco-tokens.css',
+  '/assets/eco-portada.css',
+  '/tipografias/source-serif-4-600-latin.woff2',
+  '/tipografias/inter-latin.woff2',
+  '/tipografias/inter-italic-latin.woff2',
+  '/images/lago-sandoval-carine06.jpg',
   '/assets/eco-base.css',
   '/assets/eco-editorial.css',
   '/assets/eco-lecturas.css',

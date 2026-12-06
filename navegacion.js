@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const dropdowns = [...nav.querySelectorAll('details')];
     const sections = dropdowns.map(dropdown => dropdown.querySelector('summary'));
-    const items = [...nav.querySelectorAll('a[href]'), header.querySelector('.eco-nav-secondary')].filter(Boolean);
+    const items = [...nav.querySelectorAll('a[href]')];
     const defaultLink = header.querySelector('[data-nav-page]');
     const links = items.map(link => {
         const url = new URL(link.href);
@@ -54,6 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (restoreFocus) control.focus({ preventScroll: true });
     };
 
+    header.classList.add('eco-nav-ready');
     toggle.hidden = true;
     control.tabIndex = 0;
     control.setAttribute('role', 'button');
@@ -103,6 +104,9 @@ document.addEventListener('DOMContentLoaded', () => {
         else window.addEventListener('hashchange', focusTarget, { once: true });
     });
     header.querySelector('.eco-search-trigger')?.addEventListener('click', () => closeMenu());
+    document.addEventListener('focusin', event => {
+        if (!header.contains(event.target) && !event.target.closest('.eco-search-dialog')) closeMenu();
+    });
     document.addEventListener('click', event => {
         if (!header.contains(event.target) && !event.target.closest('.eco-search-dialog')) closeMenu();
     });

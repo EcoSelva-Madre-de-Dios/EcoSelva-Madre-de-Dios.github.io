@@ -6,7 +6,7 @@ Versión de referencia de producción `c0ad648`, con los destinos de la integrac
 
 | Ruta | Contenido |
 | --- | --- |
-| `/` | Inicio, Conoce Madre de Dios, biodiversidad y ciencia |
+| `/` | Inicio editorial, recorridos regionales, atlas, aula, conservación y ciencia |
 | `/territorio.html` | Atlas, lecturas territoriales y práctica |
 | `/flora.html` | Flora y recorridos |
 | `/historia.html` | Historia regional |
@@ -197,3 +197,15 @@ Se conservan los IDs del HTML de Inicio. Los destinos son relativos a su raíz y
 | `#territorio-provincias` | `territorio.html#territorio-provincias` |
 | `#territorio-rios` | `territorio.html#territorio-rios` |
 | `#territorio-rios-titulo` | `territorio.html#territorio-rios-titulo` |
+
+
+## Accesos incorporados en la Fase 03
+
+| Fragmento | Contenido |
+| --- | --- |
+| `/#madre-de-dios-en-cifras` | Superficie aproximada, provincias y distritos con contexto de sus fuentes. |
+| `/#historias-amazonia` | Lecturas del paisaje y Castaña junto a las historias breves existentes. |
+| `/#aula-ecoselva` | Práctica de Territorio, recorridos de Flora, preguntas de Historia y glosario de Castaña. |
+| `#eco-pilot-title` | Resumen del comunicado compartido al que apunta el pie de cada ruta. |
+
+`/#explora-madre-de-dios` identifica un bloque independiente con la imagen del mapa base y acceso al visor. `/#conoce-madre-de-dios` conserva localizador, fichas provinciales y fuentes. Los estudios destacados siguen disponibles desde `/#investigaciones`. [Mapa de migración de Inicio](redisenio-portada-v2.md)

@@ -5,6 +5,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 GROUPS = {
     'assets/eco-tokens.css': ('tokens.css',),
+    'assets/eco-portada.css': ('portada.css',),
     'assets/eco-base.css': ('style.css', 'ventanas.css', 'conoce.css', 'ecoselva.css', 'lecturas.css', 'navegacion.css', 'atlas.css', 'lectura-clara.css', 'aviso-piloto.css', 'mejoras-experiencia.css', 'conoce-atlas.css'),
     'assets/eco-editorial.css': ('editorial.css', 'ecoselva.css', 'lecturas.css', 'navegacion.css', 'atlas.css', 'lectura-clara.css', 'aviso-piloto.css', 'mejoras-experiencia.css', 'metodologia.css'),
     'assets/eco-lecturas.css': ('territorio.css', 'flora.css', 'lecturas.css', 'mejoras-territorio.css'),
@@ -18,7 +19,7 @@ def rendered(target, sources):
     for name in sources:
         source = (ROOT / name).read_text(encoding='utf-8')
         if name.endswith('.css'):
-            source = re.sub(r'url\(([\"\']?)(images/[^)\"\']+)\1\)', lambda m: 'url(' + m[1] + '../' + m[2] + m[1] + ')', source)
+            source = re.sub(r'url\(([\"\']?)((?:images|tipografias)/[^)\"\']+)\1\)', lambda m: 'url(' + m[1] + '../' + m[2] + m[1] + ')', source)
         parts.append('/* ' + name + ' */\n' + source)
     return '\n'.join(parts)
 

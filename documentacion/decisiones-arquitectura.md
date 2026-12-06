@@ -32,8 +32,15 @@ El menú usa controles HTML nativos para abrir los destinos sin JavaScript. La m
 
 ## Fase 02 · Dirección artística y prototipos
 
-**Propuesta para revisión.** Se recomienda una cabecera editorial clara, una superficie de papel, titulares serif y fotografías documentales sin una capa general de oscurecimiento. La galería también muestra la cabecera verde profunda. La comparación tipográfica usa sustitutos locales hasta disponer de Source Serif 4, Inter y Manrope para una comprobación en igualdad de condiciones.
+**Aprobada para implementación local.** El punto de restauración es `d56706d934b571ac01da4311570f70c9dce92f62`. La propuesta recomienda una cabecera editorial clara, una superficie de papel, titulares serif y fotografías documentales sin una capa general de oscurecimiento. La galería también muestra la cabecera verde profunda. La comparación tipográfica usa sustitutos locales hasta disponer de Source Serif 4, Inter y Manrope para una comprobación en igualdad de condiciones.
 
 La galería, sus estilos y su comportamiento viven bajo `documentacion/prototipos-fase-02/`. La Fase 02 conserva la navegación aprobada y reutiliza los scripts del menú y el buscador para probar los estados. El cierre del aviso guarda su preferencia en una clave propia de la galería. El flujo de publicación toma recursos desde las entradas del portal y excluye la galería y los resultados de prueba.
 
-La elección de fuente, la composición de marca, la variante de cabecera, los tokens y el aviso requieren revisión antes de su aplicación global. La documentación preserva separadamente los criterios científicos de los visores. [Dirección artística](direccion-artistica-v2.md) · [Sistema visual](sistema-diseno-v2.md) · [Componentes](componentes-visuales-v2.md)
+La Fase 03 aplica la variante clara y concreta el uso de tipografías, marca, tokens y aviso. La documentación preserva separadamente los criterios científicos de los visores. [Dirección artística](direccion-artistica-v2.md) · [Sistema visual](sistema-diseno-v2.md) · [Componentes](componentes-visuales-v2.md)
+
+
+## Fase 03 · Portada, tipografía y caché
+
+**Aplicada localmente.** Inicio organiza las nueve entradas aprobadas y conserva sus rutas, lecturas, fuentes y enlaces profundos. Los visores se abren desde sus rutas propias. La portada emplea el mapa base existente como figura y enlaza a métodos y visor. El recuento de la Biblioteca deriva de su catálogo durante la generación.
+
+El generador sirve la variante clara a las nueve rutas. Las fuentes WOFF2 latinas y sus avisos OFL forman parte del artefacto. La caché `ecoselva-v2-portada-1` incorpora la CSS de Inicio, las fuentes y las versiones de la fotografía de portada. Se mantiene la clave de cierre del comunicado. [Rediseño de Inicio](redisenio-portada-v2.md) · [Componentes](componentes-visuales-v2.md)

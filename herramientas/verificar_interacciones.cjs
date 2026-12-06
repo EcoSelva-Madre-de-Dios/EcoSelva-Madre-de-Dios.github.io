@@ -19,7 +19,6 @@ async function checkNavigation(page, file, width) {
     const summaries = nav.locator('summary');
     assert.deepEqual(await summaries.allTextContents(), sections);
     assert.equal(await header.locator('.logo').evaluate(link => new URL(link.href).pathname), new URL('index.html', base).pathname);
-    assert(await header.getByRole('link', { name: 'Sobre EcoSelva', exact: true }).isVisible());
     assert.equal(await page.locator('footer').getByRole('link', { name: 'Sobre EcoSelva', exact: true }).count(), 1);
     assert.equal(await header.getByRole('button', { name: 'Buscar en EcoSelva' }).count(), 1);
     if (primarySection.has(file)) {
@@ -34,6 +33,8 @@ async function checkNavigation(page, file, width) {
         await control.press('Enter');
         assert.equal(await control.getAttribute('aria-expanded'), 'true');
     }
+    assert(await nav.getByRole('link', { name: 'Sobre EcoSelva', exact: true }).isVisible());
+    assert.equal(await nav.locator('.selva-nav-mega-link').count(), 25);
     await summaries.first().press('Enter');
     assert(await nav.getByRole('link', { name: /Historia regional/ }).isVisible());
     if (file === 'index.html') {

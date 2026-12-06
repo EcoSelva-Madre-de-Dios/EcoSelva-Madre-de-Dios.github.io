@@ -10,8 +10,10 @@
 
 ## Diseño visual
 
-- Consulta la [dirección artística candidata](documentacion/direccion-artistica-v2.md), el [sistema visual](documentacion/sistema-diseno-v2.md) y la [biblioteca de componentes](documentacion/componentes-visuales-v2.md). Mantén sus prototipos bajo `documentacion/prototipos-fase-02/` como muestras locales sin referencias desde las entradas públicas.
+- Consulta la [dirección artística](documentacion/direccion-artistica-v2.md), el [sistema visual](documentacion/sistema-diseno-v2.md) y la [biblioteca de componentes](documentacion/componentes-visuales-v2.md). Mantén sus prototipos bajo `documentacion/prototipos-fase-02/` como muestras locales sin referencias desde las entradas públicas.
 - Conserva el símbolo original y los créditos documentales. Comprueba contraste, foco, texto ampliado y lectura con diferentes anchos antes de integrar una propuesta visual aprobada. Los tokens de interfaz cartográfica no determinan la simbología científica.
+
+- Usa los tokens de `tokens.css` y los componentes de la [portada aplicada](documentacion/redisenio-portada-v2.md). Conserva las licencias tipográficas y la simbología de cada visor.
 
 ## Fuentes y derivados
 

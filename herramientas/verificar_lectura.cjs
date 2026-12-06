@@ -35,7 +35,10 @@ async function position(page, trigger, dialog, close) {
         images.filter(image => {
           const source = image.getAttribute('src') || '';
           const hero = pageName === 'ambiente.html' && source === 'images/agua-madre-de-dios.jpg' && image.fetchPriority === 'high';
-          const deferred = image.loading === 'lazy' || /logo/i.test(source) || hero;
+          const sandoval = pageName === 'index.html' && image.matches('.portada-hero img') &&
+            source === 'images/lago-sandoval-carine06.jpg' && image.fetchPriority === 'high' &&
+            image.loading !== 'lazy' && Boolean(image.srcset);
+          const deferred = image.loading === 'lazy' || /logo/i.test(source) || hero || sandoval;
           return !image.hasAttribute('width') || !image.hasAttribute('height') || !deferred;
         }).map(image => image.getAttribute('src')), file);
       assert.deepEqual(invalidImages, [], 'Imágenes sin dimensiones/carga diferida: ' + file);

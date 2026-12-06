@@ -875,18 +875,6 @@
 }
 
 /* Territorio y ambiente: curvas de relieve y hojas sobre una base verde clara. */
-.eco-home #conoce-madre-de-dios {
-  background-color: #edf3d7;
-  background-image:
-    linear-gradient(180deg, rgb(246 249 226 / 18%), rgb(239 245 218 / 36%)),
-    var(--eco-fondo-relieve-claro),
-    var(--eco-fondo-relieve-claro) !important;
-  background-repeat: no-repeat;
-  background-position: center, center top, center bottom;
-  background-size: auto, 100% auto, 100% auto;
-}
-
-.eco-home #ambiente,
 .eco-ambiente-page .ambiente-hero {
   background-color: #edf3d7;
   background-image:
@@ -908,7 +896,6 @@
 }
 
 /* Biodiversidad, flora y conservacion: bosque ilustrado en los bordes. */
-.eco-home #biodiversidad,
 .eco-site .flora-page-heading,
 .eco-site .anp-hero {
   background-color: #edf4df !important;
@@ -923,8 +910,7 @@
 /* Historia, fuentes, biblioteca y colaboracion: papel calido de lectura. */
 .eco-site .historia-hero,
 .eco-site .eco-library-hero,
-.eco-site .metodologia-hero,
-.eco-home #colabora {
+.eco-site .metodologia-hero {
   background-color: #f8f2e4;
   background-image:
     linear-gradient(90deg, rgb(255 252 243 / 18%), rgb(255 251 241 / 42%)),
@@ -932,16 +918,6 @@
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;
-}
-
-/* Los paneles claros separan la informacion de los fondos ilustrados. */
-.eco-home #ambiente .selva-ambiente-area,
-.eco-home #colabora .selva-colabora-paso,
-.eco-home #biodiversidad .selva-biodiversidad-panel {
-  border-color: rgb(23 60 45 / 14%) !important;
-  background-color: rgb(255 255 252 / 88%) !important;
-  box-shadow: 0 16px 38px rgb(23 60 45 / 9%) !important;
-  backdrop-filter: blur(3px);
 }
 
 .eco-home #colabora :is(h2, h3),
@@ -963,25 +939,6 @@
 }
 
 /* Bloques institucionales: verde profundo con lineas doradas. */
-.eco-home #quienes-somos {
-  background-color: #063e2b !important;
-  background-image:
-    linear-gradient(90deg, rgb(2 47 31 / 8%), rgb(3 55 36 / 20%)),
-    var(--eco-fondo-verde-oscuro) !important;
-  background-repeat: no-repeat !important;
-  background-position: center !important;
-  background-size: cover !important;
-  color: #f7f3e7;
-}
-
-.eco-home #investigaciones {
-  background-color: #063e2b;
-  background-image: var(--eco-fondo-verde-oscuro) !important;
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: cover;
-}
-
 .eco-home #investigaciones::before {
   background: linear-gradient(90deg, rgb(4 42 28 / 88%), rgb(5 55 37 / 62%), rgb(4 42 28 / 82%));
 }
@@ -992,32 +949,6 @@
 
 .eco-home #investigaciones.is-video-playing .selva-investigaciones-video {
   opacity: .34;
-}
-
-.eco-home #quienes-somos :is(h2, h3, strong) {
-  color: #fffdf6;
-}
-
-.eco-home #quienes-somos :is(p, li) {
-  color: rgb(255 253 246 / 84%);
-}
-
-.eco-home #quienes-somos :is(a, .selva-sobre-editorial a) {
-  color: #ead180;
-  text-decoration-color: rgb(234 209 128 / 70%);
-}
-
-.eco-home #quienes-somos .selva-sobre-bloque {
-  padding: 18px 20px;
-  border: 1px solid rgb(234 209 128 / 18%);
-  border-radius: 16px;
-  background: rgb(0 30 20 / 34%);
-  box-shadow: 0 14px 34px rgb(0 20 13 / 13%);
-  backdrop-filter: blur(3px);
-}
-
-.eco-home #quienes-somos .eco-learning-sequence li {
-  color: #fffdf6;
 }
 
 /* El arte raster reemplaza los motivos vectoriales en estas superficies. */
@@ -1037,7 +968,7 @@
 }
 
 @media (max-width: 700px) {
-  .eco-home #conoce-madre-de-dios {
+  .eco-home:not(.eco-portada) #conoce-madre-de-dios {
     background-position: center, left top, right bottom;
     background-size: auto, auto 430px, auto 430px;
   }
@@ -1054,7 +985,7 @@
     background-size: auto 100%;
   }
 
-  .eco-home #quienes-somos .selva-sobre-bloque {
+  .eco-home:not(.eco-portada) #quienes-somos .selva-sobre-bloque {
     padding: 16px;
   }
 }
@@ -1082,7 +1013,7 @@
   padding-inline: max(var(--page-gutter), calc((100vw - var(--layout-wide)) / 2));
 }
 
-.eco-site.eco-home :is(#biodiversidad, #ambiente, #colabora) {
+.eco-site.eco-home:not(.eco-portada) :is(#biodiversidad, #ambiente, #colabora) {
   width: 100%;
   max-width: none;
   margin-inline: 0;
@@ -1099,7 +1030,7 @@
     .ambiente-hero
   ),
   .eco-site .metodologia-hero,
-  .eco-site.eco-home :is(#biodiversidad, #ambiente, #colabora) {
+  .eco-site.eco-home:not(.eco-portada) :is(#biodiversidad, #ambiente, #colabora) {
     padding-inline: var(--page-gutter);
   }
 }

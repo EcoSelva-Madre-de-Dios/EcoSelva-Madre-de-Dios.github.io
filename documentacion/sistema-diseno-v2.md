@@ -1,12 +1,12 @@
-# Sistema de diseño candidato de EcoSelva 2.0
+# Sistema de diseño de EcoSelva 2.0
 
-Los tokens de la Fase 02 se usan en la galería local. La columna de aplicación expresa el uso que se propone revisar antes de incorporarlo al portal. [Tokens candidatos](prototipos-fase-02/tokens.css)
+Inicio y la interfaz compartida aplican los tokens de la Fase 03. La galería conserva las muestras de la Fase 02. [Tokens candidatos](prototipos-fase-02/tokens.css)
 
 ## Fundamentos cromáticos
 
 El bosque profundo evoluciona de `#102E22` a `#123D30` y el papel de `#F3F0E6` a `#F7F5EF`. El blanco se conserva. La tinta y el verde natural mantienen su papel editorial con valores próximos a los actuales. Tierra y azul dejan su función de texto a variantes más oscuras. Las paletas científicas de los visores siguen su propia metodología y procedencia. [Tokens vigentes](../tokens.css) · [Inventario cartográfico](inventario-cartografico.md)
 
-| Nombre | Valor | Aplicación candidata |
+| Nombre | Valor | Aplicación |
 | --- | --- | --- |
 | Bosque profundo | `#123D30` | Titular, acción principal, cabecera B y pie. |
 | Verde natural | `#477657` | Acento botánico e información secundaria en combinaciones comprobadas. |
@@ -61,9 +61,9 @@ La salvia, la tierra y el azul fluvial de base se reservan para superficies o ac
 | Source Serif 4 + Inter | La serif distingue títulos, entradillas y citas de la consulta funcional. Inter sostiene lectura, navegación, datos, mapas y controles en una sola familia. | Source Serif 4 ofrece seis pesos, cinco tamaños ópticos, redonda y cursiva y repertorio Adobe Latin-4. Inter dispone de pesos 100–900, tamaños ópticos, cursiva real y cifras tabulares. La prueba final debe medir el peso WOFF2 y los cambios de métricas. |
 | Manrope + Inter | Mantiene el ritmo de la cabecera y del sistema anterior. La similitud de género entre ambas familias produce una jerarquía más homogénea. | La variante usada por Google Fonts ofrece eje de peso y cobertura latina. El portal ya la solicita junto a Inter en algunas páginas. La presencia de variantes depende de los archivos concretos que se usen. |
 
-La galería utiliza Georgia para la familia serif y Segoe UI para ambas apariencias sans en las capturas de Windows. La comparación usa el mismo texto, estilos y anchos por viewport. La sustitución sans aproxima el contraste entre serif y sans. La anchura, el espaciado, el peso y las cursivas reales de Source Serif 4, Inter y Manrope quedan por comprobar. [Source Serif 4](https://adobe-fonts.github.io/source-serif/) · [Inter](https://rsms.me/inter/) · [Manrope en Google Fonts](https://github.com/google/fonts/tree/main/ofl/manrope)
+La galería de la Fase 02 utiliza Georgia para la familia serif y Segoe UI para ambas apariencias sans en las capturas de Windows. La comparación usa el mismo texto, estilos y anchos por viewport. La sustitución sans aproxima el contraste entre serif y sans. La anchura, el espaciado, el peso y las cursivas reales de Source Serif 4, Inter y Manrope quedan por comprobar. [Source Serif 4](https://adobe-fonts.github.io/source-serif/) · [Inter](https://rsms.me/inter/) · [Manrope en Google Fonts](https://github.com/google/fonts/tree/main/ofl/manrope)
 
-Se propone probar **Source Serif 4 + Inter** con archivos de versión y licencia identificadas cuando se autorice su incorporación. La validación final debe comprobar ñ, tildes, diéresis, apertura de interrogación y exclamación, símbolo decimal y combinaciones de cursiva, pesos y cifras tabulares. Medir bytes y solicitudes por plantilla, cambio de diseño al cargar y lectura con la red interrumpida. Considerar WOFF2 variable limitado a los rangos efectivamente usados, `font-display: swap` y precarga solo del archivo que afecte a la primera pantalla. La galería actual carga cero archivos de fuentes.
+La Fase 03 implementa **Source Serif 4 + Inter** con archivos locales de procedencia y licencia verificadas. La validación final debe comprobar ñ, tildes, diéresis, apertura de interrogación y exclamación, símbolo decimal y combinaciones de cursiva, pesos y cifras tabulares. Medir bytes y solicitudes por plantilla, cambio de diseño al cargar y lectura con la red interrumpida. Considerar WOFF2 variable limitado a los rangos efectivamente usados, `font-display: swap` y precarga solo del archivo que afecte a la primera pantalla. La galería actual carga cero archivos de fuentes.
 
 | Rol | Tamaño inicial con raíz de 16 px | Interlineado o criterio |
 | --- | --- | --- |
@@ -87,7 +87,7 @@ Se propone probar **Source Serif 4 + Inter** con archivos de versión y licencia
 
 | Elemento | Propuesta reproducida |
 | --- | --- |
-| Contenedor general | Hasta 81 rem, 1296 px con raíz de 16 px. Márgenes entre 16 y 64 px, con centro a partir del ancho máximo. |
+| Contenedor general | Hasta 81 rem, 1296 px con raíz de 16 px. Márgenes entre 18 y 64 px, con centro a partir del ancho máximo. |
 | Lectura | Hasta 68 ch y 46 rem, según medida tipográfica disponible. |
 | Composición | Dos columnas contiguas en portada, ficha y comparaciones. Relación aproximada 38/62 en portada de escritorio, 44/56 en tableta y 58/42 en ficha. Lectura científica centrada en una columna. |
 | Medianil | 16–32 px en muestras, ampliable cuando la fotografía sea protagonista. |
@@ -97,3 +97,7 @@ Se propone probar **Source Serif 4 + Inter** con archivos de versión y licencia
 | Espacios internos | 8–16 px en controles, 16–32 px en notas o grupos y hasta 40 px en la comparación tipográfica. |
 
 Los tamaños en rem conservan el ajuste de texto del navegador. Las fotografías pueden ocupar dos columnas y los mapas cuentan con desplazamiento local cuando lo requieren. El foco y el estado activo mantienen indicios visibles que acompañan al color. [Biblioteca de componentes](componentes-visuales-v2.md)
+
+## Aplicación
+
+Los tokens con prefijo `--eco-` definen color, estados, retícula y ritmo de Inicio y la interfaz común. `--font-body` y `--font-heading` sirven Inter a la interfaz y las lecturas. `--font-editorial` aplica Source Serif 4 a titulares seleccionados de Inicio. La altura del título y de su banda depende del contenido. [Tokens fuente](../tokens.css) · [Composición y tipografías](redisenio-portada-v2.md)
