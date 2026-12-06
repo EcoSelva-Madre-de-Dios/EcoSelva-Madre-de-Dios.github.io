@@ -192,8 +192,8 @@
   padding-block: var(--eco-seccion);
   background: var(--eco-papel);
 }
-html:has(.eco-region-bridge:target) { scroll-behavior: auto; }
-.eco-portada .eco-region-bridge:target {
+html:has(:is(.eco-region-bridge,.eco-naturaleza-bridge):target) { scroll-behavior: auto; }
+.eco-portada :is(.eco-region-bridge,.eco-naturaleza-bridge):target {
   margin-inline: auto;
   max-width: var(--eco-ancho);
   width: calc(100% - 2 * var(--eco-margen));
@@ -221,8 +221,13 @@ html:has(.eco-region-bridge:target) { scroll-behavior: auto; }
   font-weight: 630;
 }
 .eco-portada .portada-biodiversidad {
-  padding-block: 1.25rem var(--portada-aire);
+  padding-block: var(--portada-aire);
   border-block-start: 1px solid var(--eco-borde);
+}
+.eco-portada .portada-biodiversidad p {
+  max-width: 53ch;
+  margin-block: .75rem 1.1rem;
+  color: var(--eco-secundario);
 }
 .eco-portada .portada-atlas { background: var(--eco-suave); }
 .eco-portada .portada-mapa img {

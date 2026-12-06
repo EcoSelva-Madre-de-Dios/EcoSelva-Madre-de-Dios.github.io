@@ -8,7 +8,9 @@ const pages = [
   'region.html',
   'territorio.html',
   'ambiente.html',
+  'naturaleza.html',
   'flora.html',
+  'fauna.html',
   'historia.html',
   'areas-protegidas.html',
   'biblioteca.html',
@@ -117,15 +119,17 @@ const assertBusqueda = async (page, searchTrigger) => {
   await searchTrigger.click();
   await dialog.getByRole('button', { name: 'Especies', exact: true }).click();
   await input.fill('jagura');
-  await dialog.getByRole('option', { name: /Jaguar Panthera onca/ }).waitFor();
+  const jaguar = dialog.getByRole('option', { name: /Jaguar Panthera onca/ });
+  await jaguar.waitFor();
   assert.match(await status.textContent(), /Coincidencias aproximadas/);
   assert.equal(data.length, 3, 'Los catálogos se deben reutilizar durante la visita');
+  const expected = new URL('fauna.html?fauna=mamiferos&especie=Jaguar#fauna-jaguar', base);
+  assert.equal(await jaguar.getAttribute('href'), expected.href);
   await input.press('Enter');
-  const ficha = page.getByRole('dialog', { name: 'Jaguar' });
-  await ficha.waitFor();
-  assert(await ficha.getByText('Panthera onca', { exact: true }).last().isVisible());
-  await page.keyboard.press('Escape');
-  await ficha.waitFor({ state: 'hidden' });
+  await page.waitForURL(expected.href);
+  const ficha = page.locator('details[data-fauna-especie="Jaguar"][open]');
+  assert(await ficha.getByText('Panthera onca', { exact: true }).isVisible());
+  assert(await ficha.locator('summary').evaluate(node => node === document.activeElement));
 };
 
 const verifyExperience = async browser => {
@@ -143,12 +147,28 @@ const verifyExperience = async browser => {
 
   await assertBusqueda(page, searchTrigger);
 
-  const faunaTab = page.getByRole('tab', { name: /fauna/i });
-  await faunaTab.click();
-  const chart = page.locator('.selva-fauna-comparacion');
-  await chart.waitFor();
-  assert.equal(await chart.locator('.selva-fauna-comparacion-fila').count(), 4, 'La comparación de fauna debe mostrar cuatro grupos');
-  assert((await chart.textContent()).includes('no abundancia'), 'La comparación debe aclarar su alcance');
+  for (const entry of ['./', 'index.html']) {
+    const legacy = new URL(entry + '?fauna=aves&especie=%C3%81guila+harp%C3%ADa#biodiversidad', base);
+    await page.goto(legacy.href, { waitUntil: 'domcontentloaded' });
+    await page.waitForURL(url => url.pathname === new URL('fauna.html', base).pathname);
+    const migrated = new URL(page.url());
+    assert.equal(migrated.searchParams.get('fauna'), 'aves');
+    assert.equal(migrated.searchParams.get('especie'), 'Águila harpía');
+    const eagle = page.locator('details[data-fauna-especie="Águila harpía"][open]');
+    await eagle.waitFor();
+    assert(await eagle.getByText('Harpia harpyja', { exact: true }).isVisible());
+  }
+
+  const chart = page.locator('.fauna-comparacion');
+  assert.equal(await chart.locator('.fauna-recuento').count(), 4, 'La comparación de fauna debe mostrar cuatro grupos');
+  assert.match(await chart.locator('figcaption').textContent(), /relativa al mayor recuento/);
+  const figures = await chart.locator('.fauna-recuento').evaluateAll(rows => rows.map(row => ({
+    count: Number(row.querySelector('[data-fauna-count]').textContent),
+    ratio: parseFloat(row.querySelector('.fauna-recuento-pista span').style.getPropertyValue('--fauna-proporcion'))
+  })));
+  assert.deepEqual(figures.map(record => record.count), [214, 755, 132, 124]);
+  for (const record of figures) assert(Math.abs(record.ratio - record.count * 100 / 755) < .051);
+  assert.match(await page.locator('#fauna-cifras').textContent(), /describir áreas naturales protegidas/);
 
   // El service worker local se habilita solo en esta prueba para no alterar las
   // pruebas de fallos de red del atlas. En producción HTTPS sigue siendo automático.
@@ -160,6 +180,13 @@ const verifyExperience = async browser => {
   const offlineResources = [
     '/historia.html',
     '/historia.css',
+    '/naturaleza.html',
+    '/naturaleza.css',
+    '/flora.html',
+    '/assets/eco-lecturas.css',
+    '/fauna.html',
+    '/fauna.css',
+    '/fauna.js',
     '/areas-protegidas.html',
     '/areas-protegidas.css',
     '/fichas/castana.html',
@@ -172,6 +199,13 @@ const verifyExperience = async browser => {
     }, resource);
     assert.equal(ok, true, `Recurso esencial no disponible offline: ${resource}`);
   }
+  const floraCss = await page.evaluate(async () => {
+    const html = await (await fetch('/flora.html')).text();
+    const flora = new DOMParser().parseFromString(html, 'text/html');
+    const shared = flora.querySelector('link[rel="stylesheet"][href*="eco-lecturas.css"]');
+    return Boolean(shared && (await fetch(shared.getAttribute('href'))).ok);
+  });
+  assert.equal(floraCss, true, 'La hoja versionada de Flora no está disponible offline');
   await context.setOffline(false);
   await context.close();
 

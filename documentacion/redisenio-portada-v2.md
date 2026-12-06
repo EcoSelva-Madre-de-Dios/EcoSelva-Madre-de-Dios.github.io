@@ -77,3 +77,9 @@ Se actualizaron los generadores de assets, Biblioteca y navegación, y los verif
 Las 60 capturas se obtuvieron de `_site/fase-03/publicable`. Incluyen primera pantalla e Inicio completo a 1440 × 900, 820 × 1024, 390 × 844 y 320 × 780 px. Los nombres distinguen cada sección, menú, aviso y buscador. Cuatro capturas interiores muestran la cabecera compartida en Historia, Territorio, Castaña y Biblioteca.
 
 La implementación queda lista para revisión antes de la Fase 04. El único commit de esta intervención registra el punto de restauración de la Fase 02. La propuesta aplicada de la Fase 03 permanece en el árbol de trabajo.
+
+## Continuidad de Inicio en la Fase 05
+
+La sección `/#biodiversidad` ofrece entradas breves a [Naturaleza](../naturaleza.html), [Flora](../flora.html) y [Fauna](../fauna.html). `/#programas` conserva el acceso al mismo bloque. Flora mantiene los registros y recorridos completos. Fauna reúne los cuatro grupos y doce ejemplos, con el contexto de los valores citados por CEPLAN. Los capítulos sobre ecosistemas permanecen en Territorio.
+
+Inicio conserva el acceso a la ficha de castaña, las historias breves y los enlaces de aprendizaje. Los fragmentos de pestañas, paneles y diálogo de fauna enlazan sus destinos en Flora o Fauna. Las consultas parametrizadas de fauna conservan los valores de grupo y especie. [Inventario de rutas](inventario-rutas.md) · [Naturaleza](naturaleza-v2.md)

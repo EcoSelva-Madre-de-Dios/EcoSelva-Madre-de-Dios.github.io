@@ -1,6 +1,6 @@
 # Arquitectura de información de EcoSelva 2.0
 
-Arquitectura aprobada en la Fase 01 y actualizada con la incorporación de Nuestra región en la Fase 04. El propósito, los públicos y los principios permanentes se recogen en la [visión oficial](vision-ecoselva-v2.md).
+Arquitectura aprobada en la Fase 01 y actualizada con Nuestra región en la Fase 04 y Naturaleza en la Fase 05. El propósito, los públicos y los principios permanentes se recogen en la [visión oficial](vision-ecoselva-v2.md).
 
 ## Mapa del sitio
 
@@ -8,7 +8,7 @@ Arquitectura aprobada en la Fase 01 y actualizada con la incorporación de Nuest
 flowchart TD
     IN["Inicio · /"]
     RE["Nuestra región · /region.html"]
-    NA["Naturaleza"]
+    NA["Naturaleza · /naturaleza.html"]
     AT["Atlas interactivo"]
     CO["Ambiente y conservación"]
     CI["Ciencia y conocimiento"]
@@ -18,7 +18,7 @@ flowchart TD
     RE --> UB["Ubicación y provincias · /region.html#conoce-ubicacion y #conoce-provincias"]
     RE --> GE["Geografía y personas · entradas en Región y lecturas en Territorio"]
     RE --> HI["Historia, pueblos y transformaciones · /historia.html"]
-    NA --> BI["Biodiversidad y fauna · /#biodiversidad"]
+    NA --> FA["Fauna · /fauna.html"]
     NA --> FL["Flora y recursos forestales · /flora.html"]
     NA --> CA["Castaña · /fichas/castana.html"]
     NA --> PA["Bosques, ríos y humedales · capítulos de /territorio.html"]
@@ -42,7 +42,7 @@ flowchart TD
     BB --> OR["Fuentes, catálogos y documentos originales"]
 ~~~
 
-El [inventario de rutas](inventario-rutas.md) detalla las diez canónicas de la integración local, los capítulos, los fragmentos, los puentes y las dependencias. Los enlaces transversales llevan a una pieza existente en su ubicación principal.
+El [inventario de rutas](inventario-rutas.md) detalla las doce canónicas de la integración local, los capítulos, los fragmentos, los puentes y las dependencias. Los enlaces transversales llevan a una pieza existente en su ubicación principal.
 
 ## Función y alcance por categoría
 
@@ -50,7 +50,7 @@ El [inventario de rutas](inventario-rutas.md) detalla las diez canónicas de la 
 | --- | --- | --- | --- |
 | Inicio | Presentación, historias breves y accesos regionales y temáticos. | Ordenar las entradas por intención y distinguir presentación de exploración. | Portada definitiva en su fase de diseño. |
 | Nuestra región | Presentación regional, localizador, provincias y distritos, entradas de geografía, Historia y pueblos y cultura. | Enlazar las lecturas completas de clima, cuencas y personas en Territorio, y la cronología y los capítulos en Historia. | Fichas territoriales autónomas cuando haya contenido y trazabilidad suficientes. |
-| Naturaleza | Biodiversidad, flora, fauna, bosques, ríos, humedales, manejo y ficha de Castaña. | Relacionar procesos ecológicos, ambientes y especies. Mantener contexto y procedencia de las cifras. | Fichas verificadas de otras especies y más recorridos sobre ecosistemas. |
+| Naturaleza | Entrada temática, Flora, Fauna, ficha de Castaña y enlaces a bosques, ríos y humedales. | Relacionar ambientes, especies, recursos forestales y evidencia. Mantener el contexto de registros de Flora y recuentos citados en Fauna. | Fichas verificadas de otras especies y más recorridos sobre ecosistemas. |
 | Atlas interactivo | Visor regional de seis capas, visor de Áreas protegidas, explicaciones cartográficas. | Orientar por tarea y enlazar cada capa con su lectura y su fuente. | Nuevas capas solo tras revisión de geometría, método, procedencia y alcance. |
 | Ambiente y conservación | Presiones ambientales, monitoreo, respuestas, áreas protegidas y manejo forestal en Flora. | Diferenciar observaciones, investigaciones y medidas de gestión. | Material documentado sobre restauración y seguimiento con ámbito y fechas. |
 | Ciencia y conocimiento | Investigaciones, Biblioteca con 78 referencias, métodos de observación y metodología. | Hacer visibles los tipos ya registrados y relacionar artículo, informe, mapa, dato y recurso educativo. Los datos de Castaña tienen acceso propio. | Nuevas síntesis y catálogos cuando existan criterios de clasificación aprobados. |
@@ -64,7 +64,7 @@ La Biblioteca conserva la clasificación y los registros vigentes. El campo de t
 | Control principal | Destinos en la navegación compartida |
 | --- | --- |
 | Nuestra región | Ubicación y provincias, Geografía y clima y Pueblos y cultura enlazan fragmentos de `region.html`. Historia regional abre `historia.html`. |
-| Naturaleza | Biodiversidad; Flora; Fauna; Bosques amazónicos; Ríos; Humedales; Ficha de castaña. |
+| Naturaleza | La entrada temática abre `naturaleza.html`. Flora y Fauna tienen rutas propias. Bosques amazónicos, Ríos y Humedales enlazan los capítulos de Territorio. La ficha de castaña conserva su ruta. |
 | Atlas | Atlas regional; Mapa de áreas protegidas; Fuentes de los mapas. |
 | Conservación | Ambiente de Madre de Dios; Áreas protegidas; Manejo del bosque. |
 | Ciencia | Investigaciones; Biblioteca; Cómo se investiga; Fuentes y metodología. |
@@ -72,7 +72,7 @@ La Biblioteca conserva la clasificación y los registros vigentes. El campo de t
 
 El logotipo abre Inicio. Sobre EcoSelva tiene acceso secundario en la cabecera y el pie. El buscador permanece junto al menú. En móvil, el botón Menú descubre la misma lista. Los desplegables nativos admiten teclado y los destinos se conservan con JavaScript desactivado.
 
-- **Migas de pan.** Orientan en páginas interiores a partir de un padre con contenido real. Historia vuelve a Nuestra región; la ficha de Castaña vuelve a Flora; Territorio identifica su función de Atlas. Los capítulos mantienen su identificación en la URL.
+- **Migas de pan.** Orientan en páginas interiores a partir de un padre con contenido real. Historia vuelve a Nuestra región, Flora y Fauna a Naturaleza y la ficha de Castaña a Flora. Territorio identifica su función de Atlas. Los capítulos mantienen su identificación en la URL.
 - **Índice interno.** En lecturas largas, empieza por temas comprensibles y enlaza encabezados estables. El índice de Territorio da paso a la práctica y la ficha de Castaña conserva sus tres niveles de lectura.
 - **Siguiente lectura y regreso.** Ofrece una acción principal con un destino explícito. También da un camino para regresar a la categoría, sin depender del botón Atrás ni de resultados de búsqueda antiguos.
 - **Referencias.** Ubica la cita junto a la afirmación, ofrece el contexto de uso y conserva el original y el enlace profundo. En capas y tablas, destaca fecha, ámbito, método y límites.
@@ -83,7 +83,7 @@ El logotipo abre Inicio. Sobre EcoSelva tiene acceso secundario en la cabecera y
 
 | Nivel | Qué permite hacer | Aplicación con contenido actual |
 | --- | --- | --- |
-| Descubre | Orientarse y reconocer un asunto mediante lenguaje cotidiano, imágenes acreditadas y una pregunta concreta. | Localizador de Madre de Dios, fauna en portada y lo esencial de Castaña. |
+| Descubre | Orientarse y reconocer un asunto mediante lenguaje cotidiano, imágenes acreditadas y una pregunta concreta. | Localizador de Madre de Dios, especies y hábitats en Naturaleza y lo esencial de Castaña. |
 | Comprende | Explicar un proceso, comparar ambientes o poner a prueba una interpretación. | Recorridos de Flora, lectura del Atlas, práctica de paisaje y capítulos de Historia. |
 | Profundiza | Examinar datos, método, limitaciones y referencias originales. | Biblioteca, metadatos de mapas e indicadores y descargas de Castaña. |
 

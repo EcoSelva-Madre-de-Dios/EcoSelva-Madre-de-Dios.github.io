@@ -27,7 +27,8 @@
         ['Datos y fuentes del territorio', '/territorio.html#territorio-metodologia', 'Criterios y límites de lectura del atlas', 'metodología cartografía'],
         ['Historia de Madre de Dios', '/historia.html', 'Pueblos, procesos históricos y memoria', 'caucho hitos cronología'],
         ['Flora de Madre de Dios', '/flora.html', 'Plantas, productos y usos del bosque', 'maderables medicinales alimenticias'],
-        ['Biodiversidad', '/#biodiversidad', 'Flora y fauna de Madre de Dios', 'mamíferos aves reptiles anfibios'],
+        ['Naturaleza', '/naturaleza.html', 'Biodiversidad y ecosistemas de Madre de Dios', 'flora fauna bosques ríos humedales'],
+        ['Fauna de Madre de Dios', '/fauna.html', 'Cuatro grupos y doce fichas de animales amazónicos', 'mamíferos aves reptiles anfibios biodiversidad'],
         ['Ambiente', '/ambiente.html', 'Cambios, evidencia y conservación', 'monitoreo presiones'],
         ['Investigaciones', '/#investigaciones', 'Ciencia y datos en EcoSelva', 'estudios investigación'],
         ['Fuentes y metodología', '/fuentes-metodologia.html', 'Selección y revisión de las fuentes', 'datos referencias criterios'],
@@ -105,7 +106,9 @@
                 agregar: data => Object.entries(data).forEach(([grupo, ficha]) => {
                     ficha.species?.forEach(([title, cientifico]) => {
                         const params = new URLSearchParams({ fauna: grupo, especie: title });
-                        agregar({ title, href: '/?' + params + '#biodiversidad', detalle: cientifico,
+                        const id = title.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+                            .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+                        agregar({ title, href: '/fauna.html?' + params + '#fauna-' + id, detalle: cientifico,
                             keywords: ficha.name + ' fauna', tipo: 'especie' });
                     });
                 })

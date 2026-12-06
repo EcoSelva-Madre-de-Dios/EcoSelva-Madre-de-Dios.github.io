@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'ecoselva-v2-region-1';
+const CACHE_VERSION = 'ecoselva-v2-naturaleza-1';
 const CORE = [
   '/',
   '/index.html',
@@ -7,7 +7,12 @@ const CORE = [
   '/images/mapas/atlas-regional-vista.svg',
   '/territorio.html',
   '/ambiente.html',
+  '/naturaleza.html',
+  '/naturaleza.css',
   '/flora.html',
+  '/fauna.html',
+  '/fauna.css',
+  '/fauna.js',
   '/historia.html',
   '/areas-protegidas.html',
   '/biblioteca.html',
@@ -43,6 +48,12 @@ const CORE = [
   '/images/lago-sandoval-768.webp',
   '/images/rio-tambopata-andreas-koenig.jpg',
   '/images/conservacion/manu.webp',
+  '/images/conservacion/collpa.webp',
+  '/images/aguaje-mauritia-bernard-dupont.jpg',
+  '/images/jaguar-madre-de-dios.jpg',
+  '/images/fauna-guacamayo.jpg',
+  '/images/fauna-caiman.jpg',
+  '/images/fauna-rana.jpg',
   '/images/manu-ribera-as578.jpg',
   '/images/castanal-amazonia-peru.jpg',
   '/images/mapas/minimapa-tambopata.svg',

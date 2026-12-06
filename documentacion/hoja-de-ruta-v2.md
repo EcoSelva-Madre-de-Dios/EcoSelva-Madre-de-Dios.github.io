@@ -8,8 +8,8 @@
 | 01 | Arquitectura de información | Aceptada; punto local `47e7ec2` |
 | 02 | Identidad visual y sistema de diseño | Aprobada para implementar; punto local `d56706d` |
 | 03 | Rediseño de la página de inicio | Aceptada; punto local `838b4b4` |
-| 04 | Nuestra región | Implementación y validación local |
-| 05 | Naturaleza y biodiversidad | Pendiente |
+| 04 | Nuestra región | Cerrada en integración local, punto `61377bb` |
+| 05 | Naturaleza y biodiversidad | Implementación local, pendiente de revisión |
 | 06 | Atlas interactivo | Pendiente |
 | 07 | Ambiente y conservación | Pendiente |
 | 08 | Ciencia y conocimiento | Pendiente |
@@ -52,3 +52,11 @@ Las fases de diseño empiezan tras la revisión de la integración local. La aut
 - Los destinos del menú y los enlaces heredados funcionan por teclado, en pantallas pequeñas y con JavaScript desactivado. Los controles provinciales conservan foco y alternativa HTML.
 - La vista del mapa en Inicio se comprueba en el navegador. El atlas interactivo conserva sus capas, geometrías y datos para la Fase 06.
 - El artefacto y los resultados locales se registran para revisión del propietario. [Nuestra región](nuestra-region-v2.md)
+
+## Criterios de salida de la fase 05
+
+- Naturaleza ofrece una entrada a Flora, Fauna, ecosistemas, fichas y actividades, con sus lecturas completas en los destinos correspondientes.
+- Flora conserva seis especies, cinco recorridos de siete etapas y las referencias con el alcance de cada cifra. Fauna ofrece cuatro grupos, doce ejemplos y lectura alternativa sin JavaScript.
+- La ficha de castaña mantiene tres niveles, cinco indicadores, nueve referencias, glosario, cita y descargas. La plantilla actualizada orienta las futuras fichas.
+- Se comprueban las rutas nuevas y previas, los enlaces parametrizados, el menú, el buscador, la lectura ampliada y la caché. Se preservan los 78 registros bibliográficos y los datos cartográficos.
+- El artefacto y las capturas documentan la implementación para revisión. [Naturaleza](naturaleza-v2.md) · [Rediseño de Flora y Fauna](redisenio-flora-fauna-v2.md)

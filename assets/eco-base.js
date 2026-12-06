@@ -68,6 +68,18 @@
 document.addEventListener("DOMContentLoaded", () => {
     const followLegacyHash = () => {
         let id; try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+        const legacyFauna = new URLSearchParams(location.search);
+        const faunaGroups = ["mamiferos", "aves", "reptiles", "anfibios"];
+        const oldFaunaAnchors = ["", "biodiversidad", "programas", "selva-biodiversidad-tab-fauna",
+            "selva-biodiversidad-panel-fauna", "selva-fauna-modal", "selva-fauna-modal-titulo"];
+        if (document.body.classList.contains("eco-portada") && oldFaunaAnchors.includes(id)
+            && faunaGroups.includes(legacyFauna.get("fauna")) && legacyFauna.get("especie")) {
+            const destination = new URL("fauna.html", location.href);
+            destination.search = location.search;
+            destination.hash = "selva-biodiversidad-panel-fauna";
+            location.replace(destination.href);
+            return;
+        }
         const target = document.getElementById(id);
         if (target?.dataset.ecoDestino) location.replace(target.dataset.ecoDestino);
     };
@@ -123,214 +135,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const currentYear = document.querySelector("#selva-anio-actual");
     if (currentYear) {
         currentYear.textContent = String(new Date().getFullYear());
-    }
-
-    const biodiversity = document.querySelector("#biodiversidad");
-    if (biodiversity) {
-        const tabList = biodiversity.querySelector(".selva-biodiversidad-tabs");
-        const tabs = [...tabList.querySelectorAll('[role="tab"]')];
-        const activateTab = (activeTab, moveFocus = false) => {
-            tabs.forEach((tab) => {
-                const selected = tab === activeTab;
-                tab.setAttribute("aria-selected", String(selected));
-                tab.tabIndex = selected ? 0 : -1;
-                const panel = document.getElementById(tab.getAttribute("aria-controls"));
-                if (panel) panel.hidden = !selected;
-            });
-            const panel = document.getElementById(activeTab.getAttribute("aria-controls"));
-            panel?.dispatchEvent(new CustomEvent('eco:panelopen', { bubbles: true }));
-            if (moveFocus) activeTab.focus({ preventScroll: true });
-        };
-        tabs.forEach((tab, index) => {
-            tab.addEventListener("click", () => activateTab(tab));
-            tab.addEventListener("keydown", (event) => {
-                let nextIndex;
-                if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
-                else if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
-                else if (event.key === "Home") nextIndex = 0;
-                else if (event.key === "End") nextIndex = tabs.length - 1;
-                else return;
-                event.preventDefault();
-                activateTab(tabs[nextIndex], true);
-            });
-        });
-        const tabForHash = () => tabs.find(tab => "#" + tab.getAttribute("aria-controls") === location.hash);
-        const revealTabFromHash = () => {
-            const targetTab = tabForHash();
-            if (!targetTab) return false;
-            activateTab(targetTab);
-            document.getElementById(targetTab.getAttribute("aria-controls"))?.scrollIntoView({ block: "start" });
-            return true;
-        };
-        tabList.hidden = false;
-        if (!revealTabFromHash()) activateTab(tabs[0]);
-        window.addEventListener("hashchange", revealTabFromHash);
-    }
-
-    const floraCounters = [...document.querySelectorAll(".selva-flora-stats [data-flora-count]")];
-    if (floraCounters.length > 0) {
-        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-        if (reducedMotion || !("IntersectionObserver" in window)) {
-            floraCounters.forEach((counter) => {
-                counter.textContent = counter.dataset.floraCount;
-            });
-        } else {
-            const animatedCounters = new WeakSet();
-            const counterObserver = new IntersectionObserver((entries, observer) => {
-                entries.forEach((entry) => {
-                    if (!entry.isIntersecting || animatedCounters.has(entry.target)) {
-                        return;
-                    }
-
-                    animatedCounters.add(entry.target);
-                    observer.unobserve(entry.target);
-                    const counter = entry.target;
-                    const target = Number(counter.dataset.floraCount);
-                    let startedAt;
-                    counter.textContent = "0";
-                    const updateCounter = (now) => {
-                        startedAt ??= now;
-                        const progress = Math.max(0, Math.min((now - startedAt) / 1000, 1));
-                        const easedProgress = 1 - Math.pow(1 - progress, 3);
-                        counter.textContent = String(Math.round(target * easedProgress));
-
-                        if (progress < 1) {
-                            window.requestAnimationFrame(updateCounter);
-                        }
-                    };
-
-                    window.requestAnimationFrame(updateCounter);
-                });
-            }, { threshold: 0.35 });
-
-            floraCounters.forEach((counter) => {
-                counterObserver.observe(counter);
-            });
-        }
-    }
-
-    // Las cifras de Fauna permanecen visibles con su valor documental desde el inicio.
-    const faunaModal = document.querySelector("#selva-fauna-modal");
-    if (faunaModal) {
-        let faunaGroups, activeGroup, back;
-        const body = faunaModal.querySelector(".selva-fauna-modal-cuerpo");
-        const title = faunaModal.querySelector("#selva-fauna-modal-titulo");
-        window.ecoDialog.register(faunaModal, { closeSelector: '.selva-fauna-modal-cerrar' });
-        const element = (tag, text, className) => {
-            const node = document.createElement(tag);
-            if (text) node.textContent = text;
-            if (className) node.className = className;
-            return node;
-        };
-        const link = (text, url) => {
-            const node = element("a", text); node.href = url;
-            node.target = "_blank"; node.rel = "noopener noreferrer";
-            return node;
-        };
-        const references = entries => {
-            const footer = element("div", null, "eco-block-sources");
-            const list = element("ol");
-            [...new Map(entries.map(([label, url]) => [url, [label, url]])).values()].forEach(([label, url]) => {
-                const item = element("li"); item.append(link(label, url)); list.append(item);
-            });
-            footer.append(element("h4", "Fuentes de los registros"), list); return footer;
-        };
-        const showGroup = (focusTitle = false) => {
-            const group = faunaGroups[activeGroup]; body.replaceChildren();
-            title.textContent = "Especies destacadas";
-            if (back) back.hidden = true;
-            body.append(element("p", `Una selección de especies representativas documentadas para ${group.name.toLowerCase()} en las fuentes consultadas.`, "selva-fauna-modal-intro"));
-            const list = element("ul", null, "selva-fauna-especies");
-            group.species.forEach((species, index) => {
-                const item = element("li"), content = element("div");
-                item.append(element("span", String(index + 1).padStart(2, "0"), "selva-fauna-especie-indice"));
-                content.append(element("h4", species[0]), element("em", species[1]), element("p", `Registro: ${species[2] || group.place}.`));
-                const button = element("button", `Ver ${species[0]} →`, "selva-fauna-conocer");
-                button.type = "button"; button.setAttribute("aria-label", `Ver ficha de ${species[0]}`);
-                button.addEventListener("click", () => showSpecies(species)); content.append(button); item.append(content); list.append(item);
-            });
-            body.append(list, references(group.species.map(species => [species[4] || group.reference, species[3] || group.source])));
-            if (focusTitle) { title.tabIndex = -1; title.focus({ preventScroll: true }); faunaModal.scrollTop = 0; }
-        };
-        const showSpecies = species => {
-            const group = faunaGroups[activeGroup]; body.replaceChildren(); title.textContent = species[0];
-            if (!back) {
-                back = element("button", null, "selva-fauna-volver"); back.type = "button";
-                back.addEventListener("click", () => showGroup(true)); title.before(back);
-            }
-            back.hidden = false; back.textContent = `← Volver a ${group.name.toLowerCase()}`;
-            body.append(element("em", species[1], "selva-fauna-cientifico"));
-            const record = element("dl", null, "selva-fauna-ficha");
-            record.append(element("dt", "Dónde se ha registrado"), element("dd", species[2] || group.place));
-            body.append(record, references([[species[4] || group.reference, species[3] || group.source]]));
-            if (species !== group.species[0]) body.append(element("p", `La fotografía de referencia corresponde a ${group.species[0][0].toLowerCase()}.`, "selva-fauna-ficha-revision"));
-            back.focus({ preventScroll: true }); faunaModal.scrollTop = 0;
-        };
-        const validGroup = group => group && typeof group.name === 'string' && group.name.trim()
-            && typeof group.place === 'string' && typeof group.source === 'string' && /^https:\/\//.test(group.source)
-            && typeof group.photo === 'string' && Number.isFinite(group.photoWidth) && Number.isFinite(group.photoHeight)
-            && Array.isArray(group.species) && group.species.length > 0
-            && group.species.every(species => Array.isArray(species) && species.slice(0, 2).length === 2
-                && species.slice(0, 2).every(value => typeof value === 'string' && value.trim()));
-        const openGroup = async (button, speciesName) => {
-            if (!button || faunaModal.open) return;
-            button.disabled = true; button.setAttribute("aria-busy", "true");
-            try {
-                if (!faunaGroups) {
-                    const response = await fetch(window.ecoResourceURL("datos/fauna/fichas.json"));
-                    if (!response.ok) throw new Error("No se pudo cargar Fauna.");
-                    faunaGroups = await response.json();
-                }
-                const group = faunaGroups[button.dataset.faunaExplorar];
-                if (!validGroup(group)) throw new Error('La ficha no contiene registros completos.');
-                if (document.querySelector("dialog[open]")) return;
-                activeGroup = button.dataset.faunaExplorar;
-                button.parentElement.querySelector(".eco-document-error")?.remove();
-                faunaModal.querySelector(".selva-fauna-modal-categoria").textContent = group.name;
-                const photo = faunaModal.querySelector("[data-fauna-photo]");
-                photo.src = group.photo; photo.alt = `${group.species[0][0]} (${group.species[0][1]}). ${group.photoPlace}.`;
-                photo.width = group.photoWidth; photo.height = group.photoHeight;
-                faunaModal.querySelector(".selva-fauna-foto-nombre").textContent = group.species[0][0];
-                faunaModal.querySelector(".selva-fauna-foto-cientifico").textContent = group.species[0][1];
-                faunaModal.querySelector(".selva-fauna-foto-credito").replaceChildren(
-                    document.createTextNode(`Foto: ${group.author} · `), link("Wikimedia Commons", group.photoSource),
-                    document.createTextNode(" · "), link(group.license, group.licenseUrl), document.createTextNode(`. ${group.photoPlace}.`));
-                showGroup();
-                window.ecoDialog.open(faunaModal, button);
-                const species = speciesName && group.species.find(entry => entry[0] === speciesName);
-                if (species) showSpecies(species);
-            } catch {
-                faunaGroups = undefined;
-                const feedback = element("p", "No se pudo cargar una ficha completa. Puedes volver a intentarlo.", "eco-document-error");
-                feedback.setAttribute("role", "status"); button.parentElement.querySelector(".eco-document-error")?.remove();
-                button.parentElement.append(feedback);
-            } finally { button.disabled = false; button.removeAttribute("aria-busy"); }
-        };
-        const prepareFaunaActions = () => {
-            const panel = document.getElementById('selva-biodiversidad-panel-fauna');
-            if (panel.hidden) return;
-            panel.querySelectorAll('[data-fauna-actions]').forEach(host => {
-                if (host.querySelector('button')) return;
-                const button = element('button', host.dataset.faunaActionLabel, 'selva-fauna-explorar');
-                button.type = 'button'; button.dataset.faunaExplorar = host.dataset.faunaActions;
-                button.setAttribute('aria-haspopup', 'dialog'); button.setAttribute('aria-controls', faunaModal.id);
-                button.addEventListener('click', () => openGroup(button)); host.append(button);
-            });
-        };
-        biodiversity.addEventListener('eco:panelopen', prepareFaunaActions);
-        prepareFaunaActions();
-        const params = new URLSearchParams(location.search);
-        const group = params.get('fauna');
-        const speciesName = params.get('especie');
-        if (group && speciesName) {
-            const host = [...biodiversity.querySelectorAll('[data-fauna-actions]')]
-                .find(node => node.dataset.faunaActions === group);
-            if (host) {
-                document.getElementById('selva-biodiversidad-tab-fauna').click();
-                openGroup(host.querySelector('.selva-fauna-explorar'), speciesName);
-            }
-        }
     }
 
     const storyModal = document.querySelector("#selva-historia-modal");
@@ -1050,7 +854,8 @@ document.addEventListener('DOMContentLoaded', () => {
         ['Datos y fuentes del territorio', '/territorio.html#territorio-metodologia', 'Criterios y límites de lectura del atlas', 'metodología cartografía'],
         ['Historia de Madre de Dios', '/historia.html', 'Pueblos, procesos históricos y memoria', 'caucho hitos cronología'],
         ['Flora de Madre de Dios', '/flora.html', 'Plantas, productos y usos del bosque', 'maderables medicinales alimenticias'],
-        ['Biodiversidad', '/#biodiversidad', 'Flora y fauna de Madre de Dios', 'mamíferos aves reptiles anfibios'],
+        ['Naturaleza', '/naturaleza.html', 'Biodiversidad y ecosistemas de Madre de Dios', 'flora fauna bosques ríos humedales'],
+        ['Fauna de Madre de Dios', '/fauna.html', 'Cuatro grupos y doce fichas de animales amazónicos', 'mamíferos aves reptiles anfibios biodiversidad'],
         ['Ambiente', '/ambiente.html', 'Cambios, evidencia y conservación', 'monitoreo presiones'],
         ['Investigaciones', '/#investigaciones', 'Ciencia y datos en EcoSelva', 'estudios investigación'],
         ['Fuentes y metodología', '/fuentes-metodologia.html', 'Selección y revisión de las fuentes', 'datos referencias criterios'],
@@ -1128,7 +933,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 agregar: data => Object.entries(data).forEach(([grupo, ficha]) => {
                     ficha.species?.forEach(([title, cientifico]) => {
                         const params = new URLSearchParams({ fauna: grupo, especie: title });
-                        agregar({ title, href: '/?' + params + '#biodiversidad', detalle: cientifico,
+                        const id = title.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+                            .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+                        agregar({ title, href: '/fauna.html?' + params + '#fauna-' + id, detalle: cientifico,
                             keywords: ficha.name + ' fauna', tipo: 'especie' });
                     });
                 })
@@ -1427,37 +1234,10 @@ document.addEventListener('DOMContentLoaded', () => {
 })();
 
 /* mejoras-experiencia.js */
-/* Mejoras progresivas de experiencia: PWA y lectura comparativa. */
+/* Habilitación progresiva de la aplicación web. */
 (() => {
     const ROOT = `${location.origin}/`;
     const url = path => new URL(path.replace(/^\//, ''), ROOT).href;
-
-    const crearComparacionFauna = () => {
-        const grid = document.querySelector('#selva-biodiversidad-panel-fauna .selva-biodiversidad-stats');
-        if (!grid || grid.nextElementSibling?.classList.contains('selva-fauna-comparacion')) return;
-        const cards = [...grid.querySelectorAll('.selva-fauna-stat')];
-        const records = cards.map(card => ({
-            label: card.querySelector('h3')?.textContent.trim(),
-            value: Number(card.querySelector('[data-fauna-count]')?.dataset.faunaCount)
-        })).filter(item => item.label && Number.isFinite(item.value));
-        if (records.length < 2) return;
-        const max = Math.max(...records.map(item => item.value));
-        const figure = document.createElement('figure');
-        figure.className = 'selva-fauna-comparacion';
-        figure.setAttribute('aria-labelledby', 'selva-fauna-comparacion-titulo');
-        figure.innerHTML = '<figcaption><strong id="selva-fauna-comparacion-titulo">Comparación visual de las cifras citadas</strong><span>La longitud es relativa al valor más alto de estos cuatro grupos.</span></figcaption><div class="selva-fauna-comparacion-barras"></div><p>Lectura orientativa: compara cifras documentadas, no abundancia de individuos ni porcentaje de toda la fauna regional.</p>';
-        const bars = figure.querySelector('.selva-fauna-comparacion-barras');
-        records.forEach(record => {
-            const row = document.createElement('div');
-            row.className = 'selva-fauna-comparacion-fila';
-            row.innerHTML = '<span class="selva-fauna-comparacion-etiqueta"></span><span class="selva-fauna-comparacion-pista"><i></i></span><strong></strong>';
-            row.querySelector('.selva-fauna-comparacion-etiqueta').textContent = record.label;
-            row.querySelector('i').style.setProperty('--eco-fauna-bar', `${Math.max(8, (record.value / max) * 100)}%`);
-            row.querySelector('strong').textContent = String(record.value);
-            bars.append(row);
-        });
-        grid.after(figure);
-    };
 
     const activarPWA = () => {
         if (!document.querySelector('link[rel="manifest"]')) {
@@ -1473,10 +1253,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    document.addEventListener('DOMContentLoaded', () => {
-        crearComparacionFauna();
-        activarPWA();
-    });
+    document.addEventListener('DOMContentLoaded', activarPWA);
 })();
 
 /* mejoras-territorio.js */

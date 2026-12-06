@@ -14,13 +14,14 @@ import sys
 from actualizar_ficha_castana import COLUMNS, check_generated
 import actualizar_biblioteca
 import actualizar_flora
+import actualizar_fauna
 import actualizar_assets
 import actualizar_navegacion
 import generar_vista_atlas
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = 'https://ecoselva-madre-de-dios.github.io'
-PAGES = ('index.html', 'region.html', 'fuentes-metodologia.html', 'fichas/castana.html', 'historia.html', 'areas-protegidas.html', 'biblioteca.html', 'flora.html', 'territorio.html', 'ambiente.html')
+PAGES = ('index.html', 'region.html', 'fuentes-metodologia.html', 'fichas/castana.html', 'historia.html', 'areas-protegidas.html', 'biblioteca.html', 'flora.html', 'territorio.html', 'ambiente.html', 'naturaleza.html', 'fauna.html')
 ENTRYPOINTS = PAGES + ('google46599e54e679b03a.html', 'robots.txt', 'sitemap.xml',
                       'tipografias/inter-OFL.txt', 'tipografias/source-serif-OFL.txt')
 
@@ -607,6 +608,32 @@ def verify_flora():
     actualizar_flora.check_generated()
 
 
+
+def verify_naturaleza(pages):
+    home = (ROOT / 'index.html').read_text(encoding='utf-8')
+    destinations = {
+        'selva-biodiversidad-tab-flora': 'flora.html#selva-biodiversidad-panel-flora',
+        'selva-biodiversidad-panel-flora': 'flora.html#selva-biodiversidad-panel-flora',
+        'selva-biodiversidad-tab-fauna': 'fauna.html#selva-biodiversidad-panel-fauna',
+        'selva-biodiversidad-panel-fauna': 'fauna.html#selva-biodiversidad-panel-fauna',
+        'selva-fauna-modal': 'fauna.html#selva-biodiversidad-panel-fauna',
+        'selva-fauna-modal-titulo': 'fauna.html#selva-biodiversidad-panel-fauna',
+    }
+    for bridge, destination in destinations.items():
+        if f'id="{bridge}" href="{destination}" data-eco-destino="{destination}"' not in home:
+            raise ValueError('Naturaleza: Inicio debe ofrecer un enlace histórico navegable: ' + bridge)
+    if 'programas' not in pages['index.html'].ids or 'biodiversidad' not in pages['index.html'].ids:
+        raise ValueError('Naturaleza: faltan los accesos históricos de Inicio.')
+    nature_links = set(pages['naturaleza.html'].anchors)
+    routes = {'flora.html', 'fauna.html', 'fichas/castana.html', 'fuentes-metodologia.html',
+              'territorio.html#territorio-bosques', 'territorio.html#territorio-rios',
+              'territorio.html#territorio-humedales', 'territorio.html#territorio-conexiones',
+              'territorio.html#territorio-actividades'}
+    if not routes.issubset(nature_links):
+        raise ValueError('Naturaleza: faltan itinerarios editoriales: ' + ', '.join(sorted(routes - nature_links)))
+    actualizar_fauna.check_generated()
+
+
 def verify():
     errors = []
     pages = {}
@@ -663,6 +690,7 @@ def verify():
         verify_biblioteca()
         verify_territorio_educativo()
         verify_flora()
+        verify_naturaleza(pages)
         for entry, page in pages.items():
             for reference in page.anchors:
                 fragment = unquote(urlsplit(reference).fragment)

@@ -7,7 +7,7 @@ from datetime import date
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = (
-    'ambiente.html', 'flora.html', 'territorio.html', 'historia.html', 'region.html',
+    'ambiente.html', 'naturaleza.html', 'flora.html', 'fauna.html', 'territorio.html', 'historia.html', 'region.html',
     'areas-protegidas.html', 'biblioteca.html', 'fuentes-metodologia.html', 'fichas/castana.html',
 )
 
@@ -19,9 +19,9 @@ SECTIONS = (
         ('region.html#conoce-personas', 'Pueblos y cultura', 'Lenguas, comunidades y saberes del bosque.', 'educacion'),
     )),
     ('naturaleza', 'Naturaleza', (
-        ('index.html#biodiversidad', 'Biodiversidad', 'Flora y fauna en cifras, con sus fuentes.', 'biodiversidad'),
+        ('naturaleza.html', 'Biodiversidad', 'Flora, fauna y ambientes amazónicos.', 'biodiversidad'),
         ('flora.html', 'Flora', 'Plantas, productos y usos del bosque.', 'flora'),
-        ('index.html#selva-biodiversidad-panel-fauna', 'Fauna', 'Grupos y ejemplos de animales amazónicos.', 'fauna'),
+        ('fauna.html', 'Fauna', 'Grupos y ejemplos de animales amazónicos.', 'fauna'),
         ('territorio.html#territorio-bosques', 'Bosques amazónicos', 'Cobertura vegetal, castañales y otros ambientes.', 'bosques'),
         ('territorio.html#territorio-rios', 'Ríos', 'Trazados, cuencas y dinámica fluvial.', 'mapas'),
         ('territorio.html#territorio-humedales', 'Humedales', 'Lagunas, pantanos y aguajales.', 'mapas'),
@@ -51,9 +51,8 @@ SECTIONS = (
     )),
 )
 
-# Estos fragmentos históricos de la portada abren el contenido de Naturaleza.
+# Fragmentos que corresponden al destino principal de Nuestra región.
 LINK_ALIASES = {
-    'index.html#biodiversidad': ('programas',),
     'region.html': ('conoce-madre-de-dios', 'conoce-ubicacion', 'conoce-provincias', 'conoce-fuentes-comunes'),
 }
 

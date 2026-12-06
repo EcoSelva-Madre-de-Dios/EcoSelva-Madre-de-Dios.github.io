@@ -9,7 +9,9 @@ Versión de referencia de producción `c0ad648`, con los destinos de la integrac
 | `/` | Inicio editorial, recorridos regionales, atlas, aula, conservación y ciencia |
 | `/region.html` | Nuestra región, localizador, provincias, fuentes y accesos a las lecturas geográficas, históricas y culturales |
 | `/territorio.html` | Atlas, lecturas territoriales y práctica |
-| `/flora.html` | Flora y recorridos |
+| `/naturaleza.html` | Entrada temática a plantas, animales, ecosistemas, fichas y prácticas |
+| `/flora.html` | Flora, usos forestales y recorridos |
+| `/fauna.html` | Cuatro grupos de fauna y doce ejemplos documentados |
 | `/historia.html` | Historia regional |
 | `/ambiente.html` | Presiones, monitoreo y conservación |
 | `/areas-protegidas.html` | Visor de conservación y fichas |
@@ -17,9 +19,9 @@ Versión de referencia de producción `c0ad648`, con los destinos de la integrac
 | `/fuentes-metodologia.html` | Evidencia editorial y cartográfica |
 | `/fichas/castana.html` | Ficha, indicadores y fuentes de la castaña |
 
-`/index.html` sirve el mismo Inicio que `/`. Conservar `/#ambiente`, `/#programas`, `/#biblioteca` y `/#explora-madre-de-dios`. Los fragmentos `#conoce-fuentes-ubicacion` y `#conoce-fuentes-provincias` conservan el acceso a la metodología de ubicación y provincias desde Nuestra región. Los enlaces a fauna pueden incluir `?fauna=mamiferos&especie=Jaguar#biodiversidad`. La ficha de Castaña enlaza `/datos/fichas/castana-indicadores.csv` y `/datos/fichas/castana.json`.
+`/index.html` sirve el mismo Inicio que `/`. Conservar `/#ambiente`, `/#programas`, `/#biblioteca` y `/#explora-madre-de-dios`. Los fragmentos `#conoce-fuentes-ubicacion` y `#conoce-fuentes-provincias` conservan el acceso a la metodología de ubicación y provincias desde Nuestra región. Los enlaces parametrizados de fauna conservan sus parámetros al migrar a `/fauna.html`, con o sin fragmento en la URL original. La ficha de Castaña enlaza `/datos/fichas/castana-indicadores.csv` y `/datos/fichas/castana.json`.
 
-## Matriz de migración · Fase 01
+## Matriz de migración · Fases 01 a 05
 
 **Vigente** identifica una pieza existente. **Reorganizar** identifica un trabajo editorial posterior que parte de esa pieza. **Futuro** identifica una necesidad sin destino nuevo publicado en esta fase. Las letras corresponden a las [familias de plantillas](plantillas-editoriales-v2.md).
 
@@ -31,9 +33,9 @@ Versión de referencia de producción `c0ad648`, con los destinos de la integrac
 | `/territorio.html#conoce-geografia` | Relieve, clima y cuencas | Nuestra región | Mismo fragmento | C | Fuentes regionales, localizador y lecturas del Atlas | Vigente | `#conoce-geografia-titulo`, `#conoce-fuentes-geografia` |
 | `/historia.html` y `/historia.html#transformaciones` | Historia, hitos y cambios sociales y económicos | Nuestra región | Misma ruta y capítulo | C | Cronología, fuentes históricas y criterios PIACI | Vigente; organización temática posterior | `#territorio`, `#memoria` y `#fuentes` en Historia |
 | `/territorio.html#conoce-personas` | Lenguas, comunidades, bosque y trabajo | Nuestra región | Mismo fragmento | C | Fuentes BDPI y estudios de Castaña | Vigente | `#conoce-personas-titulo`, `#conoce-fuentes-personas` |
-| `/#biodiversidad` | Flora y fauna en cifras | Naturaleza | Mismo fragmento | B | Pestañas accesibles, fuentes y alcance de recuentos | Vigente | `/#programas` |
-| `/#selva-biodiversidad-panel-fauna` | Grupos y ejemplos de fauna | Naturaleza | Mismo fragmento y URL parametrizadas | B, D | JSON de fauna, modales y buscador | Vigente; ficha autónoma futura | `/?fauna=mamiferos&especie=Jaguar#biodiversidad` |
-| `/flora.html` | Plantas, recursos y productos forestales | Naturaleza | Misma ruta | C | Modelo Flora y referencias | Vigente | 48 puentes de Flora en la lista histórica |
+| `/#biodiversidad` | Entrada a Naturaleza, Flora y Fauna | Naturaleza | Resumen en Inicio y `/naturaleza.html` como entrada temática | B | Menú, enlaces editoriales y rutas autónomas | Vigente | `/#programas` |
+| `/#selva-biodiversidad-panel-fauna` | Grupos y ejemplos de fauna | Naturaleza | `/fauna.html#selva-biodiversidad-panel-fauna` | B, D | JSON de fauna, lectura HTML, fuentes y buscador | Vigente | `/?fauna=mamiferos&especie=Jaguar#biodiversidad` |
+| `/flora.html` | Plantas, recursos y productos forestales | Naturaleza | Misma ruta | C | Modelo Flora y referencias | Vigente, con anclas directas a seis especies | 48 puentes de Flora en la lista histórica |
 | `/territorio.html#territorio-bosques`, `#territorio-rios`, `#territorio-humedales` | Lecturas de ecosistemas | Naturaleza | Mismos capítulos en Territorio | C | Lecturas HTML, selección de capas y fuentes | Vigente; conexión temática posterior | `#territorio-castanales`, `#territorio-aguajales`, `#territorio-conexiones`, `#territorio-beneficios` |
 | `/fichas/castana.html` | Ficha, indicadores, documentos y descargas | Naturaleza | Misma ruta | D | JSON, generador, CSV y derechos de imagen | Vigente; modelo de nuevas fichas | `#lo-esencial`, `#para-entender`, `#datos-evidencia` y descargas |
 | `/territorio.html` | Atlas regional y seis capas | Atlas | Misma ruta | F | SVG, GeoJSON, atributos, orden, CRS, fichas y metadatos | Vigente | `/#explora-madre-de-dios`, `#territorio-panel` y anclas de fuentes |
@@ -227,3 +229,15 @@ Inicio conserva `/#conoce-madre-de-dios` como entrada y `/#madre-de-dios-en-cifr
 | `#conoce-modal`, `#conoce-modal-titulo` | Sección visible de provincias, `#conoce-provincias` |
 
 Territorio conserva sus lecturas y fragmentos de geografía y personas. Historia mantiene sus capítulos, fuentes y línea de tiempo. Los contextos de la Biblioteca que enlazan `index.html#conoce-fuentes-comunes` llegan a su bloque por el puente. [Nuestra región](nuestra-region-v2.md)
+
+## Accesos de Naturaleza · Fase 05
+
+Las diez rutas anteriores, los 86 puentes originales de Inicio, los nueve de Territorio y los 21 enlaces de Nuestra región conservan su función. La portada ofrece un resumen en `/#biodiversidad` y `/#programas` con enlaces visibles a Naturaleza, Flora y Fauna. Los puentes incorporados al trasladar los paneles son adicionales.
+
+| Enlace histórico de Inicio | Destino |
+| --- | --- |
+| `#selva-biodiversidad-tab-flora`, `#selva-biodiversidad-panel-flora` | `/flora.html#selva-biodiversidad-panel-flora` |
+| `#selva-biodiversidad-tab-fauna`, `#selva-biodiversidad-panel-fauna`, `#selva-fauna-modal`, `#selva-fauna-modal-titulo` | `/fauna.html#selva-biodiversidad-panel-fauna` |
+| `/?fauna=mamiferos&especie=Jaguar#biodiversidad` y consultas equivalentes sin fragmento | `/fauna.html`, con los mismos parámetros para grupo y especie |
+
+Flora conserva los destinos de sus seis especies dentro de las dos agrupaciones. Los enlaces directos añadidos son `#flora-especie-shihuahuaco`, `#flora-especie-cedro`, `#flora-especie-capirona`, `#flora-especie-castana`, `#flora-especie-aguaje` y `#flora-especie-huasai`. Los recorridos y sus etapas permanecen en `/flora.html#flora-recorrido`. [Rediseño de Flora y Fauna](redisenio-flora-fauna-v2.md)

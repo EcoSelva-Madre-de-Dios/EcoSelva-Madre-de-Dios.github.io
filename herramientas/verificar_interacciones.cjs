@@ -4,11 +4,12 @@ const { default: AxeBuilder } = require('@axe-core/playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const base = process.argv[2] || 'http://127.0.0.1:8765/';
-const pages = ['index.html', 'region.html', 'flora.html', 'territorio.html', 'ambiente.html', 'biblioteca.html', 'historia.html', 'areas-protegidas.html', 'fichas/castana.html', 'fuentes-metodologia.html'];
+const pages = ['index.html', 'region.html', 'naturaleza.html', 'flora.html', 'fauna.html', 'territorio.html', 'ambiente.html', 'biblioteca.html', 'historia.html', 'areas-protegidas.html', 'fichas/castana.html', 'fuentes-metodologia.html'];
 const results = [];
 const sections = ['Nuestra región', 'Naturaleza', 'Atlas', 'Conservación', 'Ciencia', 'Aprende'];
 const primarySection = new Map([
-    ['flora.html', 'Naturaleza'], ['fichas/castana.html', 'Naturaleza'], ['historia.html', 'Nuestra región'], ['region.html', 'Nuestra región'],
+    ['naturaleza.html', 'Naturaleza'], ['flora.html', 'Naturaleza'], ['fauna.html', 'Naturaleza'],
+    ['fichas/castana.html', 'Naturaleza'], ['historia.html', 'Nuestra región'], ['region.html', 'Nuestra región'],
     ['territorio.html', 'Atlas'], ['ambiente.html', 'Conservación'], ['areas-protegidas.html', 'Conservación'],
     ['biblioteca.html', 'Ciencia'], ['fuentes-metodologia.html', 'Ciencia']
 ]);
@@ -146,18 +147,20 @@ async function accessible(page, selector) {
         await page.keyboard.press('Control+K');
         assert(await page.locator('.eco-search-dialog[open]').isVisible());
         await page.keyboard.press('Escape');
-        await page.locator('#selva-biodiversidad-tab-fauna').click();
+        await page.goto(new URL('fauna.html', base).href);
+        assert.equal(await page.locator('details[data-fauna-especie]').count(), 12);
         for (const group of ['mamiferos', 'aves', 'reptiles', 'anfibios']) {
-            const trigger = page.locator(`[data-fauna-explorar="${group}"]`);
-            await trigger.click();
-            await page.locator('#selva-fauna-modal[open]').waitFor();
-            assert.equal(await page.locator('.selva-fauna-especies li').count(), 3);
-            await page.locator('.selva-fauna-conocer').first().click();
-            assert(await page.locator('.selva-fauna-ficha').isVisible());
-            await page.locator('.selva-fauna-volver').click();
-            if ([390, 1440].includes(width)) await accessible(page, '#selva-fauna-modal');
-            await page.keyboard.press('Escape');
-            assert(await trigger.evaluate(e => e === document.activeElement));
+            const section = page.locator(`#fauna-` + group);
+            const records = section.locator('details[data-fauna-especie]');
+            assert.equal(await records.count(), 3);
+            const trigger = records.first().locator('summary');
+            await trigger.press('Enter');
+            assert(await records.first().locator('.fauna-detalle').isVisible());
+            assert(await trigger.evaluate(node => node === document.activeElement));
+            if ([390, 1440].includes(width)) await accessible(page, '#fauna-' + group);
+            await trigger.press('Enter');
+            assert(!(await records.first().locator('.fauna-detalle').isVisible()));
+            assert(await trigger.evaluate(node => node === document.activeElement));
         }
         await page.goto(new URL('flora.html', base).href);
         assert.equal(await page.locator('[data-flora-especie]').count(), 6);
@@ -290,7 +293,7 @@ async function accessible(page, selector) {
         assert(await page.locator('[data-eco-document="doc-osinfor"]').evaluate(e => document.activeElement === e));
         assert.equal(errors.length, 0, errors.join('\n'));
         results.push({ width, pages: pages.length, fauna: 4, flora: 5, humedales: 174, provincias: 3, distritos: 11, anp: 6, retorno: true });
-        console.log('Correcto: diez páginas y recorridos a ' + width + ' px.');
+        console.log('Correcto: ' + pages.length + ' páginas y recorridos a ' + width + ' px.');
         await context.close();
     }
     const delayed = await browser.newContext({ viewport: { width: 390, height: 920 }, reducedMotion: 'reduce' });
@@ -334,10 +337,13 @@ async function accessible(page, selector) {
     await learn.getByRole('link', { name: /Leer un paisaje/ }).click();
     await page.waitForURL('**/territorio.html#territorio-actividades');
     assert(await page.getByRole('heading', { name: 'Practica cómo leer un paisaje' }).isVisible());
-    for (const file of ['index.html', 'flora.html', 'territorio.html']) {
+    for (const file of ['index.html', 'naturaleza.html', 'flora.html', 'fauna.html', 'territorio.html']) {
         await page.goto(new URL(file, base).href);
         assert(await page.locator('main').isVisible());
-        if (file === 'index.html') assert(await page.getByRole('heading', { name: 'Cifras de fauna citadas por CEPLAN' }).isVisible());
+        if (file === 'fauna.html') {
+            assert(await page.getByRole('heading', { name: 'Cifras de fauna citadas por CEPLAN' }).isVisible());
+            assert.equal(await page.locator('details[data-fauna-especie] summary:visible').count(), 12);
+        }
         if (file === 'flora.html') assert.equal(await page.locator('[data-flora-caso]:visible').count(), 5);
         if (file === 'territorio.html') assert(await page.getByRole('link', { name: 'Ver el mapa', exact: true }).isVisible());
     }
@@ -357,6 +363,15 @@ async function accessible(page, selector) {
     await page.waitForURL('**/region.html#conoce-provincia-manu');
     await page.locator('#conoce-provincia-manu > summary').press('Enter');
     assert(await page.locator('#conoce-provincia-manu[open] img[src$="minimapa-manu.svg"]').isVisible());
+    await page.goto(new URL('index.html#selva-biodiversidad-panel-fauna', base).href);
+    const historicalFauna = page.locator('#selva-biodiversidad-panel-fauna');
+    assert(await historicalFauna.isVisible());
+    await historicalFauna.press('Enter');
+    await page.waitForURL(url => url.pathname === new URL('fauna.html', base).pathname);
+    const eagle = page.locator('#fauna-aguila-harpia');
+    assert(await eagle.isVisible());
+    await eagle.press('Enter');
+    assert(await eagle.locator('..').getByText('Reserva Nacional Tambopata, Madre de Dios', { exact: true }).isVisible());
     await noJS.close();
     await browser.close();
     if (process.env.ECOSELVA_QA_RESULT) fs.writeFileSync(process.env.ECOSELVA_QA_RESULT, JSON.stringify(results, null, 2));

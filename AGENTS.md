@@ -6,12 +6,14 @@
 - Conserva datos, explicaciones y referencias científicas. Cita fuentes verificables y distingue observaciones documentadas, estimaciones, interpretaciones y ejemplos. Nunca inventes cifras, fuentes o créditos.
 - Sigue la [arquitectura de información](documentacion/arquitectura-informacion-v2.md) al ubicar una lectura. Mantén rutas públicas y enlaces históricos, incluidos los fragmentos, las fichas y los puentes. Actualiza el [inventario de rutas](documentacion/inventario-rutas.md) cuando se acuerde un destino distinto.
 - Usa `region.html` para el localizador, las provincias y las entradas regionales. Conserva los puentes de Inicio y las lecturas completas en Historia y Territorio. Consulta el [alcance de Nuestra región](documentacion/nuestra-region-v2.md).
+- Usa `naturaleza.html` como entrada temática. Mantén las lecturas y los recorridos completos en `flora.html`, los grupos y sus ejemplos en `fauna.html`, y las explicaciones de ecosistemas en `territorio.html`. Conserva los fragmentos históricos y las URL parametrizadas de fauna. Consulta el [alcance de Naturaleza](documentacion/naturaleza-v2.md).
 - Conserva créditos, licencias, procedencia, fecha, ámbito y límites de las imágenes y de los datos. Identifica las ilustraciones conceptuales. Aplica los criterios de los controles de [Historia](documentacion/control-historia.md) y [Áreas protegidas](documentacion/control-areas-protegidas.md) para información sobre pueblos indígenas en aislamiento.
 - Preserva geometrías, propiedades, orden, identificadores, CRS, metadatos y vínculos de los visores. Registra cualquier corrección de un dato con la evidencia y la decisión que la respalda. Consulta el [inventario cartográfico](documentacion/inventario-cartografico.md) y el [control de datos de ubicación](documentacion/control-datos-conoce.md).
 
 ## Diseño visual
 
 - Consulta la [dirección artística](documentacion/direccion-artistica-v2.md), el [sistema visual](documentacion/sistema-diseno-v2.md) y la [biblioteca de componentes](documentacion/componentes-visuales-v2.md). Mantén sus prototipos bajo `documentacion/prototipos-fase-02/` como muestras locales sin referencias desde las entradas públicas.
+- Mantén junto a cada cifra la fuente, el ámbito y los límites de interpretación. Los registros forestales de Flora tienen métodos distintos y los recuentos citados por CEPLAN en Fauna conservan su contexto y cautelas. Consulta la [plantilla de ficha científica](documentacion/plantilla-ficha-ecoselva.md) para futuras fichas.
 - Conserva el símbolo original y los créditos documentales. Comprueba contraste, foco, texto ampliado y lectura con diferentes anchos antes de integrar una propuesta visual aprobada. Los tokens de interfaz cartográfica no determinan la simbología científica.
 
 - Usa los tokens de `tokens.css` y los componentes de la [portada aplicada](documentacion/redisenio-portada-v2.md). Conserva las licencias tipográficas y la simbología de cada visor.

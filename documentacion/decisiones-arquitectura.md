@@ -50,3 +50,11 @@ El generador sirve la variante clara a las nueve rutas. Las fuentes WOFF2 latina
 **Aplicación local.** `region.html` concentra el localizador, las fichas provinciales y las fuentes de ubicación. Inicio conserva las cifras y la entrada regional resumida. Los enlaces heredados en Inicio usan el mecanismo de puentes existente y conservan un enlace manual sin JavaScript. Los contextos que apuntan al bloque de fuentes mantienen el acceso mediante ese puente.
 
 La cabecera compartida conserva los 25 destinos y dirige Ubicación y provincias, Geografía y clima y Pueblos y cultura a Región. Historia regional conserva la ruta `historia.html` y sus capítulos. Las lecturas territoriales y el Atlas regional conservan la URL y el comportamiento de `territorio.html`. La revisión integral del Atlas queda en la Fase 06. [Inventario de rutas](inventario-rutas.md) · [Nuestra región](nuestra-region-v2.md)
+
+## Fase 05 · Naturaleza, Flora, Fauna y fichas de especies
+
+`naturaleza.html` reúne las entradas a plantas, animales, ecosistemas y actividades. Flora y Fauna conservan lecturas de detalle en rutas autónomas, y los capítulos sobre bosques, ríos y humedales permanecen en Territorio. Inicio presenta entradas breves y conserva las historias y los accesos históricos. [Inventario de rutas](inventario-rutas.md) · [Naturaleza](naturaleza-v2.md)
+
+Flora conserva su modelo, su generación y los alcances de los dos recuentos forestales. Fauna utiliza los cuatro grupos y doce ejemplos documentados, con lectura HTML y enlaces directos. El material de CEPLAN mantiene los valores y la fecha documental, junto con las limitaciones conocidas de su alcance, periodo y método. [Rediseño de Flora y Fauna](redisenio-flora-fauna-v2.md)
+
+La ficha de castaña conserva niveles, indicadores, referencias, glosario, fórmula de cita y descargas. Su plantilla sirve de base para futuras fichas con evidencia suficiente, con campos ajustables al tipo de especie. [Plantilla de ficha](plantilla-ficha-ecoselva.md)
