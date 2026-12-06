@@ -7,8 +7,8 @@
 | 00.2 | Integración y estabilización técnica | Aceptada; punto local `9d29b0f` |
 | 01 | Arquitectura de información | Aceptada; punto local `47e7ec2` |
 | 02 | Identidad visual y sistema de diseño | Aprobada para implementar; punto local `d56706d` |
-| 03 | Rediseño de la página de inicio | Implementación local en revisión |
-| 04 | Nuestra región | Pendiente |
+| 03 | Rediseño de la página de inicio | Aceptada; punto local `838b4b4` |
+| 04 | Nuestra región | Implementación y validación local |
 | 05 | Naturaleza y biodiversidad | Pendiente |
 | 06 | Atlas interactivo | Pendiente |
 | 07 | Ambiente y conservación | Pendiente |
@@ -43,4 +43,12 @@ Las fases de diseño empiezan tras la revisión de la integración local. La aut
 
 - Inicio presenta los nueve bloques editoriales, con lecturas, fuentes y enlaces históricos preservados.
 - La cabecera, el buscador, el aviso y el pie se comprueban en las nueve rutas.
-- El artefacto local y las capturas están disponibles para revisión. La Fase 04 queda pendiente de la revisión del resultado. [Rediseño de Inicio](redisenio-portada-v2.md)
+- El artefacto local y las capturas registran la implementación aceptada. El punto de restauración es `838b4b4ddcb7a35ce36c6b96923084a69517106e`. [Rediseño de Inicio](redisenio-portada-v2.md)
+
+## Criterios de salida de la fase 04
+
+- Nuestra región reúne ubicación, provincias, contexto geográfico y cultural, Historia y accesos educativos. Inicio ofrece cifras, resúmenes y recorridos hacia su detalle.
+- Historia aplica el sistema editorial con sus seis capítulos, 17 hitos, cinco fichas de pueblos, filtros, preguntas, documentos, créditos y referencias.
+- Los destinos del menú y los enlaces heredados funcionan por teclado, en pantallas pequeñas y con JavaScript desactivado. Los controles provinciales conservan foco y alternativa HTML.
+- La vista del mapa en Inicio se comprueba en el navegador. El atlas interactivo conserva sus capas, geometrías y datos para la Fase 06.
+- El artefacto y los resultados locales se registran para revisión del propietario. [Nuestra región](nuestra-region-v2.md)

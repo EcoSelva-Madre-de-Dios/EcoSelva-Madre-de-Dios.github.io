@@ -34,7 +34,7 @@
 }
 .eco-portada .portada-hero h1 { font-size: var(--eco-h1); line-height: 1.015; }
 .eco-portada .portada-hero h1 span { display: block; }
-.eco-portada :is(.portada-recorridos,.portada-relato,.selva-ambiente-areas,.conoce-preview-grid) h3 {
+.eco-portada :is(.portada-relato,.selva-ambiente-areas,.conoce-preview-grid) h3 {
   font: 600 var(--eco-h3)/1.16 var(--font-editorial);
   letter-spacing: -.02em;
   color: var(--eco-bosque);
@@ -74,12 +74,12 @@
 }
 .eco-portada .portada-boton-secundario:hover { background: var(--eco-activo); }
 .eco-portada .portada-boton:focus-visible { outline: 3px solid var(--eco-foco); outline-offset: 3px; }
-.eco-portada :is(.portada-hero-figura,.portada-mapa,.portada-recorridos figure,.portada-relato figure) {
+.eco-portada :is(.portada-hero-figura,.portada-mapa,.portada-relato figure) {
   margin: 0;
   min-width: 0;
   padding: 0;
 }
-.eco-portada :is(.portada-hero-figura,.portada-mapa,.portada-recorridos,.portada-relato) figcaption {
+.eco-portada :is(.portada-hero-figura,.portada-mapa,.portada-relato) figcaption {
   display: block;
   min-width: 0;
   margin: 0;
@@ -91,7 +91,7 @@
   background: transparent;
   font: 400 .875rem/1.5 var(--font-body);
 }
-.eco-portada :is(.portada-hero-figura,.portada-mapa,.portada-recorridos,.portada-relato) figcaption a {
+.eco-portada :is(.portada-hero-figura,.portada-mapa,.portada-relato) figcaption a {
   color: var(--eco-enlace);
   text-decoration: underline;
   text-underline-offset: .18em;
@@ -155,15 +155,15 @@
 .eco-portada .portada-cifras .conoce-datos dd > span { display: inline; font-size: .55em; }
 .eco-portada .portada-cifras .conoce-datos dd > .portada-cifra-numero { display: inline-block; white-space: nowrap; font-size: inherit; font-weight: inherit; }
 .eco-portada .portada-cifras .conoce-datos :is(dt,dd) { white-space: normal; }
-.eco-portada :is(.portada-cifras,.portada-lista,.portada-atlas,.portada-recorridos,.portada-relato,.portada-conservacion-links) a:not(.portada-boton) {
+.eco-portada :is(.portada-cifras,.portada-lista,.portada-atlas,.portada-relato,.portada-conservacion-links) a:not(.portada-boton) {
   color: var(--eco-enlace);
   text-decoration: underline;
   text-underline-offset: .2em;
 }
-.eco-portada :is(.portada-lista,.portada-atlas,.portada-recorridos,.portada-relato) a:not(.portada-boton):visited {
+.eco-portada :is(.portada-lista,.portada-atlas,.portada-relato) a:not(.portada-boton):visited {
   color: var(--eco-visitado);
 }
-.eco-portada :is(.portada-cifras,.portada-lista,.portada-atlas,.portada-recorridos,.portada-historias,.selva-ambiente) a:focus-visible {
+.eco-portada :is(.portada-cifras,.portada-lista,.portada-atlas,.portada-historias,.selva-ambiente) a:focus-visible {
   outline: 3px solid var(--eco-foco);
   outline-offset: 3px;
 }
@@ -188,55 +188,37 @@
   max-width: 57ch;
   color: var(--eco-secundario);
 }
-.eco-portada .portada-recorridos {
-  display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 1.4rem var(--eco-mediana);
-  margin-block: 0 2rem;
+.eco-portada .portada-region-entrada {
+  padding-block: var(--eco-seccion);
+  background: var(--eco-papel);
 }
-.eco-portada .portada-recorridos article { min-width: 0; }
-.eco-portada .portada-recorridos h3 { margin: .8rem 0 .5rem; }
-.eco-portada .portada-recorridos p { margin: 0; color: var(--eco-secundario); }
-.eco-portada .portada-recorridos nav,
-.eco-portada .portada-enlaces-linea {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0 .95rem;
-  margin: .7rem 0 .85rem;
+html:has(.eco-region-bridge:target) { scroll-behavior: auto; }
+.eco-portada .eco-region-bridge:target {
+  margin-inline: auto;
+  max-width: var(--eco-ancho);
+  width: calc(100% - 2 * var(--eco-margen));
+  border: 1px solid var(--eco-borde-control);
+  color: var(--eco-enlace);
+  background: var(--eco-suave);
+  text-align: start;
+  text-decoration: underline;
+}
+.eco-portada .portada-region-enlaces ul {
   padding: 0;
+  margin: 0;
   list-style: none;
 }
-.eco-portada :is(.portada-recorridos nav,.portada-enlaces-linea) a {
+.eco-portada .portada-region-enlaces li {
+  border-block-start: 1px solid var(--eco-borde);
+}
+.eco-portada .portada-region-enlaces a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  font-size: .9375rem;
+  color: var(--eco-enlace);
+  text-decoration: underline;
+  text-underline-offset: .2em;
   font-weight: 630;
-}
-.eco-portada .portada-recorridos img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1.8;
-  object-fit: cover;
-  background-color: var(--eco-suave);
-}
-.eco-portada .portada-recorridos img:is([src*="conoce-peru"],.portada-documento) { object-fit: contain; }
-.eco-portada .conoce-modulos { max-width: var(--eco-ancho); }
-.eco-portada .conoce-arranque-grid {
-  border-block-start: 1px solid var(--eco-borde);
-  padding-block-start: 1.25rem;
-}
-.eco-portada .conoce-modulo:not(.conoce-modulo-provincias),
-.eco-portada .conoce-preview-grid .conoce-preview {
-  border-color: var(--eco-borde);
-  box-shadow: none;
-}
-.eco-portada .portada-capital {
-  margin: 0;
-  align-self: center;
-  color: var(--eco-secundario);
 }
 .eco-portada .portada-biodiversidad {
   padding-block: 1.25rem var(--portada-aire);
@@ -352,7 +334,7 @@
   .eco-portada .portada-hero h1 { font-size: clamp(2rem,1.33rem + 2.55vw,3.3rem); }
 }
 @media (max-width: 720px) {
-  .eco-portada :is(.portada-hero,.portada-dos,.portada-recorridos,.portada-cifras-contenido,.portada-ciencia-enlaces),
+  .eco-portada :is(.portada-hero,.portada-dos,.portada-cifras-contenido,.portada-ciencia-enlaces),
   .eco-portada #ambiente .selva-ambiente-areas { grid-template-columns: minmax(0,1fr); }
   .eco-portada .portada-hero { gap: 1.25rem; }
   .eco-portada .portada-entrada { margin-block: .75rem 1rem; }
@@ -361,7 +343,6 @@
   .eco-portada .portada-cifras .conoce-datos dd { font-size: clamp(1.25rem,.96rem + 1.55vw,2rem); }
   .eco-portada .portada-cifras .conoce-datos > div { padding-inline: .5rem .15rem; }
   .eco-portada .portada-cifras .conoce-datos dt { font-size: .8125rem; overflow-wrap: anywhere; }
-  .eco-portada .portada-recorridos nav { margin-block: .3rem .5rem; }
   .eco-portada .portada-atlas .portada-mapa { order: 1; }
   .eco-portada .portada-ciencia-enlaces { gap: .45rem; }
 }

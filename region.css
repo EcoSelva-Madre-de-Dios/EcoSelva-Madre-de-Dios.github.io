@@ -1,0 +1,231 @@
+/* Composición de Nuestra región en la retícula y la paleta compartidas. */
+html:has(.eco-region-page) { scroll-behavior: auto; }
+.eco-site.eco-region-page {
+  background: var(--eco-papel);
+  color: var(--eco-tinta);
+  font-family: var(--font-body);
+  overflow-wrap: anywhere;
+}
+.eco-region-page .region-marco {
+  width: calc(100% - 2 * var(--eco-margen));
+  max-width: var(--eco-ancho);
+  margin-inline: auto;
+}
+.eco-region-page .region-dos,
+.eco-region-page .region-hero {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.35rem, 4vw, 4rem);
+  align-items: center;
+}
+.eco-region-page .eco-migas { margin-block: 1rem 0; }
+.eco-region-page .region-hero {
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  padding-block: clamp(1.5rem, 4vw, 3.8rem);
+}
+.eco-region-page .region-etiqueta {
+  margin: 0 0 .55rem;
+  color: var(--eco-enlace);
+  font: 700 .8125rem/1.4 var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: .085em;
+}
+.eco-region-page main :is(h1, h2, h3) {
+  color: var(--eco-bosque);
+  font-family: var(--font-editorial);
+  font-weight: 600;
+}
+.eco-region-page main h1 {
+  max-width: 16ch;
+  margin: 0;
+  font-size: clamp(2.15rem, 1.45rem + 2.8vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: -.036em;
+}
+.eco-region-page main h2 {
+  margin: 0 0 .7rem;
+  font-size: var(--eco-h2);
+  line-height: 1.1;
+  letter-spacing: -.027em;
+}
+.eco-region-page main h3 {
+  margin: 0 0 .35rem;
+  font-size: var(--eco-h3);
+  line-height: 1.18;
+}
+.eco-region-page .region-entrada {
+  max-width: 54ch;
+  margin: .85rem 0 1.2rem;
+  color: var(--eco-secundario);
+  font-size: clamp(1rem, .945rem + .45vw, 1.2rem);
+  line-height: 1.55;
+}
+.eco-region-page :is(.region-capitulo, .region-ubicacion-texto) p:not(.region-etiqueta) {
+  margin-block: 0 .65rem;
+  max-width: var(--eco-lectura);
+  line-height: 1.6;
+}
+.eco-region-page .region-nota {
+  color: var(--eco-secundario);
+  font: 400 .9rem/1.55 var(--font-body);
+}
+.eco-region-page :is(.region-hero, .region-esquema) figure,
+.eco-region-page .region-esquema { margin: 0; min-width: 0; }
+.eco-region-page .region-hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.52;
+  object-fit: cover;
+  object-position: center 53%;
+}
+.eco-region-page .region-esquema img { display: block; width: 100%; height: auto; }
+.eco-region-page :is(.region-hero, .region-esquema) figcaption {
+  width: auto;
+  max-width: none;
+  padding: .55rem 0;
+  border-block-end: 1px solid var(--eco-borde);
+  color: var(--eco-secundario);
+  font: 400 .875rem/1.5 var(--font-body);
+}
+.eco-region-page :is(.region-hero, .region-esquema, .region-capitulo, .region-ubicacion-texto) a:not(.region-accion) {
+  color: var(--eco-enlace);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.eco-region-page .region-accion {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  padding: .6rem .85rem;
+  border: 1px solid var(--eco-accion);
+  border-radius: 4px;
+  color: var(--eco-blanco);
+  background: var(--eco-accion);
+  font: 650 .9375rem/1.35 var(--font-body);
+}
+.eco-region-page .region-accion:hover { background: var(--eco-accion-hover); }
+.eco-region-page main :is(a, summary, button):focus-visible {
+  outline: 3px solid var(--eco-foco);
+  outline-offset: 3px;
+}
+.eco-region-page .region-indice,
+.eco-region-page :is(.region-suave, .region-fuentes) {
+  background: var(--eco-suave);
+  border-block: 1px solid var(--eco-borde);
+}
+.eco-region-page .region-indice .region-marco,
+.eco-region-page .region-indice ul,
+.eco-region-page .region-acciones {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 1.1rem;
+}
+.eco-region-page .region-indice .region-marco { padding-block: .45rem; }
+.eco-region-page .region-indice ul { margin: 0; padding: 0; list-style: none; }
+.eco-region-page .region-indice p {
+  margin: 0;
+  color: var(--eco-bosque);
+  font: 700 .9375rem/1.35 var(--font-body);
+}
+.eco-region-page .region-indice a,
+.eco-region-page .region-acciones a:not(.region-accion) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--eco-enlace);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.eco-region-page .region-lugar,
+.eco-region-page .region-capitulo { padding-block: var(--eco-seccion); }
+.eco-region-page :is(.region-capitulo, #conoce-ubicacion, #conoce-provincias) { scroll-margin-block-start: .8rem; }
+.eco-region-page #conoce-madre-de-dios .region-lugar .conoce-modulo {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.eco-region-page #conoce-ubicacion .conoce-ubicacion-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  gap: clamp(1rem, 4vw, 3rem);
+  align-items: center;
+}
+.eco-region-page #conoce-ubicacion .conoce-localizador {
+  margin: 0;
+  padding: .65rem;
+  border: 1px solid var(--eco-borde);
+  border-radius: 4px;
+  background: var(--eco-superficie);
+  box-shadow: none;
+}
+.eco-region-page #conoce-ubicacion .conoce-localizador img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+}
+.eco-region-page #conoce-madre-de-dios .region-lugar #conoce-provincias {
+  border-block-start: 1px solid var(--eco-borde);
+  margin-block-start: clamp(1.6rem, 4vw, 3rem);
+  padding-block-start: clamp(1.6rem, 4vw, 3rem);
+}
+.eco-region-page #conoce-madre-de-dios #conoce-provincias .conoce-provincias {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--eco-mediana);
+}
+.eco-region-page #conoce-provincias .conoce-provincia {
+  min-width: 0;
+  background: var(--eco-superficie);
+  border: 1px solid var(--eco-borde);
+  border-radius: 4px;
+  box-shadow: none;
+}
+.eco-region-page #conoce-provincias .conoce-provincia[open] { grid-column: 1 / -1; }
+.eco-region-page .region-enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem 1.05rem;
+  padding: 0;
+  margin: .85rem 0;
+  list-style: none;
+}
+.eco-region-page .region-enlaces li { flex: 0 1 auto; }
+.eco-region-page .region-cita {
+  padding: 1.1rem clamp(1rem, 2.5vw, 2rem);
+  border-inline-start: 3px solid var(--eco-rio);
+  background: var(--eco-suave);
+}
+.eco-region-page .region-listado {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--eco-mediana);
+  margin-block-start: 1.4rem;
+}
+.eco-region-page .region-listado article,
+.eco-region-page .region-aprender li {
+  padding-block: .8rem;
+  border-block-start: 1px solid var(--eco-borde-control);
+}
+.eco-region-page .region-aprender { margin: 0; padding: 0; list-style: none; }
+.eco-region-page .region-aprender span {
+  display: block;
+  color: var(--eco-bosque);
+  font-weight: 700;
+  font-size: .875rem;
+}
+.eco-region-page .region-fuentes .eco-block-sources { max-width: var(--eco-lectura); }
+@media (max-width: 760px) {
+  .eco-region-page :is(.region-dos, .region-hero, .region-listado),
+  .eco-region-page #conoce-ubicacion .conoce-ubicacion-grid,
+  .eco-region-page #conoce-madre-de-dios #conoce-provincias .conoce-provincias { grid-template-columns: minmax(0, 1fr); }
+  .eco-region-page .region-hero { gap: 1.15rem; }
+  .eco-region-page .region-indice .region-marco { display: block; }
+  .eco-region-page .region-indice p { margin-block-start: .35rem; }
+  .eco-region-page .region-indice ul { column-gap: .9rem; }
+}

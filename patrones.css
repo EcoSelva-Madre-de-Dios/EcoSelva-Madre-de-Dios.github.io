@@ -415,7 +415,6 @@
   #quienes-somos,
   #explora-madre-de-dios,
   .flora-page-heading,
-  .historia-hero,
   .anp-hero,
   .eco-library-hero,
   .ficha-hero,
@@ -423,7 +422,6 @@
   .flora-castana,
   #flora-caso-castana,
   #territorio-castanales,
-  .historia-reflexion,
   .anp-cierre
 ) {
   position: relative;
@@ -438,7 +436,6 @@
   #quienes-somos,
   #explora-madre-de-dios,
   .flora-page-heading,
-  .historia-hero,
   .anp-hero,
   .eco-library-hero,
   .ficha-hero,
@@ -446,7 +443,6 @@
   .flora-castana,
   #flora-caso-castana,
   #territorio-castanales,
-  .historia-reflexion,
   .anp-cierre
 ) > * {
   position: relative;
@@ -524,7 +520,6 @@
   mask-image: radial-gradient(circle at 78% 20%, #000 0 42%, transparent 82%);
 }
 
-.eco-site .historia-hero::after,
 .eco-site main.metodologia::before {
   content: "";
   position: absolute;
@@ -554,16 +549,9 @@
   opacity: .13;
 }
 
-.eco-site .historia-hero::after {
-  right: -18px;
-  width: min(540px, 42vw);
-  opacity: .12;
-}
-
 .eco-site :is(
   #explora-madre-de-dios,
   .flora-page-heading,
-  .historia-hero,
   .anp-hero
 )::before {
   content: none;
@@ -596,8 +584,6 @@
 .eco-site :is(
   #territorio-rios,
   #territorio-humedales,
-  #organizacion,
-  #memoria,
   #explorar,
   #conservar,
   #flora-recorrido,
@@ -611,8 +597,6 @@
 .eco-site :is(
   #territorio-rios,
   #territorio-humedales,
-  #organizacion,
-  #memoria,
   #explorar,
   #conservar,
   #flora-recorrido,
@@ -623,7 +607,6 @@
 }
 
 .eco-site :is(#territorio-rios, #territorio-humedales)::after,
-.eco-site :is(#organizacion, #memoria)::after,
 .eco-site :is(#explorar, #conservar)::after,
 .eco-site :is(#flora-recorrido, #flora-manejo)::after {
   content: "";
@@ -639,22 +622,18 @@
   background: var(--eco-patron-curvas) center / contain no-repeat;
 }
 
-.eco-site :is(#organizacion, #memoria)::after {
-  background: var(--eco-patron-conexiones) center / contain no-repeat;
-}
-
 .eco-site :is(#explorar, #conservar, #flora-recorrido, #flora-manejo)::after {
   background: var(--eco-patron-semillas) center / contain no-repeat;
 }
 
-.eco-site :is(#territorio-rios, #organizacion, #explorar, #flora-recorrido)::after {
+.eco-site :is(#territorio-rios, #explorar, #flora-recorrido)::after {
   top: 8%;
   right: -96px;
   -webkit-mask-image: linear-gradient(to left, #000 0 40%, transparent 94%);
   mask-image: linear-gradient(to left, #000 0 40%, transparent 94%);
 }
 
-.eco-site :is(#territorio-humedales, #memoria, #conservar, #flora-manejo)::after {
+.eco-site :is(#territorio-humedales, #conservar, #flora-manejo)::after {
   left: -96px;
   bottom: 7%;
   transform: scaleX(-1);
@@ -663,7 +642,7 @@
 }
 
 /* Fragmentos de esquina solo en cierres o bloques editoriales seleccionados. */
-.eco-site :is(.flora-castana, #flora-caso-castana, #territorio-castanales, .historia-reflexion, .anp-cierre)::after {
+.eco-site :is(.flora-castana, #flora-caso-castana, #territorio-castanales, .anp-cierre)::after {
   content: "";
   position: absolute;
   z-index: 0;
@@ -794,9 +773,8 @@
     width: 230px;
     opacity: .055;
   }
-  .eco-site .historia-hero::after,
   .eco-site main.metodologia::before { width: 270px; right: -105px; opacity: .055; }
-  .eco-site :is(.flora-page-heading, .anp-hero, .historia-hero)::after {
+  .eco-site :is(.flora-page-heading, .anp-hero)::after {
     right: -70px;
     width: 280px;
     opacity: .095;
@@ -804,8 +782,6 @@
   .eco-site :is(
     #territorio-rios,
     #territorio-humedales,
-    #organizacion,
-    #memoria,
     #explorar,
     #conservar,
     #flora-recorrido,
@@ -814,11 +790,11 @@
     width: 260px;
     opacity: .085;
   }
-  .eco-site :is(#territorio-rios, #organizacion, #explorar, #flora-recorrido)::after { right: -72px; }
-  .eco-site :is(#territorio-humedales, #memoria, #conservar, #flora-manejo)::after { left: -72px; }
+  .eco-site :is(#territorio-rios, #explorar, #flora-recorrido)::after { right: -72px; }
+  .eco-site :is(#territorio-humedales, #conservar, #flora-manejo)::after { left: -72px; }
   .eco-site #investigaciones::after,
   .eco-site #quienes-somos::after { right: -30%; bottom: -7%; width: 76vw; opacity: .09; }
-  .eco-site :is(.flora-castana, #flora-caso-castana, #territorio-castanales, .historia-reflexion, .anp-cierre)::after {
+  .eco-site :is(.flora-castana, #flora-caso-castana, #territorio-castanales, .anp-cierre)::after {
     right: -76px;
     bottom: -70px;
     width: 170px;
@@ -849,18 +825,18 @@
 @media (prefers-contrast: more), (forced-colors: active) {
   .eco-site .eco-tema-separador { display: none; }
   .eco-site .header::after,
-  .eco-site :is(.conoce-madre, #biodiversidad, .selva-ambiente, #investigaciones, #quienes-somos, #explora-madre-de-dios, .flora-page-heading, .historia-hero, .anp-hero, .eco-library-hero, .ficha-hero, .flora-castana, #flora-caso-castana, #territorio-castanales, .historia-reflexion, .anp-cierre, #territorio-rios, #territorio-humedales, #organizacion, #memoria, #explorar, #conservar, #flora-recorrido, #flora-manejo)::after,
+  .eco-site :is(.conoce-madre, #biodiversidad, .selva-ambiente, #investigaciones, #quienes-somos, #explora-madre-de-dios, .flora-page-heading, .anp-hero, .eco-library-hero, .ficha-hero, .flora-castana, #flora-caso-castana, #territorio-castanales, .anp-cierre, #territorio-rios, #territorio-humedales, #explorar, #conservar, #flora-recorrido, #flora-manejo)::after,
   .eco-site main.metodologia::before,
-  .eco-site :is(#explora-madre-de-dios, .flora-page-heading, .historia-hero, .anp-hero)::before,
+  .eco-site :is(#explora-madre-de-dios, .flora-page-heading, .anp-hero)::before,
   .eco-site :is(.eco-global-footer, .footer, .selva-pie-final)::before { content: none !important; }
 }
 
 @media print {
   .eco-site .eco-tema-separador,
   .eco-site .header::after,
-  .eco-site :is(.conoce-madre, #biodiversidad, .selva-ambiente, #investigaciones, #quienes-somos, #explora-madre-de-dios, .flora-page-heading, .historia-hero, .anp-hero, .eco-library-hero, .ficha-hero, .flora-castana, #flora-caso-castana, #territorio-castanales, .historia-reflexion, .anp-cierre, #territorio-rios, #territorio-humedales, #organizacion, #memoria, #explorar, #conservar, #flora-recorrido, #flora-manejo)::after,
+  .eco-site :is(.conoce-madre, #biodiversidad, .selva-ambiente, #investigaciones, #quienes-somos, #explora-madre-de-dios, .flora-page-heading, .anp-hero, .eco-library-hero, .ficha-hero, .flora-castana, #flora-caso-castana, #territorio-castanales, .anp-cierre, #territorio-rios, #territorio-humedales, #explorar, #conservar, #flora-recorrido, #flora-manejo)::after,
   .eco-site main.metodologia::before,
-  .eco-site :is(#explora-madre-de-dios, .flora-page-heading, .historia-hero, .anp-hero)::before,
+  .eco-site :is(#explora-madre-de-dios, .flora-page-heading, .anp-hero)::before,
   .eco-site :is(.eco-global-footer, .footer, .selva-pie-final)::before { display: none !important; }
 }
 
@@ -907,8 +883,7 @@
   background-size: cover;
 }
 
-/* Historia, fuentes, biblioteca y colaboracion: papel calido de lectura. */
-.eco-site .historia-hero,
+/* Fuentes, biblioteca y colaboracion: papel calido de lectura. */
 .eco-site .eco-library-hero,
 .eco-site .metodologia-hero {
   background-color: #f8f2e4;
@@ -923,19 +898,14 @@
 .eco-home #colabora :is(h2, h3),
 .eco-home #ambiente :is(h2, h3),
 .eco-home #biodiversidad :is(h2, h3, h4),
-.eco-site :is(.flora-page-heading, .anp-hero, .historia-hero, .eco-library-hero, .metodologia-hero) :is(h1, h2, h3) {
+.eco-site :is(.flora-page-heading, .anp-hero, .eco-library-hero, .metodologia-hero) :is(h1, h2, h3) {
   color: #173c2d;
 }
 
 .eco-home #colabora :is(p, .selva-colabora-compromiso),
 .eco-home #ambiente > .container > :is(p, .selva-seccion-intro),
-.eco-site :is(.flora-page-heading, .anp-hero, .historia-hero, .eco-library-hero, .metodologia-hero) p {
+.eco-site :is(.flora-page-heading, .anp-hero, .eco-library-hero, .metodologia-hero) p {
   color: #40584b;
-}
-
-/* La tarjeta oscura de la portada historica conserva su contraste propio. */
-.eco-site .historia-hero .historia-portada :is(.historia-kicker, .historia-portada-frase) {
-  color: #fffdf6;
 }
 
 /* Bloques institucionales: verde profundo con lineas doradas. */
@@ -959,7 +929,6 @@
   #investigaciones,
   #quienes-somos,
   .flora-page-heading,
-  .historia-hero,
   .anp-hero,
   .eco-library-hero
 )::after,
@@ -978,7 +947,7 @@
     background-size: auto 520px;
   }
 
-  .eco-site :is(.flora-page-heading, .anp-hero, .historia-hero, .eco-library-hero, .metodologia-hero),
+  .eco-site :is(.flora-page-heading, .anp-hero, .eco-library-hero, .metodologia-hero),
   .eco-ambiente-page .ambiente-hero,
   .eco-home :is(#biodiversidad, #ambiente, #colabora, #quienes-somos, #investigaciones) {
     background-position: center;
@@ -996,7 +965,6 @@
 .eco-site :is(
   .flora-page-heading,
   .anp-hero,
-  .historia-hero,
   .eco-library-hero,
   .ambiente-hero
 ) {
@@ -1025,7 +993,6 @@
   .eco-site :is(
     .flora-page-heading,
     .anp-hero,
-    .historia-hero,
     .eco-library-hero,
     .ambiente-hero
   ),
@@ -1045,7 +1012,6 @@
     #colabora,
     #explora-madre-de-dios,
     .flora-page-heading,
-    .historia-hero,
     .anp-hero,
     .ambiente-hero,
     .eco-library-hero,
@@ -1066,7 +1032,6 @@
     #colabora,
     #explora-madre-de-dios,
     .flora-page-heading,
-    .historia-hero,
     .anp-hero,
     .ambiente-hero,
     .eco-library-hero,
@@ -1086,7 +1051,6 @@
     #colabora,
     #explora-madre-de-dios,
     .flora-page-heading,
-    .historia-hero,
     .anp-hero,
     .ambiente-hero,
     .eco-library-hero,
@@ -1108,7 +1072,6 @@
     #colabora,
     #explora-madre-de-dios,
     .flora-page-heading,
-    .historia-hero,
     .anp-hero,
     .ambiente-hero,
     .eco-library-hero,

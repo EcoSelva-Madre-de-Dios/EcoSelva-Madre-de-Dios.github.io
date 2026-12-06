@@ -1,7 +1,10 @@
-const CACHE_VERSION = 'ecoselva-v2-portada-1';
+const CACHE_VERSION = 'ecoselva-v2-region-1';
 const CORE = [
   '/',
   '/index.html',
+  '/region.html',
+  '/region.css',
+  '/images/mapas/atlas-regional-vista.svg',
   '/territorio.html',
   '/ambiente.html',
   '/flora.html',

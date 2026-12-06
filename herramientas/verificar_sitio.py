@@ -16,10 +16,11 @@ import actualizar_biblioteca
 import actualizar_flora
 import actualizar_assets
 import actualizar_navegacion
+import generar_vista_atlas
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = 'https://ecoselva-madre-de-dios.github.io'
-PAGES = ('index.html', 'fuentes-metodologia.html', 'fichas/castana.html', 'historia.html', 'areas-protegidas.html', 'biblioteca.html', 'flora.html', 'territorio.html', 'ambiente.html')
+PAGES = ('index.html', 'region.html', 'fuentes-metodologia.html', 'fichas/castana.html', 'historia.html', 'areas-protegidas.html', 'biblioteca.html', 'flora.html', 'territorio.html', 'ambiente.html')
 ENTRYPOINTS = PAGES + ('google46599e54e679b03a.html', 'robots.txt', 'sitemap.xml',
                       'tipografias/inter-OFL.txt', 'tipografias/source-serif-OFL.txt')
 
@@ -220,31 +221,42 @@ class AtlasPage(HTMLParser):
 
 
 def verify_conoce():
-    page = AtlasPage()
+    home = AtlasPage()
+    region = AtlasPage()
     homepage = (ROOT / 'index.html').read_text(encoding='utf-8')
-    page.feed(homepage)
+    regional = (ROOT / 'region.html').read_text(encoding='utf-8')
+    home.feed(homepage)
+    region.feed(regional)
     editorial = ['inicio', 'madre-de-dios-en-cifras', 'conoce-madre-de-dios',
                  'explora-madre-de-dios', 'historias-amazonia', 'aula-ecoselva',
                  'ambiente', 'investigaciones', 'quienes-somos']
-    if [id for id in page.sequence if id in editorial] != editorial:
+    if [id for id in home.sequence if id in editorial] != editorial:
         raise ValueError('Inicio: faltan secciones editoriales o cambiaron de orden.')
-    for id in ('conoce-ubicacion', 'conoce-provincias', 'conoce-geografia', 'conoce-historia', 'conoce-personas'):
-        if page.parents.get(id) != ('conoce-madre-de-dios',):
-            raise ValueError('Conoce: resumen mal integrado: ' + id)
+    modules = ('conoce-ubicacion', 'conoce-provincias', 'conoce-geografia',
+               'conoce-historia', 'conoce-personas', 'region-aprender', 'region-fuentes')
+    if any(region.parents.get(id) != ('conoce-madre-de-dios',) for id in modules):
+        raise ValueError('Región: faltan secciones de la lectura regional.')
     for id in ('explora-madre-de-dios', 'biodiversidad', 'ambiente', 'investigaciones', 'quienes-somos', 'colabora'):
-        if page.parents.get(id) != ():
+        if home.parents.get(id) != ():
             raise ValueError('Inicio: sección no independiente: ' + id)
     if 'fetchpriority="high"' not in homepage or 'id="portada-total-biblioteca"' not in homepage:
         raise ValueError('Inicio: debe presentar la fotografía prioritaria y el total de la Biblioteca.')
-    if page.map_hosts or 'type="application/json"' in homepage:
-        raise ValueError('Inicio: el mapa y sus JSON deben cargar en Territorio, por intención del visitante.')
+    if home.map_hosts or region.map_hosts or 'type="application/json"' in homepage:
+        raise ValueError('El visor y sus JSON deben cargar en Territorio.')
+    if 'src="images/mapas/atlas-regional-vista.svg"' not in homepage:
+        raise ValueError('Inicio: falta la vista autónoma del Atlas.')
+    if 'class="conoce-provincia"' in homepage or regional.count('class="conoce-provincia"') != 3:
+        raise ValueError('Las fichas completas deben permanecer en Nuestra región.')
     for id in ('conoce-provincia-tambopata', 'conoce-provincia-manu', 'conoce-provincia-tahuamanu'):
-        if page.parents.get(id) != ('conoce-madre-de-dios', 'conoce-provincias'):
-            raise ValueError('Conoce: falta una ficha provincial: ' + id)
+        if region.parents.get(id) != ('conoce-madre-de-dios', 'conoce-provincias'):
+            raise ValueError('Región: falta una ficha provincial: ' + id)
+    if homepage.count('class="eco-legacy-bridge"') != 86 or homepage.count('class="eco-legacy-bridge eco-region-bridge"') != 21:
+        raise ValueError('Inicio: faltan puentes históricos o accesos regionales.')
     if 'href="mailto:ecoselvamadrededios@gmail.com"' not in homepage or 'selva-formulario-contacto' in homepage:
         raise ValueError('Contacto: debe ofrecer un canal real, sin formulario simulado.')
     for name in ('conoce-peru.svg', 'conoce-limites.svg', 'conoce-relieve.svg', 'mapas/conoce-madre-de-dios-atlas.svg'):
         ET.parse(ROOT / 'images' / name)
+    generar_vista_atlas.check_generated()
 
 
 class HistoryPage(Page):
@@ -274,7 +286,11 @@ def verify_historia():
     categories = {'pueblos', 'contacto', 'economia', 'politica', 'infraestructura', 'conservacion'}
     if {item['data-historia-categoria'] for item in page.milestones} != categories:
         raise ValueError('Historia: faltan categorías de la línea de tiempo.')
-    if len(page.milestones) < 6:
+    if len(page.milestones) != 17 or not all(f'hito-{i}' in page.ids for i in range(1, 18)):
+        raise ValueError('Historia: se requieren los 17 hitos con sus identificadores.')
+    if html.count('class="historia-pueblo"') != 5 or 'src="images/historia/ley-1782-pagina-1.webp"' not in html:
+        raise ValueError('Historia: deben conservarse las cinco fichas de pueblos y el facsímil de la Ley N.º 1782.')
+    if 'linea-de-tiempo' not in page.ids:
         raise ValueError('Historia: línea de tiempo incompleta.')
     for item in page.milestones:
         sources = item.get('data-historia-fuentes', '').split(',')
@@ -282,7 +298,7 @@ def verify_historia():
             raise ValueError('Historia: hito sin verificación o sin referencias existentes.')
     if any(not reference.startswith('#fuente-') or reference[1:] not in page.ids for reference in page.citations):
         raise ValueError('Historia: enlace a fuente inexistente.')
-    homepage = (ROOT / 'index.html').read_text(encoding='utf-8').split('id="conoce-historia"', 1)[1].split('</section>', 1)[0]
+    homepage = (ROOT / 'region.html').read_text(encoding='utf-8').split('id="conoce-historia"', 1)[1].split('</section>', 1)[0]
     if 'href="historia.html"' not in homepage:
         raise ValueError('Historia: falta el acceso desde el resumen de Conoce.')
 

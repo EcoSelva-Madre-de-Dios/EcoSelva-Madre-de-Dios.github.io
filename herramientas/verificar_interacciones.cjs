@@ -4,11 +4,11 @@ const { default: AxeBuilder } = require('@axe-core/playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const base = process.argv[2] || 'http://127.0.0.1:8765/';
-const pages = ['index.html', 'flora.html', 'territorio.html', 'ambiente.html', 'biblioteca.html', 'historia.html', 'areas-protegidas.html', 'fichas/castana.html', 'fuentes-metodologia.html'];
+const pages = ['index.html', 'region.html', 'flora.html', 'territorio.html', 'ambiente.html', 'biblioteca.html', 'historia.html', 'areas-protegidas.html', 'fichas/castana.html', 'fuentes-metodologia.html'];
 const results = [];
 const sections = ['Nuestra región', 'Naturaleza', 'Atlas', 'Conservación', 'Ciencia', 'Aprende'];
 const primarySection = new Map([
-    ['flora.html', 'Naturaleza'], ['fichas/castana.html', 'Naturaleza'], ['historia.html', 'Nuestra región'],
+    ['flora.html', 'Naturaleza'], ['fichas/castana.html', 'Naturaleza'], ['historia.html', 'Nuestra región'], ['region.html', 'Nuestra región'],
     ['territorio.html', 'Atlas'], ['ambiente.html', 'Conservación'], ['areas-protegidas.html', 'Conservación'],
     ['biblioteca.html', 'Ciencia'], ['fuentes-metodologia.html', 'Ciencia']
 ]);
@@ -92,6 +92,7 @@ async function accessible(page, selector) {
         }
         await page.goto(new URL('index.html', base).href);
         assert(await page.locator('a[href="mailto:ecoselvamadrededios@gmail.com"]').isVisible());
+        await page.goto(new URL('region.html', base).href);
         const province = page.locator('.conoce-provincia').first();
         const provinceTrigger = province.locator('summary');
         await provinceTrigger.click();
@@ -120,15 +121,26 @@ async function accessible(page, selector) {
             await page.keyboard.press('Escape');
             assert(await trigger.evaluate(e => e === document.activeElement));
         }
+        await page.goto(new URL('index.html', base).href);
         const menu = page.locator('.selva-menu-control');
         if (await menu.isVisible()) await menu.press('Enter');
         const region = page.locator('[data-nav-section=region] details');
         await region.locator('summary').press('Enter');
         await region.getByRole('link', { name: /Ubicación y provincias/ }).press('Enter');
-        await page.waitForFunction(() => document.activeElement.id === 'conoce-madre-de-dios');
-        assert.equal(new URL(page.url()).hash, '#conoce-madre-de-dios');
+        await page.waitForURL('**/region.html');
+        assert(await page.getByRole('heading', { name: 'Madre de Dios, un territorio vivo.' }).isVisible());
+        if (await menu.isVisible()) await menu.press('Enter');
+        await region.locator('summary').press('Enter');
+        await region.getByRole('link', { name: /Geografía y clima/ }).press('Enter');
+        await page.waitForFunction(() => document.activeElement.id === 'conoce-geografia');
+        assert.equal(new URL(page.url()).hash, '#conoce-geografia');
         assert.equal(await region.locator('summary').getAttribute('aria-current'), 'true');
         if (await menu.isVisible()) assert.equal(await menu.getAttribute('aria-expanded'), 'false');
+        await page.goto(new URL('index.html#conoce-provincia-manu', base).href);
+        await page.waitForURL('**/region.html#conoce-provincia-manu');
+        assert(await page.locator('#conoce-modal[open]').isVisible());
+        await page.keyboard.press('Escape');
+        await page.goto(new URL('index.html', base).href);
         const search = page.locator('.menu.container > .eco-search-trigger');
         assert(await search.isVisible());
         await page.keyboard.press('Control+K');
@@ -278,7 +290,7 @@ async function accessible(page, selector) {
         assert(await page.locator('[data-eco-document="doc-osinfor"]').evaluate(e => document.activeElement === e));
         assert.equal(errors.length, 0, errors.join('\n'));
         results.push({ width, pages: pages.length, fauna: 4, flora: 5, humedales: 174, provincias: 3, distritos: 11, anp: 6, retorno: true });
-        console.log('Correcto: nueve páginas y recorridos a ' + width + ' px.');
+        console.log('Correcto: diez páginas y recorridos a ' + width + ' px.');
         await context.close();
     }
     const delayed = await browser.newContext({ viewport: { width: 390, height: 920 }, reducedMotion: 'reduce' });
@@ -338,6 +350,13 @@ async function accessible(page, selector) {
     await page.goto(new URL('territorio.html#territorio-ciencia', base).href);
     assert(await link.isVisible());
     assert.equal(await link.getAttribute('href'), 'ambiente.html#monitoreo');
+    await page.goto(new URL('index.html#conoce-provincia-manu', base).href);
+    const historicalProvince = page.locator('#conoce-provincia-manu');
+    assert(await historicalProvince.isVisible());
+    await historicalProvince.click();
+    await page.waitForURL('**/region.html#conoce-provincia-manu');
+    await page.locator('#conoce-provincia-manu > summary').press('Enter');
+    assert(await page.locator('#conoce-provincia-manu[open] img[src$="minimapa-manu.svg"]').isVisible());
     await noJS.close();
     await browser.close();
     if (process.env.ECOSELVA_QA_RESULT) fs.writeFileSync(process.env.ECOSELVA_QA_RESULT, JSON.stringify(results, null, 2));

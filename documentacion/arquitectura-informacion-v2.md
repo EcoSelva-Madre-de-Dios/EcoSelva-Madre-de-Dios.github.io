@@ -1,13 +1,13 @@
 # Arquitectura de información de EcoSelva 2.0
 
-Propuesta de la Fase 01 para revisión. La navegación preliminar ya conecta los contenidos disponibles. El propósito, los públicos y los principios permanentes se recogen en la [visión oficial](vision-ecoselva-v2.md).
+Arquitectura aprobada en la Fase 01 y actualizada con la incorporación de Nuestra región en la Fase 04. El propósito, los públicos y los principios permanentes se recogen en la [visión oficial](vision-ecoselva-v2.md).
 
 ## Mapa del sitio
 
 ~~~mermaid
 flowchart TD
     IN["Inicio · /"]
-    RE["Nuestra región"]
+    RE["Nuestra región · /region.html"]
     NA["Naturaleza"]
     AT["Atlas interactivo"]
     CO["Ambiente y conservación"]
@@ -15,8 +15,8 @@ flowchart TD
     AP["Aprende · Aula EcoSelva"]
     SO["Sobre EcoSelva"]
     IN --> RE & NA & AT & CO & CI & AP & SO
-    RE --> UB["Ubicación y provincias · /#conoce-madre-de-dios"]
-    RE --> GE["Geografía y personas · /territorio.html#conoce-geografia y #conoce-personas"]
+    RE --> UB["Ubicación y provincias · /region.html#conoce-ubicacion y #conoce-provincias"]
+    RE --> GE["Geografía y personas · entradas en Región y lecturas en Territorio"]
     RE --> HI["Historia, pueblos y transformaciones · /historia.html"]
     NA --> BI["Biodiversidad y fauna · /#biodiversidad"]
     NA --> FL["Flora y recursos forestales · /flora.html"]
@@ -42,14 +42,14 @@ flowchart TD
     BB --> OR["Fuentes, catálogos y documentos originales"]
 ~~~
 
-El [inventario de rutas](inventario-rutas.md) detalla las nueve canónicas, los capítulos, los fragmentos, los puentes y las dependencias. Los enlaces transversales llevan a una pieza existente en su ubicación principal.
+El [inventario de rutas](inventario-rutas.md) detalla las diez canónicas de la integración local, los capítulos, los fragmentos, los puentes y las dependencias. Los enlaces transversales llevan a una pieza existente en su ubicación principal.
 
 ## Función y alcance por categoría
 
 | Categoría | Disponible para navegar | Reorganización editorial posterior | Desarrollo futuro |
 | --- | --- | --- | --- |
 | Inicio | Presentación, historias breves y accesos regionales y temáticos. | Ordenar las entradas por intención y distinguir presentación de exploración. | Portada definitiva en su fase de diseño. |
-| Nuestra región | Ubicación, clima, provincias y distritos, lecturas de Historia, personas y cambios económicos. | Separar la explicación geográfica de la tarea de consultar capas. Organizar cultura y economía junto a sus fuentes. | Fichas territoriales autónomas cuando haya contenido y trazabilidad suficientes. |
+| Nuestra región | Presentación regional, localizador, provincias y distritos, entradas de geografía, Historia y pueblos y cultura. | Enlazar las lecturas completas de clima, cuencas y personas en Territorio, y la cronología y los capítulos en Historia. | Fichas territoriales autónomas cuando haya contenido y trazabilidad suficientes. |
 | Naturaleza | Biodiversidad, flora, fauna, bosques, ríos, humedales, manejo y ficha de Castaña. | Relacionar procesos ecológicos, ambientes y especies. Mantener contexto y procedencia de las cifras. | Fichas verificadas de otras especies y más recorridos sobre ecosistemas. |
 | Atlas interactivo | Visor regional de seis capas, visor de Áreas protegidas, explicaciones cartográficas. | Orientar por tarea y enlazar cada capa con su lectura y su fuente. | Nuevas capas solo tras revisión de geometría, método, procedencia y alcance. |
 | Ambiente y conservación | Presiones ambientales, monitoreo, respuestas, áreas protegidas y manejo forestal en Flora. | Diferenciar observaciones, investigaciones y medidas de gestión. | Material documentado sobre restauración y seguimiento con ámbito y fechas. |
@@ -63,7 +63,7 @@ La Biblioteca conserva la clasificación y los registros vigentes. El campo de t
 
 | Control principal | Destinos en la navegación compartida |
 | --- | --- |
-| Nuestra región | Ubicación y provincias; Geografía y clima; Historia regional; Pueblos y cultura. |
+| Nuestra región | Ubicación y provincias, Geografía y clima y Pueblos y cultura enlazan fragmentos de `region.html`. Historia regional abre `historia.html`. |
 | Naturaleza | Biodiversidad; Flora; Fauna; Bosques amazónicos; Ríos; Humedales; Ficha de castaña. |
 | Atlas | Atlas regional; Mapa de áreas protegidas; Fuentes de los mapas. |
 | Conservación | Ambiente de Madre de Dios; Áreas protegidas; Manejo del bosque. |

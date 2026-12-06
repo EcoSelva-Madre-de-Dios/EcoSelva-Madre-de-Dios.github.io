@@ -5,6 +5,7 @@ const assert = require('node:assert/strict');
 const base = process.argv[2] || 'http://127.0.0.1:8765/';
 const pages = [
   'index.html',
+  'region.html',
   'territorio.html',
   'ambiente.html',
   'flora.html',

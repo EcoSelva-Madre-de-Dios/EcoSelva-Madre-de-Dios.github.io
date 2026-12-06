@@ -3,7 +3,7 @@ const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const base = process.argv[2] || 'http://127.0.0.1:8765/';
-const pages = ['index.html','flora.html','territorio.html','ambiente.html','historia.html','areas-protegidas.html','biblioteca.html','fuentes-metodologia.html','fichas/castana.html'];
+const pages = ['index.html','region.html','flora.html','territorio.html','ambiente.html','historia.html','areas-protegidas.html','biblioteca.html','fuentes-metodologia.html','fichas/castana.html'];
 let browser;
 async function position(page, trigger, dialog, close) {
   await trigger.scrollIntoViewIfNeeded();
@@ -38,7 +38,9 @@ async function position(page, trigger, dialog, close) {
           const sandoval = pageName === 'index.html' && image.matches('.portada-hero img') &&
             source === 'images/lago-sandoval-carine06.jpg' && image.fetchPriority === 'high' &&
             image.loading !== 'lazy' && Boolean(image.srcset);
-          const deferred = image.loading === 'lazy' || /logo/i.test(source) || hero || sandoval;
+          const manu = pageName === 'region.html' && image.matches('.region-hero img') &&
+            source === 'images/conservacion/manu.webp' && image.fetchPriority === 'high' && image.loading !== 'lazy';
+          const deferred = image.loading === 'lazy' || /logo/i.test(source) || hero || sandoval || manu;
           return !image.hasAttribute('width') || !image.hasAttribute('height') || !deferred;
         }).map(image => image.getAttribute('src')), file);
       assert.deepEqual(invalidImages, [], 'Imágenes sin dimensiones/carga diferida: ' + file);
@@ -51,7 +53,13 @@ async function position(page, trigger, dialog, close) {
         const reuseOfIllustration =
           src === new URL('images/agua-madre-de-dios.jpg', base).pathname &&
           photos.get(src) === 'index.html' && file === 'ambiente.html';
-        assert(!photos.has(src) || reuseOfTambopata || reuseOfIllustration, 'Fotografía repetida: '+src+' en '+photos.get(src)+' y '+file);
+        const regionalManu = src === new URL('images/conservacion/manu.webp', base).pathname &&
+          (file === 'region.html' || (file === 'areas-protegidas.html' && photos.get(src) === 'region.html'));
+        if (file === 'region.html' && regionalManu) {
+          const caption = page.locator('.region-hero figcaption');
+          assert.match(await caption.textContent(), /Erfil.*Wikimedia Commons.*CC BY-SA 4\.0/);
+        }
+        assert(!photos.has(src) || reuseOfTambopata || reuseOfIllustration || regionalManu, 'Fotografía repetida: '+src+' en '+photos.get(src)+' y '+file);
         if (reuseOfIllustration) {
           assert.match(await page.locator('.ambiente-hero-visual figcaption').textContent(), /Vista satelital ilustrativa aportada a EcoSelva/);
         }
@@ -85,7 +93,7 @@ async function position(page, trigger, dialog, close) {
     await position(page,page.locator('.selva-flip-toggle').first(),'#selva-historia-modal','.selva-historia-cerrar');
     await page.locator('#selva-biodiversidad-tab-fauna').click();
     assert.equal(await page.locator('[data-fauna-explorar]').count(),4);
-    assert.equal(await page.locator('#inicio a[href="#conoce-madre-de-dios"]').count(),1,'Acceso del héroe duplicado');
+    assert.equal(await page.locator('#inicio a[href="region.html"]').count(),1,'Acceso del héroe duplicado');
     assert.equal(await page.locator('img[src="images/castana.jpg"]').count(),0,'Foto sin relación con uso sostenible');
     assert.deepEqual(await page.locator('.selva-fauna-stat').evaluateAll(cards=>cards.map(card=>[card.querySelector('h3').textContent.trim(),card.querySelector('[data-fauna-count]').textContent.trim()])),[['Mamíferos','214'],['Aves','755'],['Reptiles','132'],['Anfibios','124']]);
     assert(await page.locator('.selva-fauna-stat').evaluateAll(cards=>cards.every(card=>card.querySelector('[data-fauna-actions]').getBoundingClientRect().top>=card.querySelector('.selva-fauna-descripcion').getBoundingClientRect().bottom)),'Botón de Fauna antes de su descripción');

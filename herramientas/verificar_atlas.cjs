@@ -6,7 +6,7 @@ const os = require('node:os');
 const path = require('node:path');
 const base = process.argv[2] || 'http://127.0.0.1:8765/';
 const sizes = [[1366,768],[1440,900],[1536,864],[1920,1080],[2560,1440],[768,1024],[390,844],[412,915]];
-const pages = ['index.html','flora.html','territorio.html','ambiente.html','historia.html','areas-protegidas.html','biblioteca.html','fuentes-metodologia.html','fichas/castana.html'];
+const pages = ['index.html','region.html','flora.html','territorio.html','ambiente.html','historia.html','areas-protegidas.html','biblioteca.html','fuentes-metodologia.html','fichas/castana.html'];
 async function labels(page, selector) {
   const items = await page.locator(selector + ' .eco-atlas-label').evaluateAll(elements => elements.filter(e => e.dataset.atlasVisible === 'true').map(e => {
     const r = e.getBoundingClientRect(), m = e.getScreenCTM();
@@ -102,8 +102,8 @@ let browser;
     await page.locator('[data-anp-filtro=todos]').click();
     await page.locator('.anp-mapa').screenshot({path:path.join(os.tmpdir(),'ecoselva-atlas-anp-'+width+'.png')});
     assert.deepEqual(errors, [], `Errores de página a ${width} px. Solicitudes locales fallidas: ${failedRequests.join(', ') || 'ninguna'}`);
-    report.push({width,height,pages:8,territoryLabels:n,initialScaleKm:before});
-    console.log('Correcto:',width+'×'+height,'nueve páginas, capas por intención, etiquetas sin colisiones y escala dinámica.');
+    report.push({width,height,pages:pages.length,territoryLabels:n,initialScaleKm:before});
+    console.log('Correcto:',width+'×'+height,'diez páginas, capas por intención, etiquetas sin colisiones y escala dinámica.');
     await context.close();
   }
   await browser.close();

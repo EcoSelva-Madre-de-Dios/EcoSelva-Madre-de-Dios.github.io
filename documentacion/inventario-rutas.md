@@ -7,6 +7,7 @@ Versión de referencia de producción `c0ad648`, con los destinos de la integrac
 | Ruta | Contenido |
 | --- | --- |
 | `/` | Inicio editorial, recorridos regionales, atlas, aula, conservación y ciencia |
+| `/region.html` | Nuestra región, localizador, provincias, fuentes y accesos a las lecturas geográficas, históricas y culturales |
 | `/territorio.html` | Atlas, lecturas territoriales y práctica |
 | `/flora.html` | Flora y recorridos |
 | `/historia.html` | Historia regional |
@@ -16,7 +17,7 @@ Versión de referencia de producción `c0ad648`, con los destinos de la integrac
 | `/fuentes-metodologia.html` | Evidencia editorial y cartográfica |
 | `/fichas/castana.html` | Ficha, indicadores y fuentes de la castaña |
 
-`/index.html` sirve el mismo Inicio que `/`. Conservar `/#ambiente`, `/#programas`, `/#biblioteca` y `/#explora-madre-de-dios`. Los fragmentos `#conoce-fuentes-ubicacion` y `#conoce-fuentes-provincias` identifican el bloque compartido de fuentes de ubicación y provincias. Los enlaces a fauna pueden incluir `?fauna=mamiferos&especie=Jaguar#biodiversidad`. La ficha de Castaña enlaza `/datos/fichas/castana-indicadores.csv` y `/datos/fichas/castana.json`.
+`/index.html` sirve el mismo Inicio que `/`. Conservar `/#ambiente`, `/#programas`, `/#biblioteca` y `/#explora-madre-de-dios`. Los fragmentos `#conoce-fuentes-ubicacion` y `#conoce-fuentes-provincias` conservan el acceso a la metodología de ubicación y provincias desde Nuestra región. Los enlaces a fauna pueden incluir `?fauna=mamiferos&especie=Jaguar#biodiversidad`. La ficha de Castaña enlaza `/datos/fichas/castana-indicadores.csv` y `/datos/fichas/castana.json`.
 
 ## Matriz de migración · Fase 01
 
@@ -105,9 +106,9 @@ Versión de referencia de producción `c0ad648`, con los destinos de la integrac
 
 Las redirecciones a Ambiente admiten un enlace manual si JavaScript no está disponible. Los tres fragmentos de funciones de la práctica llevan al paso 2. El destino para empezar es `/territorio.html#territorio-actividades`.
 
-## Los 86 puentes de Inicio
+## Los 86 puentes reconciliados en la Fase 00.2
 
-Se conservan los IDs del HTML de Inicio. Los destinos son relativos a su raíz y también están en el atributo `data-eco-destino`.
+Se conservan los IDs del HTML de Inicio. Los destinos son relativos a su raíz y también están en el atributo `data-eco-destino`. Los enlaces incorporados en la Fase 04 se registran aparte.
 
 | Fragmento en Inicio | Destino en integración |
 | --- | --- |
@@ -208,4 +209,21 @@ Se conservan los IDs del HTML de Inicio. Los destinos son relativos a su raíz y
 | `/#aula-ecoselva` | Práctica de Territorio, recorridos de Flora, preguntas de Historia y glosario de Castaña. |
 | `#eco-pilot-title` | Resumen del comunicado compartido al que apunta el pie de cada ruta. |
 
-`/#explora-madre-de-dios` identifica un bloque independiente con la imagen del mapa base y acceso al visor. `/#conoce-madre-de-dios` conserva localizador, fichas provinciales y fuentes. Los estudios destacados siguen disponibles desde `/#investigaciones`. [Mapa de migración de Inicio](redisenio-portada-v2.md)
+`/#explora-madre-de-dios` identifica un bloque independiente con una vista estática derivada del Atlas y acceso al visor. `/#conoce-madre-de-dios` identifica la entrada resumida a Nuestra región. Los estudios destacados siguen disponibles desde `/#investigaciones`. [Mapa de migración de Inicio](redisenio-portada-v2.md)
+
+## Accesos de Nuestra región · Fase 04
+
+Inicio conserva `/#conoce-madre-de-dios` como entrada y `/#madre-de-dios-en-cifras` como resumen de datos. Los 21 puentes regionales de la tabla se incorporan a los 86 de la Fase 00.2. Cada puente está disponible desde `/` y `/index.html` y ofrece un enlace manual cuando JavaScript está desactivado.
+
+| Fragmento histórico de Inicio | Destino en `/region.html` |
+| --- | --- |
+| `#conoce-titulo` | Titular regional, con el mismo fragmento |
+| `#conoce-ubicacion`, `#conoce-ubicacion-titulo`, `#conoce-localizador-etiqueta` | Ubicación y localizador, con el mismo fragmento |
+| `#conoce-provincias`, `#conoce-provincias-titulo`, `#conoce-provincia-tambopata`, `#conoce-provincia-manu`, `#conoce-provincia-tahuamanu` | Provincias y fichas, con el mismo fragmento |
+| `#conoce-localizador-nota`, `#conoce-fuentes-ubicacion`, `#conoce-fuentes-provincias`, `#conoce-fuentes-comunes` | Fuentes de ubicación y provincias, `#conoce-fuentes-comunes` |
+| `#conoce-geografia`, `#conoce-geografia-titulo` | Entrada a geografía y clima, con el mismo fragmento |
+| `#conoce-historia`, `#conoce-historia-titulo` | Entrada histórica, con el mismo fragmento |
+| `#conoce-personas`, `#conoce-personas-titulo` | Entrada a pueblos y cultura, con el mismo fragmento |
+| `#conoce-modal`, `#conoce-modal-titulo` | Sección visible de provincias, `#conoce-provincias` |
+
+Territorio conserva sus lecturas y fragmentos de geografía y personas. Historia mantiene sus capítulos, fuentes y línea de tiempo. Los contextos de la Biblioteca que enlazan `index.html#conoce-fuentes-comunes` llegan a su bloque por el puente. [Nuestra región](nuestra-region-v2.md)

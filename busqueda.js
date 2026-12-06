@@ -14,7 +14,9 @@
 
     const secciones = [
         ['Territorio y atlas', '/territorio.html', 'Mapa interactivo de Madre de Dios', 'mapa visor capas geografía cartografía'],
-        ['Conoce Madre de Dios', '/#conoce-madre-de-dios', 'Ubicación, provincias y distritos', 'Tambopata Manu Tahuamanu Puerto Maldonado'],
+        ['Conoce Madre de Dios', '/region.html', 'Nuestra región, ubicación, provincias y distritos', 'Tambopata Manu Tahuamanu Puerto Maldonado'],
+        ['Geografía y clima de Madre de Dios', '/region.html#conoce-geografia', 'Relieve, cuencas y paisajes', 'mapas hidrografía'],
+        ['Pueblos y sociedad', '/region.html#conoce-personas', 'Memoria, lenguas y trabajo', 'historia cultura'],
         ['Áreas naturales protegidas', '/areas-protegidas.html', 'Reservas y parques de Madre de Dios', 'ANP SERNANP conservación Tambopata Manu'],
         ['Biblioteca', '/biblioteca.html', 'Documentos, mapas e investigaciones', 'catálogo publicaciones archivos'],
         ['Bosques y cobertura', '/territorio.html#territorio-bosques', 'Tipos de bosque y cobertura vegetal', 'terraza pacal castañales'],

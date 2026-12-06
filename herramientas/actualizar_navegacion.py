@@ -7,16 +7,16 @@ from datetime import date
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = (
-    'ambiente.html', 'flora.html', 'territorio.html', 'historia.html',
+    'ambiente.html', 'flora.html', 'territorio.html', 'historia.html', 'region.html',
     'areas-protegidas.html', 'biblioteca.html', 'fuentes-metodologia.html', 'fichas/castana.html',
 )
 
 SECTIONS = (
     ('region', 'Nuestra región', (
-        ('index.html#conoce-madre-de-dios', 'Ubicación y provincias', 'Localizador, capitales y distritos.', 'mapas'),
-        ('territorio.html#conoce-geografia', 'Geografía y clima', 'Relieve, cuencas y climas de Madre de Dios.', 'mapas'),
+        ('region.html', 'Ubicación y provincias', 'Localizador, capitales y distritos.', 'mapas'),
+        ('region.html#conoce-geografia', 'Geografía y clima', 'Relieve, cuencas y climas de Madre de Dios.', 'mapas'),
         ('historia.html', 'Historia regional', 'Pueblos, economía y cambios en el territorio.', 'documentos'),
-        ('territorio.html#conoce-personas', 'Pueblos y cultura', 'Lenguas, comunidades y saberes del bosque.', 'educacion'),
+        ('region.html#conoce-personas', 'Pueblos y cultura', 'Lenguas, comunidades y saberes del bosque.', 'educacion'),
     )),
     ('naturaleza', 'Naturaleza', (
         ('index.html#biodiversidad', 'Biodiversidad', 'Flora y fauna en cifras, con sus fuentes.', 'biodiversidad'),
@@ -54,6 +54,7 @@ SECTIONS = (
 # Estos fragmentos históricos de la portada abren el contenido de Naturaleza.
 LINK_ALIASES = {
     'index.html#biodiversidad': ('programas',),
+    'region.html': ('conoce-madre-de-dios', 'conoce-ubicacion', 'conoce-provincias', 'conoce-fuentes-comunes'),
 }
 
 

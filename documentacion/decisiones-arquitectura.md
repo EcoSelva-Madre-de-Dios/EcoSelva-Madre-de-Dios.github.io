@@ -41,6 +41,12 @@ La Fase 03 aplica la variante clara y concreta el uso de tipografías, marca, to
 
 ## Fase 03 · Portada, tipografía y caché
 
-**Aplicada localmente.** Inicio organiza las nueve entradas aprobadas y conserva sus rutas, lecturas, fuentes y enlaces profundos. Los visores se abren desde sus rutas propias. La portada emplea el mapa base existente como figura y enlaza a métodos y visor. El recuento de la Biblioteca deriva de su catálogo durante la generación.
+**Aplicada localmente.** El punto de restauración de la Fase 03 es `838b4b4ddcb7a35ce36c6b96923084a69517106e`. Inicio organiza las nueve entradas aprobadas y conserva sus rutas, lecturas, fuentes y enlaces profundos. Los visores se abren desde sus rutas propias. La portada emplea el mapa base existente como figura y enlaza a métodos y visor. El recuento de la Biblioteca deriva de su catálogo durante la generación.
 
 El generador sirve la variante clara a las nueve rutas. Las fuentes WOFF2 latinas y sus avisos OFL forman parte del artefacto. La caché `ecoselva-v2-portada-1` incorpora la CSS de Inicio, las fuentes y las versiones de la fotografía de portada. Se mantiene la clave de cierre del comunicado. [Rediseño de Inicio](redisenio-portada-v2.md) · [Componentes](componentes-visuales-v2.md)
+
+## Fase 04 · Nuestra región, Historia y compatibilidad
+
+**Aplicación local.** `region.html` concentra el localizador, las fichas provinciales y las fuentes de ubicación. Inicio conserva las cifras y la entrada regional resumida. Los enlaces heredados en Inicio usan el mecanismo de puentes existente y conservan un enlace manual sin JavaScript. Los contextos que apuntan al bloque de fuentes mantienen el acceso mediante ese puente.
+
+La cabecera compartida conserva los 25 destinos y dirige Ubicación y provincias, Geografía y clima y Pueblos y cultura a Región. Historia regional conserva la ruta `historia.html` y sus capítulos. Las lecturas territoriales y el Atlas regional conservan la URL y el comportamiento de `territorio.html`. La revisión integral del Atlas queda en la Fase 06. [Inventario de rutas](inventario-rutas.md) · [Nuestra región](nuestra-region-v2.md)
