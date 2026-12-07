@@ -9,8 +9,8 @@
 | 02 | Identidad visual y sistema de diseño | Aprobada para implementar; punto local `d56706d` |
 | 03 | Rediseño de la página de inicio | Aceptada; punto local `838b4b4` |
 | 04 | Nuestra región | Cerrada en integración local, punto `61377bb` |
-| 05 | Naturaleza y biodiversidad | Implementación local, pendiente de revisión |
-| 06 | Atlas interactivo | Pendiente |
+| 05 | Naturaleza y biodiversidad | Cerrada tras la revisión visual, punto local `0958e22` |
+| 06 | Atlas interactivo y educación cartográfica | Implementación local para revisión |
 | 07 | Ambiente y conservación | Pendiente |
 | 08 | Ciencia y conocimiento | Pendiente |
 | 09 | Aula EcoSelva | Pendiente |
@@ -60,3 +60,11 @@ Las fases de diseño empiezan tras la revisión de la integración local. La aut
 - La ficha de castaña mantiene tres niveles, cinco indicadores, nueve referencias, glosario, cita y descargas. La plantilla actualizada orienta las futuras fichas.
 - Se comprueban las rutas nuevas y previas, los enlaces parametrizados, el menú, el buscador, la lectura ampliada y la caché. Se preservan los 78 registros bibliográficos y los datos cartográficos.
 - El artefacto y las capturas documentan la implementación para revisión. [Naturaleza](naturaleza-v2.md) · [Rediseño de Flora y Fauna](redisenio-flora-fauna-v2.md)
+
+## Criterios de salida de la fase 06
+
+- Cierre de la Fase 05 en `0958e22d6ff4fdf902d352e35db4dd3f342cc585` y correcciones puntuales de fotografías, localizador y consulta de distritos.
+- Consulta de las seis capas regionales en `territorio.html`, búsqueda de elementos y dos visores enlazados con sus fuentes y alcances propios.
+- Guía breve conectada a la práctica de paisajes, con alcance científico explícito y alternativas estáticas.
+- Huellas de conservación de los siete GeoJSON y datos originales, pruebas de los flujos cartográficos y comprobación de actualización offline desde la Fase 05.
+- Artefacto, capturas de revisión e informe local. El rediseño editorial de Ambiente y Conservación queda para la Fase 07. Las actividades docentes de alcance amplio quedan para la Fase 09. [Atlas interactivo](atlas-interactivo-v2.md)

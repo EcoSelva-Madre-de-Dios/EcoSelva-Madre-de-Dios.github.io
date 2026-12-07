@@ -28,13 +28,20 @@ def record(key, group, species):
     place = place or group['place']
     source = source or group['source']
     reference = reference or group['reference']
+    has_photo = name == group['species'][0][0]
+    photo_attribute = ' data-fauna-foto-individual' if has_photo else ''
+    photo_note = (
+        '' if has_photo else
+        '              <p class="fauna-nota-foto">Esta ficha no dispone de una fotografía individual documentada.</p>\n'
+    )
     return (
-        f'          <details class="fauna-registro" data-fauna-grupo="{escape(key)}" data-fauna-especie="{escape(name)}">\n'
+        f'          <details class="fauna-registro" name="fauna-fichas-{escape(key)}" data-fauna-grupo="{escape(key)}" data-fauna-especie="{escape(name)}"{photo_attribute}>\n'
         f'            <summary id="{species_id(name)}"><span><strong>{escape(name)}</strong>'
         f'<em>{escape(scientific)}</em></span><span class="fauna-indicador" aria-hidden="true"></span></summary>\n'
         '            <div class="fauna-detalle">\n'
         f'              <dl><dt>Lugar del registro</dt><dd>{escape(place)}</dd></dl>\n'
         f'              <p>Fuente: {ext_link(reference, source)}</p>\n'
+        f'{photo_note}'
         '            </div>\n'
         '          </details>'
     )
@@ -57,7 +64,7 @@ def group_section(key, group):
         '      <figure class="fauna-foto">\n'
         f'        <img src="{escape(group["photo"])}" width="{group["photoWidth"]}" height="{group["photoHeight"]}" '
         f'alt="{escape(photo_name)} ({escape(photo_scientific)})." style="--fauna-foto-original:{group["photoWidth"]}px" loading="lazy" decoding="async">\n'
-        f'        <figcaption><strong>{escape(photo_name)}</strong>'
+        f'        <figcaption><span class="fauna-foto-etiqueta">Especie fotografiada</span><strong>{escape(photo_name)}</strong>'
         f'<span>{escape(group["photoPlace"])}.</span> Foto: {author} · {original} · {license_link}.</figcaption>\n'
         '      </figure>\n'
         '    </section>'

@@ -871,6 +871,321 @@
     .eco-site #explora-madre-de-dios .territorio-selector-shell { backdrop-filter: none; }
 }
 
+
+/* Atlas regional. Las reglas de la interfaz conservan la simbología de los SVG. */
+.eco-atlas-page #explora-madre-de-dios {
+    background: var(--eco-papel);
+    padding-block: 0 var(--eco-seccion);
+}
+.eco-atlas-page #explora-madre-de-dios > .atlas-regional {
+    width: min(var(--layout-wide), calc(100% - 2 * var(--eco-margen)));
+    margin-inline: auto;
+}
+.atlas-regional .atlas-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: .8rem clamp(1.25rem, 4vw, 4rem);
+    margin-block: .75rem 1.5rem;
+    text-align: start;
+}
+.eco-atlas-page #explora-madre-de-dios .atlas-intro .conoce-mapa-titulo {
+    margin: 0;
+    color: var(--eco-bosque);
+    font: 600 clamp(2rem, 1.3rem + 3vw, 3.65rem)/1.08 var(--font-editorial);
+    letter-spacing: -.035em;
+    text-wrap: balance;
+}
+.atlas-intro p { max-width: 61ch; margin: .65rem 0 0; color: var(--eco-secundario); }
+.atlas-accesos { display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: center; }
+.atlas-accesos a,
+.atlas-regional :is(.atlas-evidencia,.atlas-metadatos,.atlas-panel-fuente) a,
+.atlas-regional .atlas-panel-fuente {
+    color: var(--eco-enlace);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+.atlas-accesos a { display: inline-flex; min-height: 44px; align-items: center; font-weight: 650; }
+.eco-atlas-page #explora-madre-de-dios .atlas-regional .selva-territorio-layout {
+    grid-template-columns: var(--atlas-cap, minmax(188px, .8fr)) minmax(0, 2.7fr) var(--atlas-ficha, minmax(202px, .88fr));
+    grid-template-areas: "buscar buscar buscar" "capas mapa ficha" "pie pie pie";
+    gap: .75rem;
+    margin: 0;
+}
+.atlas-regional .selva-territorio-layout:has([data-atlas-panel="capas"]:not([open])) { --atlas-cap: minmax(125px, .55fr); }
+.atlas-regional .selva-territorio-layout:has([data-atlas-panel="ficha"]:not([open])) { --atlas-ficha: minmax(125px, .55fr); }
+.atlas-busqueda { grid-area: buscar; min-width: 0; }
+.atlas-busqueda:empty { display: none; }
+.eco-atlas-page #explora-madre-de-dios .atlas-regional .territorio-capas { grid-area: capas; }
+.eco-atlas-page #explora-madre-de-dios .atlas-regional .selva-territorio-mapa { grid-area: mapa; }
+.eco-atlas-page #explora-madre-de-dios .atlas-regional .selva-territorio-panel { grid-area: ficha; }
+.eco-atlas-page #explora-madre-de-dios .atlas-regional .atlas-pie-mapa { grid-area: pie; }
+.eco-atlas-page #explora-madre-de-dios .atlas-regional :is(.territorio-capas,.selva-territorio-panel,.selva-territorio-mapa) {
+    padding: 0;
+    border: 1px solid var(--eco-borde);
+    border-radius: var(--radius-md);
+    background: var(--eco-superficie);
+    box-shadow: none;
+}
+.eco-atlas-page #explora-madre-de-dios .atlas-regional .atlas-panel {
+    padding: 0;
+    margin: 0;
+    border: 0;
+}
+.eco-atlas-page #explora-madre-de-dios .atlas-panel > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    min-height: 48px;
+    padding: .6rem .9rem;
+    border-radius: var(--radius-md);
+    color: var(--eco-bosque);
+    font: 680 1rem/1.35 var(--font-body);
+    list-style: none;
+    cursor: pointer;
+}
+.atlas-panel > summary::-webkit-details-marker { display: none; }
+.atlas-panel > summary::after {
+    content: "";
+    flex: 0 0 .5rem;
+    height: .5rem;
+    margin-inline-end: .15rem;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+.atlas-panel[open] > summary::after { transform: rotate(225deg); }
+.atlas-panel[open] > summary { border-bottom: 1px solid var(--eco-borde); }
+.atlas-panel-cuerpo { padding: .85rem; }
+.eco-atlas-page #explora-madre-de-dios .atlas-regional .territorio-capas-opciones {
+    grid-template-columns: minmax(0, 1fr);
+    max-height: none;
+    overflow: visible;
+    padding-inline-end: 0;
+}
+.atlas-regional .atlas-panel-intro { margin: 0 0 .65rem; color: var(--eco-secundario); font-size: var(--text-note); }
+.atlas-regional .atlas-panel-fuente {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: var(--text-note);
+}
+.eco-atlas-page #explora-madre-de-dios .atlas-regional .territorio-capas label {
+    grid-template-columns: 24px 16px minmax(0, 1fr);
+    gap: .45rem;
+    overflow-wrap: anywhere;
+    min-height: 48px;
+    padding: .35rem .5rem;
+    border-radius: var(--radius-sm);
+}
+.eco-atlas-page #explora-madre-de-dios .atlas-regional .territorio-capas input {
+    width: 24px;
+    height: 24px;
+}
+.eco-atlas-page #explora-madre-de-dios .atlas-regional .territorio-capas-estado { min-height: 0; }
+.eco-atlas-page #explora-madre-de-dios .atlas-regional .selva-territorio-escena-titulo,
+.eco-atlas-page #explora-madre-de-dios .atlas-regional .selva-territorio-panel-titulo {
+    margin: 0;
+    color: var(--eco-bosque);
+    font: 600 var(--eco-h3)/1.15 var(--font-editorial);
+}
+.eco-atlas-page #explora-madre-de-dios .atlas-regional .selva-territorio-panel-icono { display: none; }
+.eco-atlas-page #explora-madre-de-dios .atlas-regional .selva-territorio-mapa-cabecera { padding: .8rem 1rem .65rem; }
+/* Los límites provinciales dejan consultar las geometrías que contienen. */
+.eco-atlas-page #explora-madre-de-dios .selva-territorio-layout:not([data-territorio-activo="provincias"]) .territorio-overlay-feature--provincias {
+    pointer-events: visibleStroke;
+}
+.eco-atlas-page #explora-madre-de-dios .atlas-regional .selva-territorio-canvas {
+    min-height: 310px;
+    height: clamp(450px, 38vw, 550px);
+}
+.atlas-regional .atlas-leyenda {
+    padding: .85rem 1rem;
+    border-top: 1px solid var(--eco-borde);
+    background: var(--eco-suave);
+}
+.eco-atlas-page #explora-madre-de-dios .atlas-regional .atlas-leyenda h2 { margin: 0 0 .4rem; font: 700 1.05rem/1.35 var(--font-body); text-align: start; }
+.eco-atlas-page #explora-madre-de-dios .atlas-regional .selva-territorio-leyenda {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    gap: .75rem 1rem;
+    max-height: none;
+    overflow: visible;
+    align-items: start;
+}
+.atlas-leyenda-grupo { display: grid; align-content: start; gap: .2rem; min-width: 0; }
+.atlas-leyenda-grupo .selva-territorio-leyenda-item { overflow-wrap: anywhere; }
+.atlas-leyenda-grupo .selva-territorio-leyenda-item > i { flex-shrink: 0; }
+.atlas-regional .atlas-pie-mapa { font-size: var(--text-note); color: var(--eco-secundario); text-align: start; }
+.atlas-regional .atlas-enlace-conservacion { color: var(--eco-enlace); text-decoration: underline; text-underline-offset: .2em; font-weight: 650; }
+.atlas-busqueda :is(input, button) { max-width: 100%; min-height: 44px; }
+.atlas-busqueda input {
+    width: min(100%, 44rem);
+    border: 1px solid var(--eco-borde-control);
+    border-radius: var(--radius-sm);
+    padding: .55rem .8rem;
+    font: inherit;
+    color: var(--eco-tinta);
+    background: var(--eco-superficie);
+}
+.atlas-busqueda label { display: block; margin-block-end: .25rem; font-weight: 680; }
+.atlas-busqueda ul { max-width: 44rem; padding: 0; margin: .45rem 0; list-style: none; }
+.atlas-busqueda ul button {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: .6rem;
+    padding: .4rem .7rem;
+    border: 1px solid var(--eco-borde);
+    background: var(--eco-superficie);
+    color: var(--eco-bosque);
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+}
+.atlas-busqueda ul button:hover { background: var(--eco-suave); }
+.atlas-busqueda :is(input,button):focus-visible,
+.atlas-panel > summary:focus-visible,
+.atlas-metadatos-lista summary:focus-visible {
+    outline: 3px solid var(--eco-foco);
+    outline-offset: -3px;
+}
+.atlas-regional .territorio-ficha-bloque + .territorio-ficha-bloque {
+    border-top: 1px solid var(--eco-borde);
+    margin-top: .8rem;
+    padding-top: .8rem;
+}
+.atlas-regional .territorio-ficha-enlaces { margin: .45rem 0 0; padding-inline-start: 1.2rem; list-style: disc; }
+.atlas-regional .territorio-ficha-enlaces a { color: var(--eco-enlace); text-decoration: underline; }
+.atlas-regional .territorio-ficha-contexto { color: var(--eco-secundario); }
+.atlas-regional .atlas-aprendizaje,
+.atlas-regional .atlas-metadatos {
+    margin-block: clamp(2.25rem, 5vw, 5rem);
+    text-align: start;
+}
+.atlas-regional .atlas-aprendizaje {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+    gap: 1.5rem clamp(1.5rem, 6vw, 6rem);
+    align-items: start;
+}
+.atlas-regional :is(.atlas-aprendizaje,.atlas-metadatos,.territorio-aula) h2 {
+    font-family: var(--font-editorial);
+    font-weight: 600;
+}
+.atlas-regional .atlas-aprendizaje ol { margin: .75rem 0 0; padding-inline-start: 1.65em; }
+.atlas-regional .atlas-aprendizaje li + li { margin-top: .6rem; }
+.atlas-regional .atlas-evidencia {
+    padding: 1.1rem 1.25rem;
+    border-inline-start: 3px solid var(--eco-salvia);
+    background: var(--eco-suave);
+}
+.atlas-regional .atlas-evidencia h3 { margin: 0 0 .55rem; }
+.atlas-regional .atlas-evidencia p { margin: 0 0 .65rem; }
+.atlas-regional .atlas-metadatos > p { max-width: 65ch; margin-block: .75rem; }
+.atlas-metadatos-lista { max-width: 64rem; border-bottom: 1px solid var(--eco-borde); }
+.atlas-metadatos-lista details { border-top: 1px solid var(--eco-borde); }
+.atlas-metadatos-lista summary { min-height: 48px; padding: .65rem .4rem; font-weight: 660; cursor: pointer; }
+.atlas-metadatos-lista dl { margin: 0; padding: 0 .65rem; }
+.atlas-metadatos-lista dl > div {
+    display: grid;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 2fr);
+    gap: .25rem 1rem;
+    padding-block: .4rem;
+}
+.atlas-metadatos-lista dt { font-weight: 650; }
+.atlas-metadatos-lista dd { margin: 0; }
+.atlas-metadatos-lista details p { margin: .65rem; }
+.atlas-metadatos-lista details:target { background: var(--eco-suave); }
+.atlas-regional .atlas-alternativa { margin: 0; padding: .5rem; }
+.atlas-alternativa img { display: block; width: min(100%, 550px); height: auto; margin-inline: auto; }
+.atlas-regional .atlas-alternativa a { color: var(--eco-enlace); text-decoration: underline; }
+.atlas-regional :is(#atlas-guia,#atlas-metadatos,#atlas-lecturas,#atlas-mapa,.atlas-metadatos-lista details) { scroll-margin-top: 7rem; }
+@media (max-width: 1140px) {
+    .atlas-regional .atlas-intro { grid-template-columns: 1fr; }
+    .eco-atlas-page #explora-madre-de-dios .atlas-regional .selva-territorio-layout {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "buscar" "capas" "mapa" "ficha" "pie";
+    }
+    .eco-atlas-page #explora-madre-de-dios .atlas-regional .territorio-capas-opciones {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, max(12rem, 25%)), 1fr));
+    }
+    .eco-atlas-page #explora-madre-de-dios .atlas-regional .selva-territorio-canvas { height: clamp(370px, 59vw, 560px); }
+}
+@media (min-width: 370px) and (max-width: 560px) {
+    .eco-atlas-page #explora-madre-de-dios .atlas-regional .territorio-capas-opciones {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (max-width: 700px) {
+    .eco-atlas-page #explora-madre-de-dios .atlas-regional .selva-territorio-canvas { height: clamp(310px, 58vh, 420px); }
+    .atlas-regional .atlas-aprendizaje,
+    .atlas-metadatos-lista dl > div { grid-template-columns: minmax(0, 1fr); }
+}
+
+.atlas-busqueda .atlas-busqueda-controles {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .5rem;
+    width: min(100%, 39rem);
+    align-items: end;
+}
+.atlas-busqueda .atlas-busqueda-enviar {
+    padding: .45rem .85rem;
+    border: 1px solid var(--eco-bosque);
+    border-radius: var(--radius-sm);
+    background: var(--eco-bosque);
+    color: var(--eco-blanco);
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+}
+.atlas-busqueda .atlas-busqueda-estado { margin: .3rem 0 0; color: var(--eco-secundario); }
+.atlas-busqueda .atlas-busqueda-estado:empty { margin: 0; }
+.atlas-regional .atlas-pie-mapa a { color: var(--eco-enlace); text-decoration: underline; }
+
+.eco-site.eco-atlas-page #explora-madre-de-dios,
+.eco-site.eco-atlas-page #explora-madre-de-dios::before,
+.eco-site.eco-atlas-page #explora-madre-de-dios::after { background-image: none !important; }
+.eco-site.eco-atlas-page #explora-madre-de-dios::before,
+.eco-site.eco-atlas-page #explora-madre-de-dios::after { content: none; }
+.eco-atlas-page #explora-madre-de-dios .atlas-regional .territorio-capas legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+.eco-atlas-page #explora-madre-de-dios .atlas-regional :is(.atlas-aprendizaje,.atlas-metadatos) h2 {
+    color: var(--eco-bosque);
+    font-size: var(--eco-h2);
+}
+.atlas-busqueda .atlas-busqueda-resultado small { margin-inline-start: auto; color: var(--eco-secundario); }
+
+.eco-atlas-page #explora-madre-de-dios .atlas-regional .atlas-pie-mapa { display: block; }
+.eco-atlas-page #explora-madre-de-dios .atlas-regional :is(.selva-territorio-escena-titulo,.selva-territorio-panel-titulo) {
+    text-align: start;
+}
+
+.eco-atlas-page #explora-madre-de-dios .atlas-regional :is(.selva-territorio-ficha-volver,.territorio-retorno,.selva-territorio-fuentes-abrir) {
+    min-height: 44px;
+}
+
+.eco-site.eco-atlas-page #explora-madre-de-dios { background-color: var(--eco-papel); }
+@media (pointer: coarse) and (min-width: 701px) {
+    .eco-atlas-page #explora-madre-de-dios .atlas-regional .selva-territorio-brujula { right: 126px; }
+}
+@media (max-width: 700px) {
+    .eco-atlas-page #explora-madre-de-dios .atlas-regional .selva-territorio-ubicacion { display: none; }
+    .eco-atlas-page #explora-madre-de-dios .atlas-regional .selva-territorio-brujula {
+        top: 72px;
+        right: auto;
+        left: 10px;
+    }
+}
+
 /* flora.css */
 /* Lectura editorial de Flora. Conserva la estructura de los bloques generados. */
 .eco-flora-page { background: var(--eco-fondo); }

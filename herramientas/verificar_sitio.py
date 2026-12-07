@@ -689,6 +689,13 @@ def verify():
         verify_conservacion()
         verify_biblioteca()
         verify_territorio_educativo()
+        atlas = pages['territorio.html']
+        required_atlas_ids = {'atlas-mapa', 'atlas-guia', 'atlas-metadatos', 'atlas-lecturas',
+                              *('atlas-capa-' + name for name in ('provincias', 'distritos', 'cobertura', 'rios', 'humedales', 'anp'))}
+        if not required_atlas_ids.issubset(atlas.ids):
+            raise ValueError('Atlas: faltan secciones de orientación o metadatos por capa.')
+        if not {'areas-protegidas.html#explorar', 'images/mapas/atlas-regional-vista.svg'}.issubset(atlas.anchors):
+            raise ValueError('Atlas: faltan el acceso al otro visor o la alternativa estática.')
         verify_flora()
         verify_naturaleza(pages)
         for entry, page in pages.items():

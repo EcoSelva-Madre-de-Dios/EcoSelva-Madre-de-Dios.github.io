@@ -187,12 +187,42 @@ async function accessible(page, selector) {
         assert.equal(await page.locator('[data-territorio-overlay-toggle]').count(), 3);
         assert.equal(await page.locator('.selva-territorio-tabs').count(), 0);
         assert.equal(await page.locator('[data-mapa-modo="humedales"]').count(), 174);
-        assert.equal(await page.locator('.selva-territorio-opciones [data-territorio-tema]').count(), 0);
-        assert.equal(await page.locator('.selva-territorio-layout').getAttribute('data-territorio-activo'), 'base');
-        for (const selector of ['[data-territorio-capa]', '[data-territorio-overlay-toggle]']) {
-            const checked = await page.locator(selector).evaluateAll(inputs => inputs.filter(input => input.checked).length);
-            assert.equal(checked, 0, 'El visor debe iniciar sin capas activas');
+        const initialProvinces = page.locator('#territorio-provincias');
+        const checkedLayers = page.locator('[data-territorio-capa]:checked,[data-territorio-overlay-toggle]:checked');
+        const provinceScene = page.locator('.selva-territorio-layout[data-territorio-activo="provincias"]');
+        await provinceScene.waitFor();
+        assert.equal(await page.locator('.selva-territorio-opciones [data-territorio-tema]').count(), 3);
+        assert(await initialProvinces.isChecked());
+        assert.equal(await checkedLayers.count(), 1, 'Solo Provincias debe iniciar activa');
+        const atlasLayers = page.locator('[data-atlas-panel="capas"]');
+        const atlasRecords = page.locator('[data-atlas-panel="ficha"]');
+        if (width <= 700) {
+            assert.equal(await atlasLayers.getAttribute('open'), null);
+            assert.equal(await atlasRecords.getAttribute('open'), null);
+            await atlasLayers.locator('summary').press('Enter');
         }
+        await initialProvinces.uncheck();
+        assert.equal(await checkedLayers.count(), 0, 'Todas las capas deben poder desactivarse');
+        await initialProvinces.check();
+        await provinceScene.waitFor();
+
+        const globalAtlasSearch = page.getByRole('searchbox', { name: 'Buscar en el Atlas regional' });
+        await globalAtlasSearch.fill('Inapari');
+        const district = page.locator('[data-atlas-resultado]').filter({ hasText: 'Iñapari' });
+        await district.press('Enter');
+        const districtHeading = page.locator('.selva-territorio-ficha').getByRole('heading', { name: 'Iñapari', exact: true });
+        await districtHeading.waitFor();
+        assert(await page.locator('[data-territorio-overlay-toggle="distritos"]').isChecked());
+        assert(await initialProvinces.isChecked(), 'Buscar un distrito conserva la capa inicial activa');
+        assert(await districtHeading.evaluate(element => element === document.activeElement));
+        assert(await page.locator('.selva-territorio-ficha a[href="region.html#conoce-distrito-inapari"]').isVisible());
+        await districtHeading.press('Escape');
+        assert(await district.evaluate(element => element === document.activeElement));
+        assert.equal(await globalAtlasSearch.inputValue(), 'Inapari');
+        await globalAtlasSearch.fill('');
+        await page.locator('.territorio-restablecer').click();
+
+        if (await atlasRecords.getAttribute('open') === null) await atlasRecords.locator('summary').press('Enter');
         await page.locator('[data-territorio-capa="rios"]').check();
         const atlasSearch = page.locator('.territorio-busqueda');
         await atlasSearch.fill('Tambopata');
@@ -212,7 +242,9 @@ async function accessible(page, selector) {
         }
         assert(await page.locator('[data-territorio-capa="rios"]').isChecked());
         assert(await page.locator('[data-territorio-capa="bosques"]').isChecked());
-        await page.locator('[data-territorio-overlay-toggle="provincias"]').check();
+        await initialProvinces.uncheck();
+        await initialProvinces.check();
+        await provinceScene.waitFor();
         await page.locator('[data-territorio-overlay="provincias"]').waitFor();
         assert.equal(await page.locator('[data-territorio-overlay="provincias"]>path').count(), 3);
         assert.equal(await page.locator('.selva-territorio-opciones [data-territorio-tema]').count(), 3);
@@ -225,9 +257,16 @@ async function accessible(page, selector) {
         await page.getByRole('button', { name: 'Reserva nacional', exact: true }).click();
         assert.equal(await page.locator('.territorio-lista-registros [data-territorio-tema]').count(), 1);
         await page.locator('.territorio-restablecer').click();
-        assert.equal(await page.locator('.selva-territorio-layout').getAttribute('data-territorio-activo'), 'base');
+        await provinceScene.waitFor();
         assert.equal(await page.locator('[data-territorio-overlay="anp"]:visible').count(), 0);
-        assert.equal(await page.locator('[data-territorio-capa]:checked,[data-territorio-overlay-toggle]:checked').count(), 0);
+        assert(await initialProvinces.isChecked());
+        assert.equal(await checkedLayers.count(), 1, 'Restablecer recupera solo Provincias');
+        if (width <= 700) {
+            const layersSummary = atlasLayers.locator('summary');
+            await layersSummary.press('Escape');
+            assert.equal(await atlasLayers.getAttribute('open'), null);
+            assert(await layersSummary.evaluate(element => element === document.activeElement));
+        }
         const territoryTabs = page.locator('.territorio-selector-shell .territorio-indice [role="tab"]');
         assert.equal(await territoryTabs.count(), 5, 'Territorio debe ofrecer las cuatro lecturas y la práctica');
         for (const [id, url] of [['territorio-cambios', 'ambiente.html#presiones'], ['territorio-ciencia', 'ambiente.html#monitoreo']]) {
@@ -307,7 +346,8 @@ async function accessible(page, selector) {
     await pendingPage.locator('[data-territorio-capa="rios"]').uncheck();
     releaseMap();
     await pendingPage.locator('.selva-territorio-svg').waitFor({ timeout: 20000 });
-    assert.equal(await pendingPage.locator('.selva-territorio-layout').getAttribute('data-territorio-activo'), 'bosques');
+    await pendingPage.locator('.selva-territorio-layout[data-territorio-activo="bosques"]').waitFor();
+    assert(await pendingPage.locator('#territorio-provincias').isChecked());
     assert(await pendingPage.locator('[data-territorio-capa="humedales"]').isChecked());
     assert(await pendingPage.locator('[data-territorio-capa="bosques"]').isChecked());
     assert.equal(await pendingPage.locator('[data-territorio-capa="rios"]').isChecked(), false);
@@ -345,7 +385,13 @@ async function accessible(page, selector) {
             assert.equal(await page.locator('details[data-fauna-especie] summary:visible').count(), 12);
         }
         if (file === 'flora.html') assert.equal(await page.locator('[data-flora-caso]:visible').count(), 5);
-        if (file === 'territorio.html') assert(await page.getByRole('link', { name: 'Ver el mapa', exact: true }).isVisible());
+        if (file === 'territorio.html') {
+            const alternative = page.locator('.atlas-alternativa');
+            assert(await alternative.getByRole('img', { name: /^Mapa de referencia de Madre de Dios/ }).isVisible());
+            const fullMap = alternative.getByRole('link', { name: 'Abrir el mapa estático completo', exact: true });
+            assert(await fullMap.isVisible());
+            assert.equal(await fullMap.getAttribute('href'), 'datos/territorio/mapa.svg');
+        }
     }
     await page.goto(new URL('territorio.html#territorio-actividades', base).href);
     assert.equal(await page.locator('#territorio-actividades .territorio-actividad:visible').count(), 3);

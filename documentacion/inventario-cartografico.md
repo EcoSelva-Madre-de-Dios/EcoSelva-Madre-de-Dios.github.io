@@ -150,3 +150,9 @@ Los errores encontrados se informan; no se corrigen silenciosamente. Las fechas 
 3. Comparar en un informe: **capa actual / capa nueva / diferencia / recomendación**. Registrar diferencias de fuente, fecha, CRS, atributos, resolución y geometría; no reemplazar automáticamente.
 4. Después de la revisión, procesar una copia en CRS métrico apropiado y exportar una copia web. Documentar cada paso. Preservar atributos oficiales; rotular cualquier medida derivada como cálculo EcoSelva.
 5. Si se simplifica, elegir tolerancias por capa y tamaño de entidad, medir cambio de área, forma y topología, y conservar el original. El inventario por sí solo nunca inicia este procesamiento.
+
+## Acceso a los metadatos en la Fase 06
+
+El [Atlas regional](../territorio.html#atlas-metadatos) reúne los siete campos de lectura por capa. La escala gráfica sigue la transformación del SVG y cambia al acercar, alejar o redimensionar. La escala del mapa fuente y la escala gráfica del visor tienen funciones distintas. Las capas regionales y el visor de conservación sirven a consultas diferentes y conservan sus geometrías y procedencias.
+
+El control de integridad de la Fase 06 se realiza contra el cierre de la Fase 05. Comprende los siete GeoJSON, los SVG cartográficos y los archivos de datos asociados, usando SHA-256 del contenido con finales de línea LF para archivos de texto. Los detalles de alcance y de la validación están en la [documentación del Atlas interactivo](atlas-interactivo-v2.md).

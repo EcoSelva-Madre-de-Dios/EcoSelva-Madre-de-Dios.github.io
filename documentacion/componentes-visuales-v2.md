@@ -61,3 +61,16 @@ La galería contiene 66 referencias declaradas con sus recursos y anclas locales
 La cabecera clara, el pie, el buscador y el aviso piloto se sirven en las nueve rutas. La navegación conserva seis grupos y 25 destinos. Los grupos pequeños usan un panel de una columna en escritorio y Naturaleza admite dos. En móvil, el panel desplazable incluye Sobre EcoSelva. El foco continúa visible al abrir, al recorrer los destinos y al volver a los controles.
 
 El aviso aparece plegado en el HTML. Conserva texto, sugerencias, cierre persistente y reapertura desde el pie. Si JavaScript está desactivado, el texto sigue disponible mediante el despliegue nativo y el acceso de búsqueda lleva a Biblioteca. [Rediseño e implementación](redisenio-portada-v2.md)
+
+## Aplicación de la Fase 06 · Componentes cartográficos
+
+| Componente | Composición y uso | Estados y criterios |
+| --- | --- | --- |
+| Entrada al Atlas | Encabezado breve con accesos al mapa, la guía, fuentes y lecturas. | Los fragmentos separan acciones inmediatas de la lectura extensa y sirven como destinos del menú y buscador. |
+| Búsqueda cartográfica | Consulta por nombre dentro del Atlas regional, junto a la selección de capas. | El resultado identifica el elemento. La selección y el retorno de foco se prueban mediante teclado. |
+| Capas y controles | Seis capas independientes, marcas textuales de selección y controles de zoom y restablecimiento. El mapa ocupa el espacio central. | Los paneles se adaptan al ancho y los controles conservan acceso por tacto y teclado. Se dispone de lectura alternativa cuando el visor no está disponible. |
+| Leyenda y fuentes | Muestra gráfica acompañada por la categoría en texto, con fuentes, alcance y enlace a metadatos. | La leyenda responde a las capas o categorías activas. Los patrones complementan el color. Las variables de interfaz conservan la simbología temática. |
+| Ficha del elemento | Nombre, tipo, datos disponibles, procedencia, contexto y enlaces relacionados. | La selección de un resultado y la apertura de una referencia conservan destinos y foco recuperable. |
+| Visor de conservación | Mapa, filtros de categoría, leyenda junto a fuentes, lista de áreas y consulta de ficha. | Los filtros se ajustan a varias filas. La ficha compacta conserva Escape y retorno de foco. Si falla la carga interactiva permanecen la lista y la alternativa estática. |
+
+La tipografía editorial distingue la entrada al visor y los títulos de consulta. Inter acompaña los controles, la leyenda, los metadatos y los datos de cada elemento. [Atlas interactivo](atlas-interactivo-v2.md)

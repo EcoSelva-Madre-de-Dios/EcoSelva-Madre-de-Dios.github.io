@@ -4,3 +4,98 @@
 @media(max-width:1000px){.anp-hero{gap:30px}.anp-portada img{height:380px}.anp-categorias{grid-template-columns:1fr 1fr}.anp-selectores{grid-template-columns:1fr 1fr}.anp-cifras strong{font-size: var(--text-title)}.anp-cifras>div{padding-inline:14px}.anp-panel{padding:22px}.anp-medidas{grid-template-columns:1fr}.anp-personas{gap:30px}.anp-cierre{padding:35px}}
 @media(max-width:700px){html{scroll-padding-top:75px}.anp-ancho{width:calc(100% - 36px)}.anp-barra>.anp-ancho{min-height:74px;gap:10px}.anp-marca{font-size: var(--text-body) !important}.anp-marca img{width:38px;height:38px}.anp-barra>a,.anp-barra a:not(.anp-marca){font-size:var(--text-credit)}.anp-hero{grid-template-columns:1fr;gap:30px;padding-block:40px 30px}.anp-hero h1{font-size: var(--text-display)}.anp-subtitulo{font-size: var(--text-body)}.anp-portada{border-radius:55px 6px 6px 6px}.anp-portada img{height:270px}.anp-portada figcaption{padding:14px var(--space-3);font-size:var(--text-credit)}.anp-cifras{grid-template-columns:1fr 1fr;gap:20px 0;margin-bottom:15px}.anp-cifras>div{padding:0 var(--space-2)}.anp-cifras>div:nth-child(odd){padding-left:0;border-left:0}.anp-cifras strong{font-size: var(--text-title)}.anp-cifras strong span{font-size:var(--text-credit)}.anp-cifras p{font-size:var(--text-credit);margin-block:var(--space-1)}.anp-cifras a{font-size:var(--text-credit)}.anp-nav>div{gap:var(--space-4)}.anp-nav a{font-size:var(--text-credit);padding-block:var(--space-3)}.anp-modulo{padding-block:45px}.anp-cabecera>p:last-child{font-size: var(--text-body)}.anp-concepto{grid-template-columns:1fr;gap:0;margin-bottom:var(--space-4)}.anp-categorias{gap:10px}.anp-categoria{padding:13px}.anp-categoria summary{min-height:111px}.anp-categoria summary strong{font-size: var(--text-note)}.anp-categoria p{font-size:var(--text-credit)}.anp-explorador{display:block}.anp-panel{display:none}.anp-mapa{aspect-ratio:900/866;max-height:560px;min-height:230px}.anp-leyenda{gap:5px}.anp-leyenda .anp-etiqueta{font-size:var(--text-credit);padding-inline:6px}.anp-selectores{gap:var(--space-1)}.anp-selector{padding:10px var(--space-1);gap:7px;font-size:var(--text-credit);min-height:79px}.anp-selector b{width:23px;height:23px;font-size:var(--text-credit)}.anp-selector small{font-size:var(--text-credit)}.anp-ficha>summary{gap:var(--space-2);padding-block:19px}.anp-ficha>summary strong{font-size: var(--text-body)}.anp-indice{font-size: var(--text-body)}.anp-ficha-contenido{padding:15px 0 26px}.anp-ficha-contenido h3{font-size: var(--text-title)}.anp-medidas{grid-template-columns:1fr 1fr;gap:var(--space-2)}.anp-medidas dd{font-size: var(--text-body)}.anp-datos{grid-template-columns:1fr;gap:5px}.anp-datos dd{margin-bottom:var(--space-2)}.anp-paisajes{grid-template-columns:1fr;gap:20px}.anp-paisajes article{padding-top:17px}.anp-paisajes h3{margin-bottom:10px}.anp-paisajes p{margin-bottom:10px}.anp-galeria{grid-template-columns:1fr;gap:25px}.anp-foto img{aspect-ratio:4/3}.anp-personas{grid-template-columns:1fr;gap:15px;padding-block:25px;margin-block:var(--space-5)}.anp-personas h3{font-size: var(--text-title)}.anp-actores{grid-template-columns:1fr 1fr;gap:22px 14px}.anp-actores>div{padding-left:10px}.anp-actores dt{font-size: var(--text-note)}.anp-actores dd{font-size:var(--text-credit)}.anp-conexion{flex-direction:column;padding:22px}.anp-conexion b{transform:rotate(90deg);line-height:1}.anp-acp{padding:22px 18px;margin-block:var(--space-5)}.anp-acp h3{font-size: var(--text-title)}.anp-ejemplos{grid-template-columns:1fr;gap:var(--space-2)}.anp-amenazas{grid-template-columns:1fr;gap:22px}.anp-sabias{padding-left:18px}.anp-barras li{font-size:var(--text-credit);gap:7px;grid-template-columns:1fr}.anp-barras strong{font-size:var(--text-credit)}.anp-acciones{grid-template-columns:1fr;gap:25px}.anp-cierre{padding:28px 22px}.anp-camino{gap:var(--space-1);font-size:var(--text-credit)}.anp-pie{font-size:var(--text-credit);justify-content:flex-start}.anp-dialogo{width:100%;max-width:100%;max-height:90dvh;margin:auto 0 0;border-radius:16px 16px 0 0;border-bottom:0}.anp-dialogo>header{padding:14px 18px;gap:10px}.anp-dialogo>header h2{font-size: var(--text-body)}.anp-dialogo-contenido{padding:22px 18px}.anp-dialogo .anp-medidas dd{font-size: var(--text-body)}.anp-dialogo .anp-panel{display:block}.anp-dialogo .anp-panel h3{font-size: var(--text-title)}.anp-dialogo .anp-registro h3{font-size: var(--text-title)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* Interfaz del visor de conservación. */
+#explorar > .anp-cabecera { margin-bottom: var(--space-3); }
+#explorar > .anp-cabecera h2,
+#explorar .anp-panel h3 {
+  font-family: var(--font-editorial);
+  font-weight: 600;
+}
+#explorar > .anp-cabecera p { margin-bottom: var(--space-2); }
+#explorar > .anp-cabecera a,
+#explorar .anp-citas a { text-decoration: underline; }
+
+#explorar .anp-filtros {
+  min-inline-size: 0;
+  margin: 0 0 var(--space-1);
+  border: 0;
+  padding: 0;
+  overflow: visible;
+}
+#explorar .anp-filtros legend {
+  font-weight: 650;
+  margin-bottom: var(--space-1);
+}
+.anp-filtros-opciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+#explorar .anp-filtros button {
+  border-color: var(--eco-borde-control);
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+#explorar .anp-filtros button:focus-visible,
+#explorar .anp-selector:focus-visible {
+  outline: 3px solid var(--eco-foco);
+  outline-offset: 2px;
+}
+#explorar .anp-conteo { margin-bottom: var(--space-2); }
+#explorar .anp-mapa {
+  aspect-ratio: 7 / 5;
+  max-height: 640px;
+}
+#explorar .anp-mapa svg:focus-visible {
+  outline: 3px solid var(--eco-foco);
+  outline-offset: -4px;
+}
+#explorar .anp-mapa .anp-zona:focus-visible .anp-poligono {
+  stroke: var(--eco-foco);
+  stroke-width: 3;
+}
+#explorar .anp-mapa-estado { margin: .6em 0; color: var(--eco-secundario); }
+#explorar .anp-mapa-estado:empty { margin: 0; }
+#explorar .anp-leyenda-bloque {
+  padding: var(--space-2);
+  border: 1px solid var(--eco-borde);
+  border-radius: var(--radius-sm);
+  background: var(--eco-suave);
+}
+#explorar .anp-leyenda-bloque h3 {
+  font-size: var(--text-body);
+  margin: 0 0 var(--space-1);
+}
+#explorar .anp-leyenda {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr));
+  gap: .4em var(--space-2);
+  list-style: none;
+  margin: 0 0 var(--space-1);
+  padding: 0;
+  font-size: var(--text-note);
+}
+#explorar .anp-leyenda li {
+  display: grid;
+  grid-template-columns: 1.75em minmax(0, 1fr);
+  gap: .65em;
+  align-items: baseline;
+}
+#explorar .anp-leyenda-bloque p { margin: .55em 0 0; }
+.anp-muestra { display: inline-block; border-top: 3px solid var(--forest); }
+.anp-muestra--RN { border-top: 3px dashed var(--water-text); }
+.anp-muestra--RC { border-top: 3px dotted var(--earth-text); }
+.anp-muestra--provincias { border-top: 2px solid #8a6147; }
+.anp-muestra--rios { border-top: 2px solid var(--water); }
+
+@media (min-width: 1101px) {
+  #explorar .anp-explorador {
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 31%);
+    gap: var(--space-3);
+  }
+}
+@media (max-width: 700px) {
+  #explorar .anp-mapa { aspect-ratio: 5 / 4; }
+  #explorar .anp-selector > span { min-width: 0; overflow-wrap: anywhere; }
+}

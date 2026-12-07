@@ -46,10 +46,15 @@ document.addEventListener("DOMContentLoaded", () => {
             const card = territory.querySelector(".selva-territorio-ficha");
             const legend = territory.querySelector(".selva-territorio-leyenda");
             const tooltip = territory.querySelector(".selva-territorio-tooltip");
-            const returnView = territory.querySelector(".selva-territorio-volver-vista");
             const helper = territory.querySelector(".selva-territorio-ayuda");
             const resetButton = territory.querySelector(".territorio-restablecer");
             const layerStatus = territory.querySelector("[data-territorio-capas-status]");
+            const searchHost = territory.querySelector("[data-territorio-buscador]");
+            const layersPanel = territory.querySelector('[data-atlas-panel="capas"]');
+            const detailPanel = territory.querySelector('[data-atlas-panel="ficha"]');
+            if (matchMedia("(max-width: 700px)").matches) {
+                [layersPanel, detailPanel].forEach(panel => { if (panel) panel.open = false; });
+            }
             const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
             const thematicInputs = [...territory.querySelectorAll("[data-territorio-capa]")];
             const overlayInputs = [...territory.querySelectorAll("[data-territorio-overlay-toggle]")];
@@ -62,10 +67,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 provincias: "Base administrativa de referencia",
                 distritos: "Base administrativa de referencia",
                 bosques: "MINAM · 2015",
-                rios: "Base hidrográfica documentada",
-                humedales: "MasaAgua · registro cartográfico",
-                anp: "SERNANP · consulta 5 de octubre de 2026"
+                rios: "RIOS_PRINCIPALES e Hidrografia_mdd · trazados. RioPrin aporta el contexto registrado.",
+                humedales: "Gobierno Regional Madre de Dios · MasaAgua",
+                anp: "SERNANP · GeoSERNANP · consulta del 5 de octubre de 2026"
             };
+            const layerMethods = { provincias: 3, distritos: 3, bosques: 1, rios: 2, humedales: 2, anp: 4 };
             const modes = {
                 provincias: { name: "Provincias", phrase: "Tres provincias de Madre de Dios.", intro: "Selecciona una provincia para ubicarla y consultar el alcance de sus datos.", icon: "mapas", keys: [], note: "Límites de referencia educativa; entidad generadora, fecha y escala no documentadas." },
                 distritos: { name: "Distritos", phrase: "Once distritos organizados por provincia.", intro: "Busca o selecciona un distrito para reconocer su ubicación.", icon: "mapas", keys: [], note: "Límites de referencia educativa; no sustituyen cartografía demarcatoria oficial." },
@@ -87,7 +93,8 @@ document.addEventListener("DOMContentLoaded", () => {
                     name: feature.properties.provincia, mode: "provincias",
                     text: "Provincia representada mediante la base administrativa disponible en el proyecto.",
                     metadata: [["Provincia", feature.properties.provincia], ["Distritos asociados", String(feature.properties.distritos_fid?.length || "No documentado")], ["Fuente", sourceNames.provincias], ["Fecha y escala", "No documentadas"], ["Uso", "Referencia educativa; no demarcación legal"]],
-                    source: "fuentes-metodologia.html#metodologia-capa-3", reference: "Metodología de límites administrativos", overlayIndex: index
+                    regionLink: "region.html#conoce-provincia-" + slug(feature.properties.provincia),
+                    regionLabel: "Consultar la provincia en Nuestra región", overlayIndex: index
                 };
             });
             administrativeData.districts.features.forEach((feature, index) => {
@@ -97,7 +104,8 @@ document.addEventListener("DOMContentLoaded", () => {
                     name: feature.properties.distrito_, mode: "distritos",
                     text: "Distrito representado mediante la base administrativa disponible en el proyecto.",
                     metadata: [["Distrito", feature.properties.distrito_], ["Provincia", feature.properties.provincia], ["Situación del límite", feature.properties.situac_lim || "No documentada"], ["Validación registrada", feature.properties.validado || "No documentada"], ["Fecha y escala", "No documentadas"], ["Uso", "Referencia educativa; no demarcación legal"]],
-                    source: "fuentes-metodologia.html#metodologia-capa-3", reference: "Metodología de límites administrativos", overlayIndex: index
+                    regionLink: "region.html#conoce-distrito-" + slug(feature.properties.distrito_),
+                    regionLabel: "Ubicar el distrito en Nuestra región", overlayIndex: index
                 };
             });
             administrativeData.anp.features.forEach((feature, index) => {
@@ -113,7 +121,7 @@ document.addEventListener("DOMContentLoaded", () => {
             });
             modes.humedales.keys = Object.keys(topics).filter(key => topics[key].mode === "humedales").sort((a, b) => topics[a].name.localeCompare(topics[b].name, "es"));
 
-            let activeMode = null, selectedKey = null, zoomFrame = 0, lastDragAt = 0;
+            let activeMode = null, selectedKey = null, selectionOrigin = null, zoomFrame = 0, lastDragAt = 0;
             let view = [0, 0, 600, 510];
             let forestPromise = null, forestReady = false, forestError = "", overlayError = "";
             const overlayPromises = new Map(), readyOverlays = new Set();
@@ -179,7 +187,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 const draw = time => {
                     const progress = !animate || reducedMotion.matches ? 1 : Math.min(1, (time - started) / 420); const eased = 1 - Math.pow(1 - progress, 3);
                     view = before.map((value, index) => value + (next[index] - value) * eased); svg.setAttribute("viewBox", view.join(" ")); updateMapLabels(); updateScale();
-                    returnView.hidden = Math.abs(view[2] - 600) < 1; territory.querySelector('[data-territorio-zoom="out"]').disabled = view[2] >= 599; territory.querySelector('[data-territorio-zoom="in"]').disabled = view[2] <= 301;
+                    territory.querySelector('[data-territorio-zoom="out"]').disabled = view[2] >= 599; territory.querySelector('[data-territorio-zoom="in"]').disabled = view[2] <= 301;
                     if (progress < 1) zoomFrame = requestAnimationFrame(draw);
                 }; zoomFrame = requestAnimationFrame(draw);
             };
@@ -197,8 +205,8 @@ document.addEventListener("DOMContentLoaded", () => {
             const bindFeature = feature => {
                 if (feature.dataset.territorioBound === "true") return; feature.dataset.territorioBound = "true";
                 const available = () => feature.getAttribute("aria-hidden") !== "true" && isEnabled(feature.dataset.mapaModo);
-                feature.addEventListener("click", () => { if (available() && performance.now() - lastDragAt >= 250) select(feature.dataset.mapaFeature); });
-                feature.addEventListener("keydown", event => { if (available() && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); select(feature.dataset.mapaFeature); } });
+                feature.addEventListener("click", () => { if (available() && performance.now() - lastDragAt >= 250) select(feature.dataset.mapaFeature, feature); });
+                feature.addEventListener("keydown", event => { if (available() && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); select(feature.dataset.mapaFeature, feature); } });
                 feature.addEventListener("pointerenter", event => { if (available()) highlight(feature.dataset.mapaFeature, event); });
                 feature.addEventListener("pointermove", event => { if (available()) labelFeature(feature.dataset.mapaFeature, event); });
                 feature.addEventListener("pointerleave", () => highlight(null)); feature.addEventListener("focus", () => { if (available()) highlight(feature.dataset.mapaFeature); }); feature.addEventListener("blur", () => highlight(null));
@@ -241,8 +249,18 @@ document.addEventListener("DOMContentLoaded", () => {
                 overlayPromises.set(name, promise); updateStatus(); return promise;
             };
             const updateScenes = () => {
-                scenes.forEach(scene => { const visible = isEnabled(scene.dataset.territorioScene); scene.style.display = visible ? "" : "none"; scene.style.pointerEvents = visible ? "" : "none"; scene.setAttribute("aria-hidden", String(!visible)); if (visible) scene.removeAttribute("inert"); else scene.setAttribute("inert", ""); });
-                overlayInputs.forEach(input => svg.querySelectorAll(`[data-territorio-overlay="${input.dataset.territorioOverlayToggle}"]`).forEach(group => group.style.display = input.checked ? "" : "none")); updateStatus();
+                const setVisible = (group, visible) => {
+                    group.style.display = visible ? "" : "none";
+                    group.style.pointerEvents = visible ? "" : "none";
+                    group.setAttribute("aria-hidden", String(!visible));
+                    group.toggleAttribute("inert", !visible);
+                };
+                scenes.forEach(scene => setVisible(scene, isEnabled(scene.dataset.territorioScene)));
+                overlayInputs.forEach(input => {
+                    const mode = input.dataset.territorioOverlayToggle;
+                    svg.querySelectorAll(`[data-territorio-overlay="${mode}"]`).forEach(group => setVisible(group, isEnabled(mode)));
+                });
+                updateStatus();
             };
             const updateFeatures = () => {
                 const allowed = new Set(activeMode ? visibleKeys(activeMode) : []);
@@ -254,22 +272,35 @@ document.addEventListener("DOMContentLoaded", () => {
                 }); territory.classList.toggle("has-selection", Boolean(selectedKey));
             };
             const updateLegend = () => {
-                legend.replaceChildren(); const heading = text => legend.append(node("strong", "eco-atlas-legend-heading", text));
-                const sample = (kind, text) => { const item = node("span", "selva-territorio-leyenda-item"); item.append(node("i", "selva-territorio-muestra selva-territorio-muestra--" + kind), node("span", "", text)); legend.append(item); };
-                if (isEnabled("provincias")) { heading("Provincias"); sample("provincias", "Límite provincial de referencia"); }
-                if (isEnabled("distritos")) { heading("Distritos"); sample("distritos", "Límite distrital de referencia"); }
+                legend.replaceChildren();
+                const sample = (swatchClass, text, color) => {
+                    const item = node("span", "selva-territorio-leyenda-item");
+                    const swatch = node("i", swatchClass);
+                    swatch.setAttribute("aria-hidden", "true");
+                    if (color) swatch.style.backgroundColor = color;
+                    item.append(swatch, node("span", "", text));
+                    return item;
+                };
+                const symbol = (kind, text) => sample("selva-territorio-muestra selva-territorio-muestra--" + kind, text);
+                const group = (title, ...items) => {
+                    const section = node("div", "atlas-leyenda-grupo");
+                    section.append(node("strong", "eco-atlas-legend-heading", title), ...items);
+                    legend.append(section);
+                };
+                if (isEnabled("provincias")) group("Provincias", symbol("provincias", "Límite provincial de referencia"));
+                if (isEnabled("distritos")) group("Distritos", symbol("distritos", "Límite distrital de referencia"));
                 if (isEnabled("bosques")) {
-                    heading("Cobertura vegetal · MINAM, 2015");
-                    if (selectedKey && topics[selectedKey]?.mode === "bosques") {
-                        const item = node("span", "selva-territorio-leyenda-item"); const swatch = node("i", "selva-territorio-color"); swatch.style.backgroundColor = forestColors[selectedKey]; item.append(swatch, node("span", "", topics[selectedKey].name)); legend.append(item);
-                    } else {
-                        const item = node("span", "selva-territorio-leyenda-item"); item.append(node("i", "selva-territorio-color selva-territorio-color--grupo"), node("span", "", "27 categorías; colores disponibles en la Zona C")); legend.append(item);
-                    }
+                    const selectedForest = selectedKey && topics[selectedKey]?.mode === "bosques";
+                    const forestSample = selectedForest
+                        ? sample("selva-territorio-color", topics[selectedKey].name, forestColors[selectedKey])
+                        : sample("selva-territorio-color selva-territorio-color--grupo", "27 categorías. Consulta los colores en Registros y ficha.");
+                    group("Cobertura vegetal · MINAM, 2015", forestSample);
                 }
-                if (isEnabled("rios")) { heading("Ríos"); sample("rio", "Curso representado"); }
-                if (isEnabled("humedales")) { heading("Humedales"); sample("laguna", "Laguna"); sample("pantano", "Pantano"); }
-                if (isEnabled("anp")) { heading("Áreas naturales protegidas"); sample("anp-pn", "Parque nacional"); sample("anp-rn", "Reserva nacional"); sample("anp-rc", "Reserva comunal"); }
-                if (!legend.childElementCount) legend.append(node("span", "", "Contorno departamental de referencia; capas temáticas desactivadas."));
+                if (isEnabled("rios")) group("Ríos", symbol("rio", "Curso representado"));
+                if (isEnabled("humedales")) group("Humedales", symbol("laguna", "Laguna"), symbol("pantano", "Pantano"));
+                if (isEnabled("anp")) group("Áreas naturales protegidas",
+                    symbol("anp-pn", "Parque nacional"), symbol("anp-rn", "Reserva nacional"), symbol("anp-rc", "Reserva comunal"));
+                if (!legend.childElementCount) legend.append(node("span", "", "Contorno departamental de referencia. Capas temáticas desactivadas."));
             };
             const labelFeature = (key, event) => {
                 const feature = features.find(item => item.dataset.mapaFeature === key); if (!feature || feature.getAttribute("aria-hidden") === "true") return;
@@ -292,34 +323,103 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
                 target.append(more);
             };
-            const compactMetadata = (topic, education) => {
-                const wanted = {
-                    provincias: ["Distritos asociados", "Fuente", "Uso"],
-                    distritos: ["Provincia", "Situación del límite", "Uso"],
-                    bosques: ["Código original", "Año de publicación", "Escala de publicación"],
-                    anp: ["Categoría", "Superficie total del ANP", "Dentro de Madre de Dios", "Fuente cartográfica", "Consulta"]
-                }[topic.mode];
-                const rows = wanted ? topic.metadata.filter(([label]) => wanted.includes(label)) : topic.metadata.slice(0, 5);
-                if (topic.mode === "bosques" && education) rows.push(["Memoria descriptiva", "Sección " + education.seccion + " · página " + education.pagina]);
-                return rows;
+            const metadataFields = {
+                provincias: ["Distritos asociados", "Fecha y escala", "Uso"],
+                distritos: ["Provincia", "Situación del límite", "Validación registrada", "Fecha y escala"],
+                bosques: ["Código original", "Año de publicación", "Escala de publicación"],
+                rios: ["Capa del trazado", "Fecha del trazado", "Cuenca (RioPrin)", "Fecha de registro (RioPrin)"],
+                humedales: ["Tipo registrado", "Fecha del registro"],
+                anp: ["Categoría", "Superficie total del ANP", "Dentro de Madre de Dios", "Alcance"]
             };
+            const metadataList = rows => {
+                const list = node("dl", "selva-territorio-metadatos");
+                rows.forEach(([label, value]) => list.append(node("dt", "", label), node("dd", "", value)));
+                return list;
+            };
+            const relatedLinks = {
+                bosques: [["#territorio-bosques", "Leer sobre los bosques amazónicos"]],
+                rios: [["#territorio-rios", "Leer sobre los ríos amazónicos"]],
+                humedales: [["#territorio-humedales", "Leer sobre los humedales amazónicos"]]
+            };
+            const linkList = links => {
+                const list = node("ul", "territorio-ficha-enlaces");
+                for (const [href, label] of links) {
+                    const row = node("li");
+                    const link = node("a", "selva-territorio-registro-abrir", label);
+                    link.href = href;
+                    row.append(link);
+                    list.append(row);
+                }
+                return list;
+            };
+            const cardBlock = (title, ...content) => {
+                const block = node("div", "territorio-ficha-bloque");
+                block.append(node("h4", "", title), ...content);
+                return block;
+            };
+            function returnFromCard() {
+                const key = selectedKey;
+                const previous = selectionOrigin;
+                clearSelection();
+                const result = [...options.querySelectorAll("[data-territorio-tema]")].find(button => button.dataset.territorioTema === key);
+                const target = previous?.isConnected ? previous : result || options.querySelector(".territorio-busqueda");
+                if (target) {
+                    for (let panel = target.closest("details"); panel; panel = panel.parentElement.closest("details")) panel.open = true;
+                    target.focus();
+                }
+            }
             const showCard = key => {
                 territory.classList.toggle("has-element-selection", Boolean(key));
-                if (!activeMode) { card.className = "selva-territorio-ficha"; card.replaceChildren(Object.assign(node("div", "selva-territorio-ficha-ayuda"), {innerHTML: "<h3>Vista general de Madre de Dios</h3><p>El contorno departamental permanece visible como referencia. Activa una capa para explorar sus registros.</p>"})); return; }
-                const data = modes[activeMode], panelIcon = territory.querySelector(".selva-territorio-panel-icono"); panelIcon.querySelector("use").setAttribute("href", "#territorio-icono-" + data.icon);
-                if (!key) { const hint = node("div", "selva-territorio-ficha-ayuda"); hint.append(icon(data.icon), node("h3", "", "Explora " + data.name.toLowerCase()), node("p", "", data.note)); card.replaceChildren(hint); return; }
-                const topic = topics[key], education = topic.mode === "bosques" ? forestDescriptions.categorias[key] : null;
-                const labels = { provincias: "Provincia · límite de referencia", distritos: "Distrito · límite de referencia", bosques: "Cobertura vegetal · categoría oficial", rios: "Río · trazado cartográfico", humedales: (topic.waterType || "Humedal") + " · MasaAgua", anp: topic.category + " · SERNANP" };
-                const type = node("span", "selva-territorio-tipo-ficha", labels[topic.mode]); const heading = node("h3", "", topic.name); const text = node("p", "", topic.text);
-                const details = node("dl", "selva-territorio-metadatos"); compactMetadata(topic, education).forEach(([label, value]) => details.append(node("dt", "", label), node("dd", "", value)));
-                const back = node("button", "selva-territorio-ficha-volver", "← Volver a la lista"); back.type = "button"; back.addEventListener("click", () => {
-                    clearSelection();
-                    const record = [...options.querySelectorAll("[data-territorio-tema]")].find(button => button.dataset.territorioTema === key);
-                    (record || options.querySelector(".territorio-busqueda"))?.focus({ preventScroll: true });
-                });
+                if (!activeMode) {
+                    const hint = node("div", "selva-territorio-ficha-ayuda");
+                    hint.append(node("h3", "", "Vista general de Madre de Dios"), node("p", "", "Activa una capa o busca un nombre en el Atlas para consultar su ficha."));
+                    card.replaceChildren(hint);
+                    return;
+                }
+                const data = modes[activeMode];
+                if (!key) {
+                    const hint = node("div", "selva-territorio-ficha-ayuda");
+                    hint.append(icon(data.icon), node("h3", "", "Explora " + data.name.toLowerCase()), node("p", "", data.note));
+                    card.replaceChildren(hint);
+                    return;
+                }
+                const topic = topics[key];
+                const mode = topic.mode;
+                const labels = { provincias: "Provincia", distritos: "Distrito", bosques: "Categoría de cobertura vegetal", rios: "Río", humedales: topic.waterType || "Humedal", anp: topic.category };
+                const type = node("span", "selva-territorio-tipo-ficha", labels[mode]);
+                const heading = node("h3", "", topic.name);
                 heading.tabIndex = -1;
-                card.replaceChildren(back, type, heading, text, details); appendLearning(key, card);
-                if (topic.source) { const link = node("a", "selva-territorio-registro-abrir", topic.reference + " →"); link.href = topic.source; card.append(link); }
+                const back = node("button", "selva-territorio-ficha-volver", "← Volver a la lista");
+                back.type = "button";
+                back.addEventListener("click", returnFromCard);
+
+                const fields = metadataFields[mode];
+                const mainRows = topic.metadata.filter(([label]) => fields.includes(label));
+                const education = mode === "bosques" ? forestDescriptions.categorias[key] : null;
+                if (education) mainRows.push(["Memoria descriptiva", "Sección " + education.seccion + " · página " + education.pagina]);
+                const otherRows = topic.metadata.filter(([label]) => !fields.includes(label));
+                const dataBlock = cardBlock("Datos del registro", metadataList(mainRows));
+                if (otherRows.length) {
+                    const more = node("details", "territorio-ficha-metadatos");
+                    more.append(node("summary", "", "Más datos del registro"), metadataList(otherRows));
+                    dataBlock.append(more);
+                }
+                const layer = mode === "bosques" ? "cobertura" : mode;
+                const sourceLinks = [
+                    ["#atlas-capa-" + layer, "Metadatos de la capa en el Atlas"],
+                    ["fuentes-metodologia.html#metodologia-capa-" + layerMethods[mode], "Origen y procesamiento de la capa"]
+                ];
+                if (mode === "bosques" && topic.source) sourceLinks.push([topic.source, topic.reference]);
+                const relations = relatedLinks[mode] || [];
+                const articleLinks = [...relations];
+                if (relations.length) articleLinks.push(["naturaleza.html#naturaleza-ecosistemas", "Explorar ecosistemas y relaciones en Naturaleza"]);
+                if (topic.regionLink) articleLinks.push([topic.regionLink, topic.regionLabel]);
+                if (mode === "anp" && topic.source) articleLinks.push([topic.source, topic.reference]);
+                if (mode === "anp") articleLinks.push(["areas-protegidas.html#explorar", "Abrir el visor de áreas protegidas"]);
+                const context = cardBlock("Contexto territorial", node("p", "territorio-ficha-contexto", topic.text));
+                appendLearning(key, context);
+                const source = cardBlock("Fuente y alcance", node("p", "", sourceNames[mode]), node("p", "", data.note), linkList(sourceLinks));
+                card.replaceChildren(back, type, heading, dataBlock, context, source, cardBlock("Lecturas relacionadas", linkList(articleLinks)));
             };
             const updateOptionsSelection = () => {
                 options.querySelectorAll("[data-territorio-tema]").forEach(button => {
@@ -328,6 +428,7 @@ document.addEventListener("DOMContentLoaded", () => {
             };
             const clearSelection = () => {
                 selectedKey = null;
+                selectionOrigin = null;
                 tooltip.hidden = true;
                 filterForest(null);
                 updateFeatures();
@@ -336,13 +437,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 updateLegend();
                 updateMapLabels();
             };
-            const select = (key, interact = true) => {
-                if (!topics[key]) return;
-                const focusWasInPanel = options.contains(document.activeElement) || card.contains(document.activeElement);
-                const mode = topics[key].mode;
-                if (!isEnabled(mode)) activateMode(mode);
+            const select = (key, trigger) => {
+                const mode = topics[key]?.mode;
+                if (!isEnabled(mode)) return;
                 if (activeMode !== mode) setMode(mode);
                 selectedKey = key;
+                selectionOrigin = trigger || null;
                 helper.hidden = true;
                 if (mode === "bosques") filterForest(key);
                 updateFeatures();
@@ -351,14 +451,20 @@ document.addEventListener("DOMContentLoaded", () => {
                 updateLegend();
                 updateMapLabels();
                 tooltip.hidden = true;
-                if (focusWasInPanel) card.querySelector("h3")?.focus({ preventScroll: true });
+                if (detailPanel) detailPanel.open = true;
+                if (trigger) {
+                    const heading = card.querySelector("h3");
+                    heading.focus({ preventScroll: true });
+                    heading.scrollIntoView({ block: "nearest", behavior: "instant" });
+                }
                 const feature = features.find(item => item.dataset.mapaFeature === key);
-                if (feature && interact && mode !== "bosques") zoomFeature(feature);
+                if (feature && mode !== "bosques") zoomFeature(feature);
             };
+            const normalizeName = text => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
             const searchableList = (mode, keys, initialQuery) => {
                 const searchLabel = node("label", "territorio-busqueda-label", "Buscar en " + modes[mode].name.toLowerCase()); const search = node("input", "territorio-busqueda"); search.type = "search"; search.value = initialQuery; search.placeholder = "Escribe un nombre"; searchLabel.append(search); options.append(searchLabel);
                 const count = node("p", "territorio-resultados", keys.length + " registros disponibles"); count.setAttribute("role", "status"); const list = node("div", "territorio-lista-registros"); options.append(count, list);
-                const render = () => { const query = search.value.trim().normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); const filtered = keys.filter(key => topics[key].name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().includes(query)); count.textContent = filtered.length + (filtered.length === 1 ? " registro disponible" : " registros disponibles"); list.replaceChildren(); filtered.forEach(key => { const button = node("button", "selva-territorio-acceso"); button.type = "button"; button.dataset.territorioTema = key; button.setAttribute("aria-pressed", String(selectedKey === key)); const badge = mode === "bosques" ? node("i", "selva-territorio-color") : icon(mode === "anp" ? "conservacion" : mode === "humedales" ? (topics[key].waterType === "Laguna" ? "laguna" : "pantano") : modes[mode].icon); if (mode === "bosques") badge.style.backgroundColor = forestColors[key]; const content = node("span", ""); content.append(node("strong", "", topics[key].name)); const secondary = mode === "anp" ? topics[key].category : mode === "distritos" ? topics[key].metadata.find(item => item[0] === "Provincia")?.[1] : mode === "bosques" ? topics[key].micro : mode === "humedales" ? topics[key].waterType : "Seleccionar y ampliar"; content.append(node("small", "", secondary)); button.append(badge, content); button.addEventListener("click", () => select(key)); button.addEventListener("pointerenter", event => highlight(key, event)); button.addEventListener("pointerleave", () => highlight(null)); button.addEventListener("focus", () => highlight(key)); button.addEventListener("blur", () => highlight(null)); list.append(button); }); };
+                const render = () => { const query = normalizeName(search.value.trim()); const filtered = keys.filter(key => normalizeName(topics[key].name).includes(query)); count.textContent = filtered.length + (filtered.length === 1 ? " registro disponible" : " registros disponibles"); list.replaceChildren(); filtered.forEach(key => { const button = node("button", "selva-territorio-acceso"); button.type = "button"; button.dataset.territorioTema = key; button.setAttribute("aria-pressed", String(selectedKey === key)); const badge = mode === "bosques" ? node("i", "selva-territorio-color") : icon(mode === "anp" ? "conservacion" : mode === "humedales" ? (topics[key].waterType === "Laguna" ? "laguna" : "pantano") : modes[mode].icon); if (mode === "bosques") badge.style.backgroundColor = forestColors[key]; const content = node("span", ""); content.append(node("strong", "", topics[key].name)); const secondary = mode === "anp" ? topics[key].category : mode === "distritos" ? topics[key].metadata.find(item => item[0] === "Provincia")?.[1] : mode === "bosques" ? topics[key].micro : mode === "humedales" ? topics[key].waterType : "Seleccionar y ampliar"; content.append(node("small", "", secondary)); button.append(badge, content); button.addEventListener("click", event => select(key, event.currentTarget)); button.addEventListener("pointerenter", event => highlight(key, event)); button.addEventListener("pointerleave", () => highlight(null)); button.addEventListener("focus", () => highlight(key)); button.addEventListener("blur", () => highlight(null)); list.append(button); }); };
                 search.addEventListener("input", render); render();
             };
             const buildOptions = (query = "") => {
@@ -407,7 +513,11 @@ document.addEventListener("DOMContentLoaded", () => {
             };
             const activateMode = async mode => {
                 const input = inputForMode(mode); input.checked = true; enabledLayers.add(mode); const oldIndex = activationOrder.indexOf(mode); if (oldIndex >= 0) activationOrder.splice(oldIndex, 1); activationOrder.push(mode);
-                if (mode === "bosques") loadForest(); if (overlayFiles[mode]) await loadOverlay(mode); updateScenes(); updateFeatures(); updateLegend(); updateMapLabels(); setMode(mode);
+                if (mode === "bosques") loadForest();
+                if (overlayFiles[mode]) await loadOverlay(mode);
+                updateScenes(); updateFeatures(); updateLegend(); updateMapLabels();
+                const latest = activationOrder.filter(isEnabled).at(-1);
+                if (mode === latest && activeMode !== mode) setMode(mode);
             };
             allLayerInputs.forEach(input => input.addEventListener("change", async () => {
                 const mode = input.dataset.territorioCapa || input.dataset.territorioOverlayToggle;
@@ -415,20 +525,153 @@ document.addEventListener("DOMContentLoaded", () => {
                 else { enabledLayers.delete(mode); const index = activationOrder.indexOf(mode); if (index >= 0) activationOrder.splice(index, 1); if (selectedKey && topics[selectedKey]?.mode === mode) selectedKey = null; updateScenes(); if (activeMode === mode) { const next = [...activationOrder].reverse().find(isEnabled); if (next) setMode(next); else showIdle(); } else { updateFeatures(); updateLegend(); updateMapLabels(); } }
                 updateStatus();
             }));
-            resetButton.addEventListener("click", () => { allLayerInputs.forEach(input => input.checked = false); enabledLayers.clear(); activationOrder.splice(0); activeFilters.anp = "todos"; activeFilters.humedales = "todos"; helper.hidden = false; filterForest(null); svg.querySelectorAll("[data-territorio-overlay]").forEach(group => group.style.display = "none"); setView([0, 0, 600, 510]); showIdle(); updateScenes(); updateStatus(); });
+            if (searchHost) {
+                const form = node("form", "atlas-busqueda-form");
+                form.setAttribute("role", "search");
+                form.setAttribute("aria-label", "Búsqueda cartográfica");
+                const label = node("label", "atlas-busqueda-label", "Buscar en el Atlas regional");
+                const input = node("input", "territorio-busqueda-global");
+                input.type = "search";
+                input.placeholder = "Ej. Iberia, río Tambopata";
+                input.autocomplete = "off";
+                const button = node("button", "atlas-busqueda-enviar", "Buscar");
+                button.type = "submit";
+                const status = node("p", "atlas-busqueda-estado");
+                status.id = "atlas-busqueda-estado";
+                status.setAttribute("role", "status");
+                input.setAttribute("aria-describedby", status.id);
+                const list = node("ul", "atlas-busqueda-resultados");
+                const catalog = Object.keys(topics).sort((first, second) => topics[first].name.localeCompare(topics[second].name, "es"));
+                let pending = false;
+                const revealResult = async (key, trigger) => {
+                    if (pending) return;
+                    pending = true;
+                    const mode = topics[key].mode;
+                    try {
+                        if (!visibleKeys(mode).includes(key)) {
+                            activeFilters[mode] = "todos";
+                            if (activeMode === mode) buildOptions(options.querySelector(".territorio-busqueda")?.value);
+                        }
+                        if (!isEnabled(mode)) {
+                            status.textContent = "Cargando " + modes[mode].name.toLowerCase() + "…";
+                            await activateMode(mode);
+                        }
+                        if (!isEnabled(mode)) {
+                            status.textContent = "No se pudo cargar la capa. Selecciona el resultado para volver a intentar.";
+                            updateStatus();
+                            return;
+                        }
+                        if (mode === "bosques" && !forestReady) {
+                            status.textContent = "Cargando cobertura vegetal…";
+                            await loadForest();
+                        }
+                        status.textContent = mode === "bosques" && !forestReady ?
+                            "Ficha disponible. No se pudieron cargar sus geometrías." : topics[key].name + " localizado en el mapa.";
+                        select(key, trigger);
+                        updateStatus();
+                    } finally {
+                        pending = false;
+                    }
+                };
+                const render = () => {
+                    const query = normalizeName(input.value.trim());
+                    list.replaceChildren();
+                    list.hidden = !query;
+                    if (!query) {
+                        status.textContent = "";
+                        return;
+                    }
+                    const place = key => {
+                        const name = normalizeName(topics[key].name);
+                        if (name === query) return 0;
+                        return name.startsWith(query) ? 1 : 2;
+                    };
+                    const matches = catalog.filter(key => normalizeName(topics[key].name).includes(query));
+                    matches.sort((first, second) => place(first) - place(second));
+                    const limit = 8;
+                    status.textContent = matches.length ? (matches.length === 1 ? "1 resultado" : matches.length + " resultados") +
+                        (matches.length > limit ? ". Se muestran los primeros 8. Puedes precisar el nombre." : ".") : "No se encontraron coincidencias.";
+                    list.hidden = !matches.length;
+                    for (const key of matches.slice(0, limit)) {
+                        const topic = topics[key];
+                        const item = node("li");
+                        const hit = node("button", "atlas-busqueda-resultado");
+                        hit.type = "button";
+                        hit.append(node("strong", "", topic.name), node("small", "", modes[topic.mode].name));
+                        hit.dataset.atlasResultado = key;
+                        hit.addEventListener("click", event => revealResult(key, event.currentTarget));
+                        item.append(hit);
+                        list.append(item);
+                    }
+                };
+                input.addEventListener("input", render);
+                form.addEventListener("submit", event => {
+                    event.preventDefault();
+                    render();
+                    const hit = list.querySelector("button");
+                    if (list.children.length === 1) revealResult(hit.dataset.atlasResultado, input);
+                    else if (hit) hit.focus();
+                    else input.focus();
+                });
+                label.append(input);
+                const controls = node("div", "atlas-busqueda-controles");
+                controls.append(label, button);
+                form.append(controls, status, list);
+                searchHost.replaceChildren(form);
+                render();
+            }
+            territory.addEventListener("keydown", event => {
+                if (event.key !== "Escape" || event.defaultPrevented) return;
+                const panel = event.target.closest("details[data-atlas-panel]");
+                if (selectedKey && card.contains(event.target)) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    returnFromCard();
+                } else if (panel?.open) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    panel.open = false;
+                    panel.querySelector("summary").focus();
+                }
+            });
+            const layerMode = input => input.dataset.territorioCapa || input.dataset.territorioOverlayToggle;
+            const initialLayers = allLayerInputs.filter(input => input.defaultChecked).map(layerMode);
+            const clearLayers = () => {
+                allLayerInputs.forEach(input => input.checked = false);
+                enabledLayers.clear();
+                activationOrder.splice(0);
+                showIdle();
+                updateScenes();
+            };
+            resetButton.addEventListener("click", () => {
+                activeFilters.anp = "todos";
+                activeFilters.humedales = "todos";
+                tooltip.hidden = true;
+                helper.hidden = false;
+                filterForest(null);
+                setView([0, 0, 600, 510]);
+                clearLayers();
+                initialLayers.forEach(activateMode);
+            });
             features.forEach(bindFeature);
             territory.querySelectorAll("[data-territorio-zoom]").forEach(button => button.addEventListener("click", () => { tooltip.hidden = true; if (button.dataset.territorioZoom === "reset") { setView([0, 0, 600, 510]); return; } const width = Math.max(300, Math.min(600, view[2] * (button.dataset.territorioZoom === "in" ? .8 : 1.25))), height = width * 510 / 600; setView([Math.max(0, Math.min(600 - width, view[0] + (view[2] - width) / 2)), Math.max(0, Math.min(510 - height, view[1] + (view[3] - height) / 2)), width, height]); }));
-            returnView.addEventListener("click", () => { tooltip.hidden = true; setView([0, 0, 600, 510]); });
             let drag = null;
             svg.addEventListener("pointerdown", event => { if (view[2] >= 599 || event.button !== 0) return; drag = {id: event.pointerId, x: event.clientX, y: event.clientY, start: [...view], scale: svg.getScreenCTM().a, moving: false}; });
             svg.addEventListener("pointermove", event => { if (!drag || drag.id !== event.pointerId) return; const dx = event.clientX - drag.x, dy = event.clientY - drag.y; if (!drag.moving && Math.hypot(dx, dy) < 5) return; drag.moving = true; svg.setPointerCapture(event.pointerId); lastDragAt = performance.now(); tooltip.hidden = true; setView([Math.max(0, Math.min(600 - drag.start[2], drag.start[0] - dx / drag.scale)), Math.max(0, Math.min(510 - drag.start[3], drag.start[1] - dy / drag.scale)), drag.start[2], drag.start[3]], false); });
             const finishDrag = event => { if (drag?.moving) { lastDragAt = performance.now(); if (svg.hasPointerCapture(event.pointerId)) svg.releasePointerCapture(event.pointerId); } drag = null; }; svg.addEventListener("pointerup", finishDrag); svg.addEventListener("pointercancel", finishDrag);
             svg.addEventListener("keydown", event => { if (view[2] >= 599 || !["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key)) return; event.preventDefault(); const dx = event.key === "ArrowRight" ? 25 : event.key === "ArrowLeft" ? -25 : 0, dy = event.key === "ArrowDown" ? 25 : event.key === "ArrowUp" ? -25 : 0; setView([Math.max(0, Math.min(600 - view[2], view[0] + dx)), Math.max(0, Math.min(510 - view[3], view[1] + dy)), view[2], view[3]], false); });
-            window.addEventListener("resize", () => { updateMapLabels(); updateScale(); }); reducedMotion.addEventListener("change", () => { if (reducedMotion.matches) { cancelAnimationFrame(zoomFrame); svg.setAttribute("viewBox", view.join(" ")); } });
-            exploreTopic = async key => { if (!topics[key]) return; await activateMode(topics[key].mode); select(key); territory.scrollIntoView({behavior: reducedMotion.matches ? "instant" : "smooth", block: "start"}); if (origin) { returnOrigin.hidden = false; returnOrigin.focus({preventScroll: true}); } else card.querySelector(".selva-territorio-ficha-volver")?.focus({preventScroll: true}); };
-            const preselected = allLayerInputs.filter(input => input.checked).map(input => input.dataset.territorioCapa || input.dataset.territorioOverlayToggle);
-            allLayerInputs.forEach(input => input.checked = false); enabledLayers.clear(); activationOrder.splice(0); showIdle(); updateScenes(); updateFeatures(); updateLegend(); updateScale(); updateStatus();
-            preselected.reduce((promise, mode) => promise.then(() => activateMode(mode)), Promise.resolve()).then(() => { if (requestedMode && isEnabled(requestedMode)) setMode(requestedMode); });
+            const updateViewport = () => { updateMapLabels(); updateScale(); };
+            if ("ResizeObserver" in window) new ResizeObserver(updateViewport).observe(canvas);
+            else window.addEventListener("resize", updateViewport);
+            reducedMotion.addEventListener("change", () => { if (reducedMotion.matches) { cancelAnimationFrame(zoomFrame); svg.setAttribute("viewBox", view.join(" ")); } });
+            exploreTopic = async key => { if (!topics[key]) return; await activateMode(topics[key].mode); if (!isEnabled(topics[key].mode)) return; select(key); territory.scrollIntoView({behavior: reducedMotion.matches ? "instant" : "smooth", block: "start"}); if (origin) { returnOrigin.hidden = false; returnOrigin.focus({preventScroll: true}); } else card.querySelector(".selva-territorio-ficha-volver")?.focus({preventScroll: true}); };
+            const preselected = allLayerInputs.filter(input => input.checked).map(layerMode);
+            // Conserva como foco la última capa que el usuario pidió antes de cargar.
+            const startupOrder = preselected.filter(mode => mode !== requestedMode);
+            if (preselected.includes(requestedMode)) startupOrder.push(requestedMode);
+            clearLayers();
+            updateScale();
+            startupOrder.forEach(activateMode);
         };
 
 

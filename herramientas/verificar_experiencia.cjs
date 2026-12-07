@@ -255,9 +255,15 @@ const verifyExperience = async browser => {
   await toggle.click();
   assert.equal(await toggle.getAttribute('aria-pressed'), 'false', 'El usuario debe poder volver al scroll de página');
 
+  const layerPanel = mobilePage.locator('[data-atlas-panel=capas]');
+  assert.equal(await layerPanel.evaluate(element => element.open), false, 'Las capas deben empezar plegadas en móvil');
+  await layerPanel.locator('summary').tap();
   const layers = mobilePage.locator('.territorio-capas-opciones');
   const layerBox = await layers.boundingBox();
   assert(layerBox && layerBox.height < 320, 'Las capas móviles ocupan demasiado alto');
+  assert.equal(await layers.locator('input:visible').count(), 6, 'Las seis casillas deben estar disponibles');
+  assert(await layers.evaluate(element => element.scrollHeight <= element.clientHeight + 2),
+    'La última capa debe quedar accesible sin desplazamiento interno');
 
   await mobile.close();
 };

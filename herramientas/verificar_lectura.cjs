@@ -118,6 +118,8 @@ async function position(page, trigger, dialog, close) {
       const photo=page.locator(`#fauna-` + key + ` .fauna-foto`);
       assert.equal(await photo.locator('img').count(),1);
       assert.equal(await photo.locator('img').getAttribute('src'),group.photo);
+      assert((await photo.locator('figcaption').textContent()).includes(group.species[0][0]));
+      assert.equal(await records.first().getAttribute('data-fauna-foto-individual'), '');
       assert((await photo.locator('figcaption').textContent()).includes(group.photoPlace));
       assert((await photo.locator('figcaption').textContent()).includes(group.author));
       assert.equal(await photo.getByRole('link', { name: group.license, exact: true }).getAttribute('href'),group.licenseUrl);
@@ -128,9 +130,23 @@ async function position(page, trigger, dialog, close) {
       const before=await page.evaluate(() => scrollY);
       await trigger.press('Enter');
       assert(await record.locator('.fauna-detalle').isVisible());
+      assert(await record.locator('.fauna-nota-foto').isVisible());
+      assert(!await photo.isVisible(), 'No mostrar la foto de otra especie dentro del grupo: ' + key);
+      assert(await record.evaluate(node => {
+        const group = node.closest('.fauna-grupo').getBoundingClientRect();
+        const text = node.closest('.fauna-grupo-texto').getBoundingClientRect();
+        return Math.abs(group.width - text.width) < 2;
+      }), 'El registro sin foto debe ocupar todo el ancho del grupo: ' + key);
       await trigger.press('Enter');
+      assert(await photo.isVisible(), 'Recuperar la imagen representativa al cerrar la ficha: ' + key);
       assert(Math.abs(await page.evaluate(() => scrollY)-before)<2, `${width}px ${key}: se pierde la posición al cerrar la ficha`);
       assert(await trigger.evaluate(node => node === document.activeElement));
+      await trigger.press('Enter');
+      const photographed = records.first().locator('summary');
+      await photographed.press('Enter');
+      assert.equal(await record.getAttribute('open'), null);
+      assert(await photo.isVisible(), 'La selección de la especie fotografiada debe recuperar su imagen: ' + key);
+      await photographed.press('Enter');
     }
     await page.goto(new URL('flora.html',base).href,{waitUntil:'domcontentloaded'});
     await position(page,page.locator('.flora-cita a:visible').first(),'#eco-context-viewer','.eco-overlay-close');

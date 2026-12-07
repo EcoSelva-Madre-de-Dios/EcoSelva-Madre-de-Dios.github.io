@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'ecoselva-v2-naturaleza-1';
+const CACHE_VERSION = 'ecoselva-v2-atlas-1';
 const CORE = [
   '/',
   '/index.html',

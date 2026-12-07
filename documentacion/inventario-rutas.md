@@ -8,7 +8,7 @@ Versión de referencia de producción `c0ad648`, con los destinos de la integrac
 | --- | --- |
 | `/` | Inicio editorial, recorridos regionales, atlas, aula, conservación y ciencia |
 | `/region.html` | Nuestra región, localizador, provincias, fuentes y accesos a las lecturas geográficas, históricas y culturales |
-| `/territorio.html` | Atlas, lecturas territoriales y práctica |
+| `/territorio.html` | Atlas regional, guía cartográfica, metadatos, lecturas y práctica |
 | `/naturaleza.html` | Entrada temática a plantas, animales, ecosistemas, fichas y prácticas |
 | `/flora.html` | Flora, usos forestales y recorridos |
 | `/fauna.html` | Cuatro grupos de fauna y doce ejemplos documentados |
@@ -21,7 +21,7 @@ Versión de referencia de producción `c0ad648`, con los destinos de la integrac
 
 `/index.html` sirve el mismo Inicio que `/`. Conservar `/#ambiente`, `/#programas`, `/#biblioteca` y `/#explora-madre-de-dios`. Los fragmentos `#conoce-fuentes-ubicacion` y `#conoce-fuentes-provincias` conservan el acceso a la metodología de ubicación y provincias desde Nuestra región. Los enlaces parametrizados de fauna conservan sus parámetros al migrar a `/fauna.html`, con o sin fragmento en la URL original. La ficha de Castaña enlaza `/datos/fichas/castana-indicadores.csv` y `/datos/fichas/castana.json`.
 
-## Matriz de migración · Fases 01 a 05
+## Matriz de migración · Fases 01 a 06
 
 **Vigente** identifica una pieza existente. **Reorganizar** identifica un trabajo editorial posterior que parte de esa pieza. **Futuro** identifica una necesidad sin destino nuevo publicado en esta fase. Las letras corresponden a las [familias de plantillas](plantillas-editoriales-v2.md).
 
@@ -241,3 +241,22 @@ Las diez rutas anteriores, los 86 puentes originales de Inicio, los nueve de Ter
 | `/?fauna=mamiferos&especie=Jaguar#biodiversidad` y consultas equivalentes sin fragmento | `/fauna.html`, con los mismos parámetros para grupo y especie |
 
 Flora conserva los destinos de sus seis especies dentro de las dos agrupaciones. Los enlaces directos añadidos son `#flora-especie-shihuahuaco`, `#flora-especie-cedro`, `#flora-especie-capirona`, `#flora-especie-castana`, `#flora-especie-aguaje` y `#flora-especie-huasai`. Los recorridos y sus etapas permanecen en `/flora.html#flora-recorrido`. [Rediseño de Flora y Fauna](redisenio-flora-fauna-v2.md)
+
+## Accesos del Atlas · Fase 06
+
+El menú conserva **Atlas** y la ruta canónica `/territorio.html`. El buscador global conecta el mapa regional con sus lecturas. La [guía del Atlas](atlas-interactivo-v2.md) documenta las seis capas y sus límites de interpretación.
+
+| Ruta y fragmento | Destino |
+| --- | --- |
+| `/#explora-madre-de-dios` | Vista estática y acceso al Atlas desde Inicio. |
+| `/territorio.html#explora-madre-de-dios` | Entrada histórica del visor regional. |
+| `/territorio.html#atlas-mapa` | Mapa regional, búsqueda cartográfica, leyenda y consulta de elementos. |
+| `/territorio.html#atlas-guia` | Guía de observación, interpretación y contraste de evidencia. |
+| `/territorio.html#atlas-metadatos` | Procedencia, fechas, escalas, CRS, unidades y límites de las seis capas. |
+| `/territorio.html#atlas-lecturas` | Acceso a los capítulos territoriales y a la práctica «Practica cómo leer un paisaje». |
+| `/territorio.html#territorio-panel` | Panel histórico de información de los elementos. |
+| `/region.html#conoce-distrito-…` | Destino directo de cada distrito en la sección provincial. |
+| `/areas-protegidas.html#explorar` | Visor de conservación y enlace de regreso al Atlas regional. |
+| `/areas-protegidas.html#ficha-…` | Fichas de las seis áreas nacionales del visor de conservación. |
+
+Los fragmentos de las lecturas previas y `#territorio-actividades` conservan su destino. Las selecciones administrativas apuntan a las fichas de [Nuestra región](../region.html#conoce-provincias) y las de conservación a sus fichas en [Áreas protegidas](../areas-protegidas.html#explorar). Los accesos entre visores mantienen el contexto de las fuentes.

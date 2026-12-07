@@ -58,3 +58,17 @@ La cabecera compartida conserva los 25 destinos y dirige Ubicación y provincias
 Flora conserva su modelo, su generación y los alcances de los dos recuentos forestales. Fauna utiliza los cuatro grupos y doce ejemplos documentados, con lectura HTML y enlaces directos. El material de CEPLAN mantiene los valores y la fecha documental, junto con las limitaciones conocidas de su alcance, periodo y método. [Rediseño de Flora y Fauna](redisenio-flora-fauna-v2.md)
 
 La ficha de castaña conserva niveles, indicadores, referencias, glosario, fórmula de cita y descargas. Su plantilla sirve de base para futuras fichas con evidencia suficiente, con campos ajustables al tipo de especie. [Plantilla de ficha](plantilla-ficha-ecoselva.md)
+
+## Fase 05 · Punto de restauración aceptado
+
+La revisión visual de las fases 04 y 05 sirvió de base para la Fase 06. El cierre de Naturaleza, Flora, Fauna y Castaña queda en `0958e22d6ff4fdf902d352e35db4dd3f342cc585`, en la rama local `integracion/ecoselva-v2`.
+
+## Fase 06 · Atlas regional y visor de conservación
+
+`territorio.html` se mantiene como ruta canónica del Atlas. El mapa, la guía, los metadatos y el sumario de lecturas tienen fragmentos propios. Los enlaces heredados y el acceso estático desde Inicio siguen disponibles. Este diseño conserva el visor SVG, sus registros y la carga según la intención de consulta. [Inventario de rutas](inventario-rutas.md) · [Atlas interactivo](atlas-interactivo-v2.md)
+
+`areas-protegidas.html#explorar` conserva un visor específico de seis áreas nacionales. Su leyenda, filtros por categoría, vínculos a fichas y referencias describen los datos de conservación. Los dos visores ofrecen navegación contextual y cada uno conserva su alcance, su metodología y sus fuentes. La revisión integral de Ambiente y Conservación queda en la Fase 07. [Inventario cartográfico](inventario-cartografico.md)
+
+La práctica de lectura de paisajes mantiene su destino. El Atlas guía la comparación de capas desde la observación hasta la interpretación y la evidencia que permitiría respaldarla. Una coincidencia espacial por sí sola deja abierta la explicación. Las actividades que requieran más desarrollo pedagógico corresponden a la Fase 09. [Hoja de ruta](hoja-de-ruta-v2.md)
+
+Las correcciones de la revisión visual se concentran en la lectura del localizador, el acceso a provincias y distritos y la correspondencia de la fotografía con la ficha consultada en Fauna. La ficha de fauna indica cuando falta una foto individual.
