@@ -30,6 +30,7 @@
         ['Naturaleza', '/naturaleza.html', 'Biodiversidad y ecosistemas de Madre de Dios', 'flora fauna bosques ríos humedales'],
         ['Fauna de Madre de Dios', '/fauna.html', 'Cuatro grupos y doce fichas de animales amazónicos', 'mamíferos aves reptiles anfibios biodiversidad'],
         ['Ambiente', '/ambiente.html', 'Cambios, evidencia y conservación', 'monitoreo presiones'],
+        ['Conservación y manejo sostenible', '/ambiente.html#respuestas', 'Respuestas, restauración y manejo del bosque', 'reforestación participación castaña'],
         ['Investigaciones', '/#investigaciones', 'Ciencia y datos en EcoSelva', 'estudios investigación'],
         ['Fuentes y metodología', '/fuentes-metodologia.html', 'Selección y revisión de las fuentes', 'datos referencias criterios'],
         ['Sobre EcoSelva', '/#quienes-somos', 'Propósito, misión y visión', 'iniciativa educación ambiental'],

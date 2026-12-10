@@ -13,15 +13,15 @@ Versión de referencia de producción `c0ad648`, con los destinos de la integrac
 | `/flora.html` | Flora, usos forestales y recorridos |
 | `/fauna.html` | Cuatro grupos de fauna y doce ejemplos documentados |
 | `/historia.html` | Historia regional |
-| `/ambiente.html` | Presiones, monitoreo y conservación |
-| `/areas-protegidas.html` | Visor de conservación y fichas |
+| `/ambiente.html` | Entrada temática de Ambiente y conservación, presiones, monitoreo, respuestas, manejo y actividades |
+| `/areas-protegidas.html` | Lecturas sobre conservación, seis fichas nacionales y visor temático |
 | `/biblioteca.html` | Catálogo y fuentes originales |
 | `/fuentes-metodologia.html` | Evidencia editorial y cartográfica |
 | `/fichas/castana.html` | Ficha, indicadores y fuentes de la castaña |
 
 `/index.html` sirve el mismo Inicio que `/`. Conservar `/#ambiente`, `/#programas`, `/#biblioteca` y `/#explora-madre-de-dios`. Los fragmentos `#conoce-fuentes-ubicacion` y `#conoce-fuentes-provincias` conservan el acceso a la metodología de ubicación y provincias desde Nuestra región. Los enlaces parametrizados de fauna conservan sus parámetros al migrar a `/fauna.html`, con o sin fragmento en la URL original. La ficha de Castaña enlaza `/datos/fichas/castana-indicadores.csv` y `/datos/fichas/castana.json`.
 
-## Matriz de migración · Fases 01 a 06
+## Matriz de migración · Fases 01 a 07
 
 **Vigente** identifica una pieza existente. **Reorganizar** identifica un trabajo editorial posterior que parte de esa pieza. **Futuro** identifica una necesidad sin destino nuevo publicado en esta fase. Las letras corresponden a las [familias de plantillas](plantillas-editoriales-v2.md).
 
@@ -260,3 +260,20 @@ El menú conserva **Atlas** y la ruta canónica `/territorio.html`. El buscador 
 | `/areas-protegidas.html#ficha-…` | Fichas de las seis áreas nacionales del visor de conservación. |
 
 Los fragmentos de las lecturas previas y `#territorio-actividades` conservan su destino. Las selecciones administrativas apuntan a las fichas de [Nuestra región](../region.html#conoce-provincias) y las de conservación a sus fichas en [Áreas protegidas](../areas-protegidas.html#explorar). Los accesos entre visores mantienen el contexto de las fuentes.
+
+## Accesos de Ambiente y conservación · Fase 07
+
+Inicio conserva `/#ambiente` como entrada con tres destinos: [Ambiente](../ambiente.html), [Áreas protegidas](../areas-protegidas.html) y [Manejo del bosque](../flora.html#flora-manejo). Los contenidos antes resumidos en cuatro tarjetas se consultan en sus lecturas originales, con accesos desde Territorio y el buscador.
+
+| Acceso | Destino |
+| --- | --- |
+| Transformaciones del bosque | [Ambiente · Bosques](../ambiente.html#bosques) |
+| Agua y contaminación | [Ambiente · Agua](../ambiente.html#agua) |
+| Observación, datos geográficos y satélites | [Ambiente · Monitoreo](../ambiente.html#monitoreo) |
+| Conservación y gestión | [Ambiente · Respuestas](../ambiente.html#respuestas) |
+| `/ambiente.html#areas-protegidas` | Contexto ambiental y acceso a las lecturas, fichas y visor de Áreas protegidas. |
+| `/ambiente.html#manejo-sostenible` | Diferencias entre respuestas y acceso a la lectura de manejo forestal en Flora. |
+| `/ambiente.html#actividades-ambiente` | Actividades y lecturas relacionadas sobre evidencia ambiental. |
+| `/areas-protegidas.html#fichas-anp` | Índice y lectura de las seis fichas de áreas de administración nacional. |
+
+Los capítulos históricos de Ambiente, las referencias individuales y los fragmentos de cada ficha conservan sus destinos. El visor `/areas-protegidas.html#explorar` mantiene sus vínculos con fichas, filtros, fuentes y Atlas regional. [Ambiente y conservación](ambiente-conservacion-v2.md)

@@ -1,6 +1,6 @@
 # Arquitectura de información de EcoSelva 2.0
 
-Arquitectura aprobada en la Fase 01 y actualizada con Nuestra región en la Fase 04 y Naturaleza en la Fase 05. El propósito, los públicos y los principios permanentes se recogen en la [visión oficial](vision-ecoselva-v2.md).
+La arquitectura aprobada en la Fase 01 incorpora Nuestra región, Naturaleza, el Atlas regional y la entrada de Ambiente y conservación. El propósito, los públicos y los principios permanentes se recogen en la [visión oficial](vision-ecoselva-v2.md).
 
 ## Mapa del sitio
 
@@ -25,9 +25,12 @@ flowchart TD
     AT --> AR["Visor regional · /territorio.html"]
     AT -. "visor temático" .-> AN["Áreas protegidas · /areas-protegidas.html"]
     AT -. "cartografía y fuentes" .-> FM["Fuentes y metodología · /fuentes-metodologia.html"]
-    CO --> AM["Ambiente, presiones y respuestas · /ambiente.html"]
+    CO --> AM["Ambiente, presiones, evidencia y respuestas · /ambiente.html"]
     CO --> AN
-    CO -. "manejo" .-> FL
+    CO -. "manejo forestal" .-> FL
+    AM -. "fichas y visor" .-> AN
+    AM -. "lectura de manejo" .-> FL
+    AM -. "evidencia y métodos" .-> FM
     CI --> IE["Investigaciones · /#investigaciones"]
     CI --> BB["Biblioteca · /biblioteca.html"]
     CI --> FM
@@ -52,7 +55,7 @@ El [inventario de rutas](inventario-rutas.md) detalla las doce canónicas de la 
 | Nuestra región | Presentación regional, localizador, provincias y distritos, entradas de geografía, Historia y pueblos y cultura. | Enlazar las lecturas completas de clima, cuencas y personas en Territorio, y la cronología y los capítulos en Historia. | Fichas territoriales autónomas cuando haya contenido y trazabilidad suficientes. |
 | Naturaleza | Entrada temática, Flora, Fauna, ficha de Castaña y enlaces a bosques, ríos y humedales. | Relacionar ambientes, especies, recursos forestales y evidencia. Mantener el contexto de registros de Flora y recuentos citados en Fauna. | Fichas verificadas de otras especies y más recorridos sobre ecosistemas. |
 | Atlas interactivo | Visor regional de seis capas, visor de Áreas protegidas, explicaciones cartográficas. | Orientar por tarea y enlazar cada capa con su lectura y su fuente. | Nuevas capas solo tras revisión de geometría, método, procedencia y alcance. |
-| Ambiente y conservación | Presiones ambientales, monitoreo, respuestas, áreas protegidas y manejo forestal en Flora. | Diferenciar observaciones, investigaciones y medidas de gestión. | Material documentado sobre restauración y seguimiento con ámbito y fechas. |
+| Ambiente y conservación | Entrada temática con presiones, métodos, respuestas y actividades. Áreas protegidas amplía el contexto de gestión con seis fichas nacionales y su visor. | Conectar los procesos con su evidencia y sus límites. El detalle de manejo forestal abre en Flora. | Material documentado sobre restauración y seguimiento con ámbito y fechas. |
 | Ciencia y conocimiento | Investigaciones, Biblioteca con 78 referencias, métodos de observación y metodología. | Hacer visibles los tipos ya registrados y relacionar artículo, informe, mapa, dato y recurso educativo. Los datos de Castaña tienen acceso propio. | Nuevas síntesis y catálogos cuando existan criterios de clasificación aprobados. |
 | Aprende · Aula EcoSelva | Práctica de Territorio, recorridos de Flora, preguntas de Historia, lectura del Atlas y glosario de Castaña. | Agrupar por objetivo de aprendizaje y hacer visibles las fuentes, respuestas y alternativas HTML. | Guías docentes, infografías revisadas y glosario ambiental más amplio. |
 | Sobre EcoSelva | Propósito, misión, visión, colaboración, contacto, metodología y créditos en contexto. | Reunir principios y responsabilidad editorial con acceso secundario. | Página institucional propia cuando la información justifique una lectura autónoma. |
@@ -72,7 +75,7 @@ La Biblioteca conserva la clasificación y los registros vigentes. El campo de t
 
 El logotipo abre Inicio. Sobre EcoSelva tiene acceso secundario en la cabecera y el pie. El buscador permanece junto al menú. En móvil, el botón Menú descubre la misma lista. Los desplegables nativos admiten teclado y los destinos se conservan con JavaScript desactivado.
 
-- **Migas de pan.** Orientan en páginas interiores a partir de un padre con contenido real. Historia vuelve a Nuestra región, Flora y Fauna a Naturaleza y la ficha de Castaña a Flora. Territorio identifica su función de Atlas. Los capítulos mantienen su identificación en la URL.
+- **Migas de pan.** Orientan en páginas interiores a partir de un padre con contenido real. Historia vuelve a Nuestra región, Flora y Fauna a Naturaleza y la ficha de Castaña a Flora. Territorio identifica su función de Atlas y Áreas protegidas remite a Ambiente como categoría principal. Los capítulos mantienen su identificación en la URL.
 - **Índice interno.** En lecturas largas, empieza por temas comprensibles y enlaza encabezados estables. El índice de Territorio da paso a la práctica y la ficha de Castaña conserva sus tres niveles de lectura.
 - **Siguiente lectura y regreso.** Ofrece una acción principal con un destino explícito. También da un camino para regresar a la categoría, sin depender del botón Atrás ni de resultados de búsqueda antiguos.
 - **Referencias.** Ubica la cita junto a la afirmación, ofrece el contexto de uso y conserva el original y el enlace profundo. En capas y tablas, destaca fecha, ámbito, método y límites.
@@ -84,7 +87,9 @@ El logotipo abre Inicio. Sobre EcoSelva tiene acceso secundario en la cabecera y
 | Nivel | Qué permite hacer | Aplicación con contenido actual |
 | --- | --- | --- |
 | Descubre | Orientarse y reconocer un asunto mediante lenguaje cotidiano, imágenes acreditadas y una pregunta concreta. | Localizador de Madre de Dios, especies y hábitats en Naturaleza y lo esencial de Castaña. |
-| Comprende | Explicar un proceso, comparar ambientes o poner a prueba una interpretación. | Recorridos de Flora, lectura del Atlas, práctica de paisaje y capítulos de Historia. |
-| Profundiza | Examinar datos, método, limitaciones y referencias originales. | Biblioteca, metadatos de mapas e indicadores y descargas de Castaña. |
+| Comprende | Explicar un proceso, comparar ambientes o poner a prueba una interpretación. | Recorridos de Flora, lectura del Atlas, práctica de paisaje, métodos ambientales y capítulos de Historia. |
+| Profundiza | Examinar datos, método, limitaciones y referencias originales. | Biblioteca, fichas de áreas protegidas, metadatos de mapas e indicadores y descargas de Castaña. |
 
 La profundidad funciona como criterio editorial flexible. La ficha de Castaña usa tramos explícitos; la Biblioteca sirve directamente a la consulta de evidencia; un mapa combina orientación, lectura y metadatos. Los [recorridos de usuario](recorridos-usuario-v2.md) y las [familias de plantillas](plantillas-editoriales-v2.md) desarrollan esos usos.
+
+El [informe de Ambiente y conservación](ambiente-conservacion-v2.md) reúne el rediseño de ambas rutas. La lectura de Ambiente distingue qué se observó, qué preguntas admite la evidencia y qué respuesta se documenta. Áreas protegidas distingue la categoría, la superficie total y la porción en Madre de Dios cuando existe un registro. Las seis fichas corresponden a la selección nacional documentada en el visor.

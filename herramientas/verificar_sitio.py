@@ -687,6 +687,14 @@ def verify():
         verify_conoce()
         verify_historia()
         verify_conservacion()
+        ambiente = pages['ambiente.html']
+        evidence = {'presiones', 'bosques', 'agua', 'incendios', 'mineria', 'monitoreo', 'respuestas', 'fuentes',
+                    'areas-protegidas', 'manejo-sostenible', 'actividades-ambiente'}
+        if not evidence.issubset(ambiente.ids):
+            raise ValueError('Ambiente: faltan lecturas, presiones o accesos a las evidencias.')
+        if not {'areas-protegidas.html', 'ambiente.html', 'flora.html#flora-manejo'}.issubset(pages['index.html'].anchors):
+            raise ValueError('Conservación: faltan los tres destinos de Inicio.')
+
         verify_biblioteca()
         verify_territorio_educativo()
         atlas = pages['territorio.html']

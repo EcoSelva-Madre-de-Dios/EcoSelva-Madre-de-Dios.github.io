@@ -89,6 +89,10 @@ const assertBusqueda = async (page, searchTrigger) => {
   const ambiente = dialog.locator('a[role="option"][href$="/ambiente.html"]');
   await ambiente.first().waitFor();
   assert.equal(await ambiente.first().getAttribute('href'), new URL('ambiente.html', base).href);
+  await input.fill('manejo sostenible');
+  const gestion = dialog.locator('a[role="option"][href$="/ambiente.html#respuestas"]');
+  await gestion.waitFor();
+  assert.equal(await gestion.getAttribute('href'), new URL('ambiente.html#respuestas', base).href);
 
   await input.fill('rios de madre de dios');
   await dialog.getByRole('option', { name: /Ríos de Madre de Dios/ }).first().waitFor();

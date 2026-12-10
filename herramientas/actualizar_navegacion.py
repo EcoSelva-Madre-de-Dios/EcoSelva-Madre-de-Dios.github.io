@@ -33,8 +33,8 @@ SECTIONS = (
         ('fuentes-metodologia.html#metodologia-cartografica', 'Fuentes de los mapas', 'Procedencia, escalas y límites de interpretación.', 'datos'),
     )),
     ('conservacion', 'Conservación', (
-        ('ambiente.html', 'Ambiente de Madre de Dios', 'Cambios en el bosque y el agua, minería e incendios.', 'conservacion'),
-        ('areas-protegidas.html', 'Áreas protegidas', 'Espacios, categorías y formas de gestión.', 'conservacion'),
+        ('ambiente.html', 'Ambiente de Madre de Dios', 'Presiones, evidencia científica y respuestas de conservación.', 'conservacion'),
+        ('areas-protegidas.html', 'Áreas protegidas', 'Seis fichas nacionales, formas de gestión y visor.', 'conservacion'),
         ('flora.html#flora-manejo', 'Manejo del bosque', 'Regeneración y aprovechamiento de recursos.', 'bosques'),
     )),
     ('ciencia', 'Ciencia', (

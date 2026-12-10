@@ -10,8 +10,8 @@
 | 03 | Rediseño de la página de inicio | Aceptada; punto local `838b4b4` |
 | 04 | Nuestra región | Cerrada en integración local, punto `61377bb` |
 | 05 | Naturaleza y biodiversidad | Cerrada tras la revisión visual, punto local `0958e22` |
-| 06 | Atlas interactivo y educación cartográfica | Implementación local para revisión |
-| 07 | Ambiente y conservación | Pendiente |
+| 06 | Atlas interactivo y educación cartográfica | Cerrada tras revisión visual, punto local `161c8d2` |
+| 07 | Ambiente y conservación | Implementación local para revisión |
 | 08 | Ciencia y conocimiento | Pendiente |
 | 09 | Aula EcoSelva | Pendiente |
 | 10 | Optimización y publicación | Pendiente |
@@ -68,3 +68,11 @@ Las fases de diseño empiezan tras la revisión de la integración local. La aut
 - Guía breve conectada a la práctica de paisajes, con alcance científico explícito y alternativas estáticas.
 - Huellas de conservación de los siete GeoJSON y datos originales, pruebas de los flujos cartográficos y comprobación de actualización offline desde la Fase 05.
 - Artefacto, capturas de revisión e informe local. El rediseño editorial de Ambiente y Conservación queda para la Fase 07. Las actividades docentes de alcance amplio quedan para la Fase 09. [Atlas interactivo](atlas-interactivo-v2.md)
+
+## Criterios de salida de la fase 07
+
+- Cierre del Atlas en `161c8d2c1ce68d2654fb34c21a745b39ec769621`. La base local `74448b8fa06e` incorpora los ajustes de capas, leyenda y espacio de lectura de Fauna.
+- Ambiente presenta las presiones, métodos y respuestas documentadas, con apartados para áreas protegidas, manejo y actividades. Cada lectura conserva sus referencias y distingue la evidencia disponible y sus límites.
+- Áreas protegidas presenta seis fichas nacionales con su ámbito y sus fuentes, además del visor con filtros. Se conservan los criterios de protección de información sensible.
+- Inicio enlaza a las lecturas completas en Ambiente, Áreas protegidas y Flora. Los identificadores históricos, las doce rutas, la bibliografía y las fuentes cartográficas siguen accesibles.
+- La entrega local reúne el artefacto, las verificaciones, las huellas, el informe y el ZIP con capturas de revisión. [Ambiente y conservación](ambiente-conservacion-v2.md)

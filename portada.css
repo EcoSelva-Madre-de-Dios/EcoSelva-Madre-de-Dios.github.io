@@ -358,3 +358,9 @@ html:has(:is(.eco-region-bridge,.eco-naturaleza-bridge):target) { scroll-behavio
   .eco-portada .portada-boton { border: 1px solid ButtonText; }
   .eco-portada :is(a,button,summary):focus-visible { outline-color: Highlight; }
 }
+
+.eco-portada .portada-conservacion-entrada p {
+  max-width: 54ch;
+  margin-block: .7rem 0;
+  color: var(--eco-secundario);
+}

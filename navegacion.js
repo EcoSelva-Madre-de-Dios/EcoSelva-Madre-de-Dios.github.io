@@ -3,8 +3,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const header = document.querySelector('.menu.container');
     const nav = header?.querySelector('.navbar');
     const toggle = header?.querySelector('.selva-menu-toggle');
-    const control = header?.querySelector('.selva-menu-control');
-    if (!nav || !toggle || !control) return;
+    const fallback = header?.querySelector('label.selva-menu-control');
+    if (!nav || !toggle || !fallback) return;
+
+    const control = document.createElement('button');
+    control.type = 'button';
+    control.className = fallback.className;
+    control.append(...fallback.childNodes);
+    fallback.replaceWith(control);
 
     const dropdowns = [...nav.querySelectorAll('details')];
     const sections = dropdowns.map(dropdown => dropdown.querySelector('summary'));
@@ -56,20 +62,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
     header.classList.add('eco-nav-ready');
     toggle.hidden = true;
-    control.tabIndex = 0;
-    control.setAttribute('role', 'button');
     control.setAttribute('aria-label', 'Menú principal');
     control.setAttribute('aria-controls', nav.id);
-    control.addEventListener('click', () => control.focus({ preventScroll: true }));
+    control.addEventListener('click', () => {
+        toggle.checked = !toggle.checked;
+        toggle.dispatchEvent(new Event('change', { bubbles: true }));
+        control.focus({ preventScroll: true });
+    });
     toggle.addEventListener('change', () => {
         syncControl();
         if (!toggle.checked) closeDropdowns();
-    });
-    control.addEventListener('keydown', event => {
-        if (event.key !== 'Enter' && event.key !== ' ') return;
-        event.preventDefault();
-        toggle.checked = !toggle.checked;
-        toggle.dispatchEvent(new Event('change'));
     });
     dropdowns.forEach(dropdown => {
         dropdown.querySelector('summary').addEventListener('click', () => {

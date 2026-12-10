@@ -99,3 +99,371 @@
   #explorar .anp-mapa { aspect-ratio: 5 / 4; }
   #explorar .anp-selector > span { min-width: 0; overflow-wrap: anywhere; }
 }
+
+/* Lectura editorial de conservación. El visor conserva sus controles y símbolos. */
+.eco-site.anp-page {
+  --anp-bosque: var(--eco-bosque);
+  --anp-texto: var(--eco-tinta);
+  --anp-suave: var(--eco-secundario);
+  --anp-papel: var(--eco-papel);
+  --anp-linea: var(--eco-borde);
+  --anp-agua: var(--eco-enlace);
+  --anp-tierra: var(--earth-text);
+  background-color: var(--eco-papel);
+}
+.eco-site.anp-page #contenido :is(h1, h2, h3),
+.eco-site.anp-page .anp-dialogo :is(h2, h3) {
+  color: var(--eco-bosque);
+  font-family: var(--font-editorial);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -.015em;
+}
+.eco-site.anp-page #contenido :is(h1, h2, h3, h4, a, p, li, dd, dt, summary) {
+  overflow-wrap: anywhere;
+}
+.eco-site.anp-page #contenido a:not(.anp-boton):not(.anp-selector),
+.eco-site.anp-page .anp-dialogo a:not(.anp-boton) {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.eco-site.anp-page #contenido :is(a, button, summary):focus-visible,
+.eco-site.anp-page .anp-dialogo :is(a, button, summary):focus-visible {
+  outline: 3px solid var(--eco-foco);
+  outline-offset: 3px;
+}
+.eco-site.anp-page #contenido .anp-hero {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+  gap: clamp(1.25rem, 4vw, 4rem);
+  align-items: center;
+  padding-block: clamp(1.25rem, 4vw, 3.75rem) clamp(1.5rem, 4vw, 3.75rem);
+  background: none !important;
+}
+.eco-site.anp-page #contenido .anp-hero::before,
+.eco-site.anp-page #contenido .anp-hero::after {
+  display: none;
+}
+.eco-site.anp-page #contenido .anp-hero h1 {
+  max-width: 19ch;
+  margin: 0 0 .8rem;
+  font-size: clamp(2.15rem, 1.55rem + 3vw, 4.35rem);
+  text-wrap: balance;
+}
+.eco-site.anp-page #contenido .anp-hero p {
+  margin-block: 0 .8rem;
+  max-width: 52ch;
+}
+.eco-site.anp-page #contenido .anp-portada,
+.eco-site.anp-page #contenido .anp-foto {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  min-width: 0;
+}
+.eco-site.anp-page #contenido .anp-portada img,
+.eco-site.anp-page #contenido .anp-foto img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+}
+.eco-site.anp-page #contenido :is(.anp-portada, .anp-foto) figcaption {
+  padding: .65rem 0 0;
+  color: var(--eco-secundario);
+  background: transparent;
+}
+.eco-site.anp-page #contenido :is(.anp-portada, .anp-foto) figcaption a {
+  color: var(--eco-enlace);
+}
+.eco-site.anp-page #contenido .anp-hero-acciones {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem 1.1rem;
+  margin-top: 1.25rem;
+}
+.eco-site.anp-page #contenido .anp-hero-acciones a {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 44px;
+  font-weight: 650;
+}
+.eco-site.anp-page #contenido .anp-hero-acciones a:not(.anp-boton) {
+  color: var(--eco-enlace);
+}
+.eco-site.anp-page #contenido .anp-boton,
+.eco-site.anp-page .anp-dialogo .anp-boton {
+  color: var(--eco-blanco);
+  background: var(--eco-accion);
+  border-radius: var(--radius-sm);
+}
+.eco-site.anp-page #contenido .anp-cifras {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .5rem;
+  padding-block: 1.2rem;
+  border-block: 1px solid var(--eco-borde);
+}
+.eco-site.anp-page #contenido .anp-cifras strong {
+  font: 600 clamp(1.75rem, 1.15rem + 1.35vw, 2.65rem)/1.15 var(--font-editorial);
+  letter-spacing: -.025em;
+}
+.eco-site.anp-page #contenido .anp-cifras strong span {
+  display: inline-block;
+  font: 650 var(--text-note)/1.2 var(--font-body);
+}
+.eco-site.anp-page #contenido .anp-cifras p {
+  margin-block: .45rem;
+  line-height: 1.45;
+}
+.eco-site.anp-page #contenido .anp-cifras a {
+  display: inline-block;
+  color: var(--eco-enlace);
+}
+.eco-site.anp-page #contenido .anp-nav {
+  position: static;
+  margin-top: 1.7rem;
+  background: var(--eco-suave);
+}
+.eco-site.anp-page #contenido .anp-nav > div {
+  flex-wrap: wrap;
+  gap: .125rem clamp(.65rem, 1.5vw, 1.45rem);
+  overflow: visible;
+  padding-block: .3rem;
+}
+.eco-site.anp-page #contenido .anp-nav a {
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  min-height: 44px;
+  padding-block: .4rem;
+  color: var(--eco-enlace);
+  font-size: var(--text-note);
+}
+.eco-site.anp-page #contenido .anp-modulo {
+  padding-block: clamp(2.75rem, 2rem + 3vw, 5rem);
+}
+.eco-site.anp-page #contenido .anp-cabecera {
+  max-width: min(100%, 63ch);
+  margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
+}
+.eco-site.anp-page #contenido :is(.anp-cabecera, .anp-fuentes) h2 {
+  margin-bottom: .7rem;
+  font-size: clamp(1.8rem, 1.4rem + 1.65vw, 3rem);
+}
+.eco-site.anp-page #contenido .anp-concepto {
+  gap: .7rem clamp(1.25rem, 3vw, 3rem);
+  max-width: 68rem;
+  margin-bottom: 2rem;
+}
+.eco-site.anp-page #contenido .anp-concepto p {
+  margin: 0;
+}
+.eco-site.anp-page #contenido .anp-categorias {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(1.25rem, 3vw, 3rem);
+  max-width: 68rem;
+}
+.eco-site.anp-page #contenido .anp-categoria {
+  border: 0;
+  border-top: 1px solid var(--eco-borde);
+  border-radius: 0;
+  background: none;
+  min-width: 0;
+  box-shadow: none;
+}
+.eco-site.anp-page #contenido .anp-categoria summary {
+  min-height: 58px;
+  padding: .6rem .45rem;
+}
+.eco-site.anp-page #contenido .anp-fichas-intro {
+  max-width: 64ch;
+  margin-block: clamp(2.5rem, 4vw, 4rem) 1.2rem;
+}
+.eco-site.anp-page #contenido .anp-fichas-intro h3 {
+  margin: 0 0 .55rem;
+  font-size: var(--eco-h3);
+}
+.eco-site.anp-page #contenido .anp-ficha {
+  background: transparent;
+}
+.eco-site.anp-page #contenido .anp-ficha[open] {
+  background: var(--eco-suave);
+}
+.eco-site.anp-page #contenido .anp-ficha > summary {
+  min-height: 75px;
+  padding: .85rem 1rem;
+}
+.eco-site.anp-page #contenido .anp-ficha > summary span:nth-child(2) {
+  min-width: 0;
+}
+.eco-site.anp-page #contenido .anp-ficha > summary strong {
+  font: 600 clamp(1.25rem, 1.15rem + .5vw, 1.75rem)/1.25 var(--font-editorial);
+  margin-block: .14rem;
+}
+.eco-site.anp-page #contenido .anp-ficha-contenido {
+  max-width: none;
+  padding: .8rem clamp(1rem, 4vw, 3.7rem) 2rem;
+}
+.eco-site.anp-page :is(#contenido, .anp-dialogo) .anp-medidas {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .7rem;
+}
+.eco-site.anp-page :is(#contenido, .anp-dialogo) .anp-medidas > div {
+  padding: .7rem .8rem;
+  border-top: 2px solid var(--eco-salvia);
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  background: var(--eco-superficie);
+}
+.eco-site.anp-page :is(#contenido, .anp-dialogo) .anp-medidas dd {
+  color: var(--eco-bosque);
+  font: 600 clamp(1.24rem, 1.08rem + .6vw, 1.8rem)/1.2 var(--font-editorial);
+  overflow-wrap: anywhere;
+}
+.eco-site.anp-page :is(#contenido, .anp-dialogo) .anp-medida-fuente {
+  display: block;
+  color: var(--eco-enlace);
+  font: 550 var(--text-note)/1.35 var(--font-body);
+  margin-top: .45rem;
+}
+.eco-site.anp-page #contenido .anp-lectura-paisaje {
+  display: grid;
+  grid-template-columns: minmax(0, .78fr) minmax(0, 1.15fr);
+  gap: 1rem clamp(1.5rem, 4vw, 3.5rem);
+  align-items: start;
+}
+.eco-site.anp-page #contenido .anp-lectura-paisaje .anp-paisajes,
+.eco-site.anp-page #contenido .anp-lectura-paisaje .anp-galeria {
+  grid-template-columns: minmax(0, 1fr);
+  margin-bottom: 0;
+}
+.eco-site.anp-page #contenido .anp-lectura-paisaje .anp-nota {
+  grid-column: 2;
+}
+.eco-site.anp-page #contenido .anp-personas {
+  gap: clamp(.75rem, 3vw, 2.75rem);
+}
+.eco-site.anp-page #contenido .anp-esquema {
+  max-width: min(65rem, 100%);
+  margin-bottom: 1rem;
+}
+.eco-site.anp-page #contenido .anp-esquema figcaption {
+  color: var(--eco-secundario);
+  font-weight: 650;
+  margin-bottom: .6rem;
+}
+.eco-site.anp-page #contenido .anp-conexion {
+  color: var(--eco-bosque);
+  background: var(--eco-suave);
+  margin: 0;
+}
+.eco-site.anp-page #contenido .anp-conexion span,
+.eco-site.anp-page #contenido .anp-timeline li > a {
+  font-family: var(--font-body);
+}
+.eco-site.anp-page #contenido .anp-acp {
+  background: var(--eco-aviso-fondo);
+  padding: clamp(1rem, 3.5vw, 2.65rem);
+}
+.eco-site.anp-page #contenido .anp-cierre {
+  background: var(--eco-suave);
+  color: var(--eco-tinta);
+  padding: clamp(1rem, 3.5vw, 2.65rem);
+}
+.eco-site.anp-page #contenido .anp-cierre ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .15rem 1rem;
+  margin: 0;
+  padding-left: 1.15rem;
+  list-style: disc;
+}
+.eco-site.anp-page #contenido .anp-cierre a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--eco-enlace);
+}
+.eco-site.anp-page #contenido :is(#fichas-anp, #fuentes) {
+  scroll-margin-top: 6rem;
+}
+@media (max-width: 1050px) {
+  .eco-site.anp-page #contenido .anp-panel .anp-medidas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 767px) {
+  .eco-site.anp-page #contenido :is(.anp-hero, .anp-lectura-paisaje, .anp-categorias) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .eco-site.anp-page #contenido .anp-cifras {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 1.1rem;
+  }
+  .eco-site.anp-page #contenido .anp-lectura-paisaje .anp-nota {
+    grid-column: auto;
+  }
+}
+@media (max-width: 430px) {
+  .eco-site.anp-page :is(#contenido, .anp-dialogo) .anp-medidas,
+  .eco-site.anp-page #contenido .anp-cierre ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .eco-site.anp-page #contenido .anp-ficha > summary {
+    padding-inline: .65rem;
+  }
+}
+
+/* El nombre completo en el encabezado del desplegable ya indica su categoría. */
+.eco-site.anp-page #contenido .anp-ficha :is(summary .anp-etiqueta, .anp-ficha-contenido > .anp-etiqueta) {
+  display: none;
+}
+.eco-site.anp-page #contenido .anp-ficha-titulo {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.eco-site.anp-page #contenido .anp-ficha-lectura {
+  max-width: 66ch;
+}
+.eco-site.anp-page #contenido .anp-ficha-lectura h4 {
+  margin-block: 1.15rem .35rem;
+}
+.eco-site.anp-page #contenido .anp-ficha-lectura p {
+  margin-block: 0 .85rem;
+}
+.eco-site.anp-page #contenido .anp-ficha-navegacion {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  padding-block-start: .35rem;
+  border-block-start: 1px solid var(--eco-borde);
+}
+.eco-site.anp-page #contenido .anp-ficha-navegacion a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--text-note);
+}
+.eco-site.anp-page .anp-dialogo .anp-ficha-navegacion {
+  display: none;
+}
+.eco-site.anp-page #contenido #anp-indice {
+  scroll-margin-top: 6rem;
+}
+@media (min-width: 960px) {
+  .eco-site.anp-page #contenido .anp-ficha-columnas {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+    gap: clamp(1.5rem, 4vw, 4rem);
+    align-items: start;
+  }
+  .eco-site.anp-page #contenido .anp-ficha-lectura h4:first-child {
+    margin-block-start: 0;
+  }
+}

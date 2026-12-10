@@ -35,7 +35,8 @@ async function position(page, trigger, dialog, close) {
       const invalidImages = await page.locator('img').evaluateAll((images, pageName) =>
         images.filter(image => {
           const source = image.getAttribute('src') || '';
-          const hero = pageName === 'ambiente.html' && source === 'images/agua-madre-de-dios.jpg' && image.fetchPriority === 'high';
+          const hero = pageName === 'ambiente.html' && image.matches('.ambiente-hero-visual img') &&
+            source === 'images/manu-ribera-as578.jpg' && image.fetchPriority === 'high' && image.loading !== 'lazy';
           const sandoval = pageName === 'index.html' && image.matches('.portada-hero img') &&
             source === 'images/lago-sandoval-carine06.jpg' && image.fetchPriority === 'high' &&
             image.loading !== 'lazy' && Boolean(image.srcset);
@@ -55,9 +56,8 @@ async function position(page, trigger, dialog, close) {
         const reuseOfTambopata =
           src === new URL('images/rio-tambopata-andreas-koenig.jpg', base).pathname &&
           photos.get(src) === 'index.html' && file === 'territorio.html';
-        const reuseOfIllustration =
-          src === new URL('images/agua-madre-de-dios.jpg', base).pathname &&
-          photos.get(src) === 'index.html' && file === 'ambiente.html';
+        const reuseOfManuRibera = src === new URL('images/manu-ribera-as578.jpg', base).pathname &&
+          photos.get(src) === 'region.html' && file === 'ambiente.html';
         const regionalManu = src === new URL('images/conservacion/manu.webp', base).pathname &&
           (file === 'region.html' || (file === 'areas-protegidas.html' && photos.get(src) === 'region.html'));
         if (file === 'region.html' && regionalManu) {
@@ -72,9 +72,9 @@ async function position(page, trigger, dialog, close) {
         if (reuseOfCollpa) {
           assert.match(await page.locator('figcaption').filter({ hasText: 'Collpa Colorado' }).first().textContent(), /Olahgy.*CC BY-SA 4\.0/);
         }
-        assert(!photos.has(src) || reuseOfTambopata || reuseOfIllustration || regionalManu || reuseOfCollpa, 'Fotografía repetida: '+src+' en '+photos.get(src)+' y '+file);
-        if (reuseOfIllustration) {
-          assert.match(await page.locator('.ambiente-hero-visual figcaption').textContent(), /Vista satelital ilustrativa aportada a EcoSelva/);
+        assert(!photos.has(src) || reuseOfTambopata || reuseOfManuRibera || regionalManu || reuseOfCollpa, 'Fotografía repetida: '+src+' en '+photos.get(src)+' y '+file);
+        if (reuseOfManuRibera) {
+          assert.match(await page.locator('.ambiente-hero-visual figcaption').textContent(), /As578.*Wikimedia Commons.*CC BY-SA 2\.5/);
         }
         if (reuseOfTambopata) {
           const caption = page.locator('.territorio-foto-observa figcaption');

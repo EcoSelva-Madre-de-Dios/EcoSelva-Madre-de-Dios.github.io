@@ -72,3 +72,15 @@ La revisión visual de las fases 04 y 05 sirvió de base para la Fase 06. El cie
 La práctica de lectura de paisajes mantiene su destino. El Atlas guía la comparación de capas desde la observación hasta la interpretación y la evidencia que permitiría respaldarla. Una coincidencia espacial por sí sola deja abierta la explicación. Las actividades que requieran más desarrollo pedagógico corresponden a la Fase 09. [Hoja de ruta](hoja-de-ruta-v2.md)
 
 Las correcciones de la revisión visual se concentran en la lectura del localizador, el acceso a provincias y distritos y la correspondencia de la fotografía con la ficha consultada en Fauna. La ficha de fauna indica cuando falta una foto individual.
+
+## Fase 06 · Cierre de la revisión visual
+
+El cierre del Atlas quedó registrado en `161c8d2c1ce68d2654fb34c21a745b39ec769621`, con el artefacto local `74448b8fa06e` como base de la Fase 07. El panel de capas se sitúa por encima del mapa en tableta, las seis casillas quedan en el flujo de la página en móvil y las leyendas se leen completas. Provincias es la capa inicial y la que se recupera al restablecer. La selección directa de los elementos superpuestos sigue disponible. La ficha de fauna sin fotografía ocupa el espacio de lectura disponible. [Informe del Atlas](atlas-interactivo-v2.md)
+
+## Fase 07 · Ambiente y conservación en sus rutas propias
+
+`ambiente.html` reúne la presentación, los procesos y presiones, los métodos de observación y monitoreo, las respuestas documentadas y los accesos de aprendizaje. El contenido de los cuatro resúmenes de Inicio se consulta en sus fragmentos existentes de Ambiente. `/#ambiente` ofrece tres accesos editoriales a Ambiente, Áreas protegidas y Manejo del bosque. [Rediseño de Inicio](redisenio-portada-v2.md)
+
+`areas-protegidas.html` ordena el contexto, la lectura de las superficies, las seis fichas de administración nacional y el visor de conservación. Los datos de área total y porción departamental conservan sus ámbitos. El visor temático y el Atlas regional mantienen fuentes, metodologías y alcances propios con enlaces en ambos sentidos. La información sensible sobre pueblos indígenas en aislamiento se trata según el [control de Áreas protegidas](control-areas-protegidas.md).
+
+El [informe de Ambiente y conservación](ambiente-conservacion-v2.md) acompaña la implementación local en `integracion/ecoselva-v2` sobre el punto de restauración de la Fase 06. Las rutas, referencias y datos conservan su trazabilidad. [Inventario de rutas](inventario-rutas.md)

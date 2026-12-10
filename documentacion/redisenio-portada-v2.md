@@ -83,3 +83,9 @@ La implementación queda lista para revisión antes de la Fase 04. El único com
 La sección `/#biodiversidad` ofrece entradas breves a [Naturaleza](../naturaleza.html), [Flora](../flora.html) y [Fauna](../fauna.html). `/#programas` conserva el acceso al mismo bloque. Flora mantiene los registros y recorridos completos. Fauna reúne los cuatro grupos y doce ejemplos, con el contexto de los valores citados por CEPLAN. Los capítulos sobre ecosistemas permanecen en Territorio.
 
 Inicio conserva el acceso a la ficha de castaña, las historias breves y los enlaces de aprendizaje. Los fragmentos de pestañas, paneles y diálogo de fauna enlazan sus destinos en Flora o Fauna. Las consultas parametrizadas de fauna conservan los valores de grupo y especie. [Inventario de rutas](inventario-rutas.md) · [Naturaleza](naturaleza-v2.md)
+
+## Continuidad de Inicio en la Fase 07
+
+La sección `/#ambiente` presenta el propósito de Ambiente y conservación y ofrece tres enlaces a [Ambiente](../ambiente.html), [Áreas protegidas](../areas-protegidas.html) y [Manejo del bosque](../flora.html#flora-manejo).
+
+Las lecturas de los cuatro resúmenes de la portada se consultan en [transformaciones del bosque](../ambiente.html#bosques), [agua y contaminación](../ambiente.html#agua), [observación y monitoreo](../ambiente.html#monitoreo) y [respuestas de conservación](../ambiente.html#respuestas). Los enlaces históricos de cambios, investigación y referencias conservan sus destinos en Ambiente. [Inventario de rutas](inventario-rutas.md) · [Ambiente y conservación](ambiente-conservacion-v2.md)
