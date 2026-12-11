@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'ecoselva-v2-conservacion-1';
+const CACHE_VERSION = 'ecoselva-v2-ciencia-1';
 const CORE = [
   '/',
   '/index.html',
@@ -15,7 +15,11 @@ const CORE = [
   '/fauna.js',
   '/historia.html',
   '/areas-protegidas.html',
+  '/ciencia.html',
+  '/ciencia.css',
   '/biblioteca.html',
+  '/biblioteca.css',
+  '/biblioteca.js',
   '/fuentes-metodologia.html',
   '/fichas/castana.html',
   '/manifest.json',

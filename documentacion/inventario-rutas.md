@@ -15,13 +15,14 @@ Versión de referencia de producción `c0ad648`, con los destinos de la integrac
 | `/historia.html` | Historia regional |
 | `/ambiente.html` | Entrada temática de Ambiente y conservación, presiones, monitoreo, respuestas, manejo y actividades |
 | `/areas-protegidas.html` | Lecturas sobre conservación, seis fichas nacionales y visor temático |
-| `/biblioteca.html` | Catálogo y fuentes originales |
+| `/ciencia.html` | Entrada temática, investigaciones explicadas, datos, métodos, fuentes y colaboración |
+| `/biblioteca.html` | 78 registros, búsqueda bibliográfica, filtros y fuentes originales |
 | `/fuentes-metodologia.html` | Evidencia editorial y cartográfica |
 | `/fichas/castana.html` | Ficha, indicadores y fuentes de la castaña |
 
 `/index.html` sirve el mismo Inicio que `/`. Conservar `/#ambiente`, `/#programas`, `/#biblioteca` y `/#explora-madre-de-dios`. Los fragmentos `#conoce-fuentes-ubicacion` y `#conoce-fuentes-provincias` conservan el acceso a la metodología de ubicación y provincias desde Nuestra región. Los enlaces parametrizados de fauna conservan sus parámetros al migrar a `/fauna.html`, con o sin fragmento en la URL original. La ficha de Castaña enlaza `/datos/fichas/castana-indicadores.csv` y `/datos/fichas/castana.json`.
 
-## Matriz de migración · Fases 01 a 07
+## Matriz de migración · Fases 01 a 08
 
 **Vigente** identifica una pieza existente. **Reorganizar** identifica un trabajo editorial posterior que parte de esa pieza. **Futuro** identifica una necesidad sin destino nuevo publicado en esta fase. Las letras corresponden a las [familias de plantillas](plantillas-editoriales-v2.md).
 
@@ -45,8 +46,8 @@ Versión de referencia de producción `c0ad648`, con los destinos de la integrac
 | `/ambiente.html#respuestas` | Respuestas de conservación | Ambiente y conservación | Mismo fragmento | C | Fuentes de vigilancia, manejo y conservación | Vigente; restauración como lectura específica futura | Conservar `#respuestas` |
 | `/areas-protegidas.html` | Fichas y contexto de áreas protegidas | Ambiente y conservación | Misma ruta | C, F | Metadatos, fuentes y criterios PIACI | Vigente | Visor `#explorar` y enlaces a fuentes |
 | `/flora.html#flora-manejo` | Manejo y aprovechamiento forestal | Naturaleza, acceso desde Conservación | Mismo fragmento | C | Guías, estudios y referencias de Flora | Vigente | `/#flora-manejo` |
-| `/#investigaciones` | Estudios sobre bosques y conocimientos de recolectores | Ciencia y conocimiento | Mismo fragmento | B, C | Biblioteca y estudios originales | Vigente; cobertura temática posterior | Conservar `#investigaciones` |
-| `/biblioteca.html` | 78 referencias y sus contextos | Ciencia y conocimiento | Misma ruta | H | Registro principal `datos/fuentes.json` y catálogo derivado | Vigente; facetas posteriores | `/#biblioteca` y cada `#titulo-*` |
+| `/#investigaciones` | Entrada breve y video aportado | Ciencia y conocimiento | Resumen en Inicio y lecturas en `/ciencia.html#investigaciones-destacadas` | B, C | Ciencia, Biblioteca, estudios originales y metodología | Vigente | Conservar `#investigaciones` y el control del video |
+| `/biblioteca.html` | 78 referencias y sus contextos | Ciencia y conocimiento | Misma ruta | H | Registro principal `datos/fuentes.json` y catálogo derivado | Vigente, con filtros por tema y tipo | `/#biblioteca` y cada `#titulo-*` |
 | `/ambiente.html#monitoreo` y `/fuentes-metodologia.html` | Métodos de campo, satélite, criterios y fuentes | Ciencia, con contexto ambiental en Ambiente | Mismos destinos | C | Fuentes, citas y advertencias científicas | Vigente | Puentes `#territorio-ciencia*` y referencias de Ambiente |
 | `/territorio.html#territorio-actividades` | Práctica de tres pasos | Aprende, dentro de Territorio | Mismo fragmento | G | Formulario, fotografía acreditada y respuestas HTML | Vigente | 2 puentes de actividad y 3 anclas de funciones |
 | `/flora.html#flora-recorrido`, `/historia.html#memoria`, `/fichas/castana.html#glosario` | Recorridos de plantas, preguntas históricas y glosario de la ficha | Ubicación original, acceso desde Aprende | Mismos fragmentos | G, C, D | Lecturas, preguntas, definiciones y notas | Vigente; recursos docentes y glosario amplio futuros | Puente de Flora y enlaces propios |
@@ -277,3 +278,21 @@ Inicio conserva `/#ambiente` como entrada con tres destinos: [Ambiente](../ambie
 | `/areas-protegidas.html#fichas-anp` | Índice y lectura de las seis fichas de áreas de administración nacional. |
 
 Los capítulos históricos de Ambiente, las referencias individuales y los fragmentos de cada ficha conservan sus destinos. El visor `/areas-protegidas.html#explorar` mantiene sus vínculos con fichas, filtros, fuentes y Atlas regional. [Ambiente y conservación](ambiente-conservacion-v2.md)
+
+## Accesos de Ciencia y conocimiento · Fase 08
+
+| Acceso | Destino |
+| --- | --- |
+| `/#investigaciones` | Entrada de Ciencia desde Inicio, con video y control de pausa. |
+| `/ciencia.html` | Entrada temática de Ciencia e investigaciones. |
+| `/ciencia.html#investigaciones-destacadas` | Lecturas de estudios sobre la castaña y el uso del bosque. |
+| `/ciencia.html#estudio-rockwell-2015` | Lectura del estudio de Rockwell y colaboradores, con su DOI y ficha bibliográfica. |
+| `/ciencia.html#estudio-thomas-2017` | Lectura del estudio de Thomas y colaboradores, con su DOI y ficha bibliográfica. |
+| `/ciencia.html#ciencia-biblioteca` | Acceso al catálogo de 78 referencias. |
+| `/ciencia.html#ciencia-datos` | Indicadores, descargas de Castaña, Atlas y metadatos. |
+| `/ciencia.html#metodos-investigacion` | Observación en campo, imágenes satelitales, SIG y monitoreo ambiental. |
+| `/ciencia.html#ciencia-fuentes` | Acceso a los criterios editoriales, cartográficos y visuales. |
+| `/ciencia.html#colaboracion-cientifica` | Envío de aportes mediante el canal existente en `/#colabora`. |
+| `/biblioteca.html#titulo-doc-rockwell` y `#titulo-doc-thomas` | Fichas del catálogo con los accesos originales. |
+
+La Fase 08 agrega una ruta canónica a las doce de la Fase 07 y parte de sus 758 identificadores registrados. Se conservan los destinos de las citas y los enlaces a los originales. [Ciencia y conocimiento](ciencia-conocimiento-v2.md) · [Biblioteca digital](biblioteca-digital-v2.md)

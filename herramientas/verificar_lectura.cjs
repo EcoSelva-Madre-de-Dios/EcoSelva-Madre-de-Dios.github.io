@@ -3,7 +3,7 @@ const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const base = process.argv[2] || 'http://127.0.0.1:8765/';
-const pages = ['index.html','region.html','naturaleza.html','flora.html','fauna.html','territorio.html','ambiente.html','historia.html','areas-protegidas.html','biblioteca.html','fuentes-metodologia.html','fichas/castana.html'];
+const pages = ['index.html','region.html','naturaleza.html','flora.html','fauna.html','territorio.html','ambiente.html','historia.html','areas-protegidas.html','ciencia.html', 'biblioteca.html','fuentes-metodologia.html','fichas/castana.html'];
 const faunaData = JSON.parse(fs.readFileSync('datos/fauna/fichas.json', 'utf8'));
 let browser;
 async function position(page, trigger, dialog, close) {

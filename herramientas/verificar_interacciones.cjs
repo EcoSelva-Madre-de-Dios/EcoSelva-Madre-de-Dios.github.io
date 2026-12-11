@@ -4,14 +4,14 @@ const { default: AxeBuilder } = require('@axe-core/playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const base = process.argv[2] || 'http://127.0.0.1:8765/';
-const pages = ['index.html', 'region.html', 'naturaleza.html', 'flora.html', 'fauna.html', 'territorio.html', 'ambiente.html', 'biblioteca.html', 'historia.html', 'areas-protegidas.html', 'fichas/castana.html', 'fuentes-metodologia.html'];
+const pages = ['index.html', 'region.html', 'naturaleza.html', 'flora.html', 'fauna.html', 'territorio.html', 'ambiente.html', 'ciencia.html', 'biblioteca.html', 'historia.html', 'areas-protegidas.html', 'fichas/castana.html', 'fuentes-metodologia.html'];
 const results = [];
 const sections = ['Nuestra región', 'Naturaleza', 'Atlas', 'Conservación', 'Ciencia', 'Aprende'];
 const primarySection = new Map([
     ['naturaleza.html', 'Naturaleza'], ['flora.html', 'Naturaleza'], ['fauna.html', 'Naturaleza'],
     ['fichas/castana.html', 'Naturaleza'], ['historia.html', 'Nuestra región'], ['region.html', 'Nuestra región'],
     ['territorio.html', 'Atlas'], ['ambiente.html', 'Conservación'], ['areas-protegidas.html', 'Conservación'],
-    ['biblioteca.html', 'Ciencia'], ['fuentes-metodologia.html', 'Ciencia']
+    ['ciencia.html', 'Ciencia'], ['biblioteca.html', 'Ciencia'], ['fuentes-metodologia.html', 'Ciencia']
 ]);
 
 async function checkNavigation(page, file, width) {

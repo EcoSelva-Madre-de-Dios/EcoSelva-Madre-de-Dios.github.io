@@ -89,3 +89,9 @@ Inicio conserva el acceso a la ficha de castaña, las historias breves y los enl
 La sección `/#ambiente` presenta el propósito de Ambiente y conservación y ofrece tres enlaces a [Ambiente](../ambiente.html), [Áreas protegidas](../areas-protegidas.html) y [Manejo del bosque](../flora.html#flora-manejo).
 
 Las lecturas de los cuatro resúmenes de la portada se consultan en [transformaciones del bosque](../ambiente.html#bosques), [agua y contaminación](../ambiente.html#agua), [observación y monitoreo](../ambiente.html#monitoreo) y [respuestas de conservación](../ambiente.html#respuestas). Los enlaces históricos de cambios, investigación y referencias conservan sus destinos en Ambiente. [Inventario de rutas](inventario-rutas.md) · [Ambiente y conservación](ambiente-conservacion-v2.md)
+
+## Continuidad de Inicio en la Fase 08
+
+La sección `/#investigaciones` presenta Ciencia y ofrece accesos a los [estudios explicados](../ciencia.html#investigaciones-destacadas), la [Biblioteca](../biblioteca.html) y [Fuentes y metodología](../fuentes-metodologia.html). El video aportado al proyecto permanece como fondo de la entrada, con su control de pausa y la preferencia de reducción de movimiento. Su procedencia sigue pendiente de confirmación.
+
+Ciencia reúne las lecturas de Rockwell y Thomas con los DOI y enlaces a sus referencias en Biblioteca. Mantiene el acceso a los datos de Castaña, los métodos y el canal existente de colaboración científica. [Inventario de rutas](inventario-rutas.md) · [Ciencia y conocimiento](ciencia-conocimiento-v2.md)

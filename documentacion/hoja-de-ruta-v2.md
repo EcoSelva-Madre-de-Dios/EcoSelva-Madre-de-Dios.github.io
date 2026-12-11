@@ -11,8 +11,8 @@
 | 04 | Nuestra región | Cerrada en integración local, punto `61377bb` |
 | 05 | Naturaleza y biodiversidad | Cerrada tras la revisión visual, punto local `0958e22` |
 | 06 | Atlas interactivo y educación cartográfica | Cerrada tras revisión visual, punto local `161c8d2` |
-| 07 | Ambiente y conservación | Implementación local para revisión |
-| 08 | Ciencia y conocimiento | Pendiente |
+| 07 | Ambiente y conservación | Cerrada tras revisión visual, punto local `3b2f1a4` |
+| 08 | Ciencia y conocimiento | Implementación local para revisión |
 | 09 | Aula EcoSelva | Pendiente |
 | 10 | Optimización y publicación | Pendiente |
 
@@ -76,3 +76,11 @@ Las fases de diseño empiezan tras la revisión de la integración local. La aut
 - Áreas protegidas presenta seis fichas nacionales con su ámbito y sus fuentes, además del visor con filtros. Se conservan los criterios de protección de información sensible.
 - Inicio enlaza a las lecturas completas en Ambiente, Áreas protegidas y Flora. Los identificadores históricos, las doce rutas, la bibliografía y las fuentes cartográficas siguen accesibles.
 - La entrega local reúne el artefacto, las verificaciones, las huellas, el informe y el ZIP con capturas de revisión. [Ambiente y conservación](ambiente-conservacion-v2.md)
+
+## Criterios de salida de la fase 08
+
+- Cierre de Ambiente y conservación en `3b2f1a4fa1a16621ef46964553382d14599ff1a7`. La base corregida `73c36534bfd7` registra doce rutas y 758 identificadores.
+- Ciencia ofrece una entrada autónoma a los estudios de Rockwell y Thomas, los métodos, los datos, las fuentes y la colaboración. Las lecturas distinguen evidencia, interpretación y límites, incluida la reutilización de mediciones en el estudio de Thomas.
+- Biblioteca conserva los 78 registros, sus URL y anclas. Se comprueban la búsqueda, los filtros combinados, el restablecimiento, las citas parciales, la copia de referencias y el RIS de los dos artículos cotejados.
+- Fuentes y metodología conserva sus ocho bloques. La guía de fechas y los accesos a créditos facilitan la lectura de la procedencia de datos, imágenes y mapas.
+- La revisión local registra 13 rutas, los identificadores heredados, los datos y geometrías, los dos visores y las descargas de Castaña. Las pruebas incluyen navegación por teclado, lectura sin JavaScript, actualización PWA desde la Fase 07 y generación reproducible. [Ciencia y conocimiento](ciencia-conocimiento-v2.md) · [Biblioteca digital](biblioteca-digital-v2.md)

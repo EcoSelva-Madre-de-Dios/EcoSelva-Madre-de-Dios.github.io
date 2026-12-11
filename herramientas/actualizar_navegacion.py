@@ -8,7 +8,7 @@ from datetime import date
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = (
     'ambiente.html', 'naturaleza.html', 'flora.html', 'fauna.html', 'territorio.html', 'historia.html', 'region.html',
-    'areas-protegidas.html', 'biblioteca.html', 'fuentes-metodologia.html', 'fichas/castana.html',
+    'areas-protegidas.html', 'ciencia.html', 'biblioteca.html', 'fuentes-metodologia.html', 'fichas/castana.html',
 )
 
 SECTIONS = (
@@ -38,7 +38,7 @@ SECTIONS = (
         ('flora.html#flora-manejo', 'Manejo del bosque', 'Regeneración y aprovechamiento de recursos.', 'bosques'),
     )),
     ('ciencia', 'Ciencia', (
-        ('index.html#investigaciones', 'Investigaciones', 'Estudios sobre el uso del bosque y la castaña.', 'ciencia'),
+        ('ciencia.html', 'Ciencia e investigaciones', 'Estudios de Madre de Dios, métodos y datos.', 'ciencia'),
         ('biblioteca.html', 'Biblioteca', 'Estudios, informes y mapas con sus fuentes.', 'biblioteca'),
         ('ambiente.html#monitoreo', 'Cómo se investiga', 'Campo, mapas e imágenes satelitales.', 'satelite'),
         ('fuentes-metodologia.html', 'Fuentes y metodología', 'Criterios, alcances y referencias.', 'datos'),

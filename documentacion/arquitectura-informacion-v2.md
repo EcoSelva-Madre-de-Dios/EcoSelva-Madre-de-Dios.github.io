@@ -1,6 +1,6 @@
 # Arquitectura de información de EcoSelva 2.0
 
-La arquitectura aprobada en la Fase 01 incorpora Nuestra región, Naturaleza, el Atlas regional y la entrada de Ambiente y conservación. El propósito, los públicos y los principios permanentes se recogen en la [visión oficial](vision-ecoselva-v2.md).
+La arquitectura aprobada en la Fase 01 incorpora Nuestra región, Naturaleza, el Atlas regional y las entradas de Ambiente y conservación y Ciencia y conocimiento. El propósito, los públicos y los principios permanentes se recogen en la [visión oficial](vision-ecoselva-v2.md).
 
 ## Mapa del sitio
 
@@ -11,7 +11,7 @@ flowchart TD
     NA["Naturaleza · /naturaleza.html"]
     AT["Atlas interactivo"]
     CO["Ambiente y conservación"]
-    CI["Ciencia y conocimiento"]
+    CI["Ciencia y conocimiento · /ciencia.html"]
     AP["Aprende · Aula EcoSelva"]
     SO["Sobre EcoSelva"]
     IN --> RE & NA & AT & CO & CI & AP & SO
@@ -31,10 +31,15 @@ flowchart TD
     AM -. "fichas y visor" .-> AN
     AM -. "lectura de manejo" .-> FL
     AM -. "evidencia y métodos" .-> FM
-    CI --> IE["Investigaciones · /#investigaciones"]
+    CI --> IE["Investigaciones · /ciencia.html#investigaciones-destacadas"]
+    CI --> ME["Métodos · /ciencia.html#metodos-investigacion"]
+    CI --> DE["Datos y evidencia · /ciencia.html#ciencia-datos"]
+    CI --> CC["Colaboración · /ciencia.html#colaboracion-cientifica"]
     CI --> BB["Biblioteca · /biblioteca.html"]
     CI --> FM
-    CI -. "métodos de observación" .-> AM
+    ME -. "monitoreo ambiental" .-> AM
+    DE -. "indicadores y descargas" .-> CA
+    DE -. "metadatos cartográficos" .-> AT
     AP --> AC["Práctica · /territorio.html#territorio-actividades"]
     AP -. "recorridos" .-> FL
     AP -. "preguntas de memoria" .-> HI
@@ -45,7 +50,7 @@ flowchart TD
     BB --> OR["Fuentes, catálogos y documentos originales"]
 ~~~
 
-El [inventario de rutas](inventario-rutas.md) detalla las doce canónicas de la integración local, los capítulos, los fragmentos, los puentes y las dependencias. Los enlaces transversales llevan a una pieza existente en su ubicación principal.
+El [inventario de rutas](inventario-rutas.md) detalla las trece rutas canónicas de la integración local, los capítulos, los fragmentos, los puentes y las dependencias. Los enlaces transversales llevan a una pieza existente en su ubicación principal.
 
 ## Función y alcance por categoría
 
@@ -56,11 +61,11 @@ El [inventario de rutas](inventario-rutas.md) detalla las doce canónicas de la 
 | Naturaleza | Entrada temática, Flora, Fauna, ficha de Castaña y enlaces a bosques, ríos y humedales. | Relacionar ambientes, especies, recursos forestales y evidencia. Mantener el contexto de registros de Flora y recuentos citados en Fauna. | Fichas verificadas de otras especies y más recorridos sobre ecosistemas. |
 | Atlas interactivo | Visor regional de seis capas, visor de Áreas protegidas, explicaciones cartográficas. | Orientar por tarea y enlazar cada capa con su lectura y su fuente. | Nuevas capas solo tras revisión de geometría, método, procedencia y alcance. |
 | Ambiente y conservación | Entrada temática con presiones, métodos, respuestas y actividades. Áreas protegidas amplía el contexto de gestión con seis fichas nacionales y su visor. | Conectar los procesos con su evidencia y sus límites. El detalle de manejo forestal abre en Flora. | Material documentado sobre restauración y seguimiento con ámbito y fechas. |
-| Ciencia y conocimiento | Investigaciones, Biblioteca con 78 referencias, métodos de observación y metodología. | Hacer visibles los tipos ya registrados y relacionar artículo, informe, mapa, dato y recurso educativo. Los datos de Castaña tienen acceso propio. | Nuevas síntesis y catálogos cuando existan criterios de clasificación aprobados. |
+| Ciencia y conocimiento | Entrada temática con estudios explicados, Biblioteca con 78 referencias, datos, métodos, fuentes y colaboración. | Relacionar artículos, informes, mapas y recursos educativos. Los datos de Castaña y el Atlas conservan sus destinos. | Nuevas síntesis a medida que se cotejen sus fuentes y sus métodos. |
 | Aprende · Aula EcoSelva | Práctica de Territorio, recorridos de Flora, preguntas de Historia, lectura del Atlas y glosario de Castaña. | Agrupar por objetivo de aprendizaje y hacer visibles las fuentes, respuestas y alternativas HTML. | Guías docentes, infografías revisadas y glosario ambiental más amplio. |
 | Sobre EcoSelva | Propósito, misión, visión, colaboración, contacto, metodología y créditos en contexto. | Reunir principios y responsabilidad editorial con acceso secundario. | Página institucional propia cuando la información justifique una lectura autónoma. |
 
-La Biblioteca conserva la clasificación y los registros vigentes. El campo de tipo ya distingue artículos científicos, publicaciones académicas, fuentes e informes institucionales, normas, documentos y servicios cartográficos. Un registro puede enlazar lecturas, conjuntos de datos o actividades relacionadas conservando su categoría documental original.
+La Biblioteca ofrece filtros separados por tema y tipo sobre los registros vigentes. El tipo identifica artículos científicos, publicaciones académicas, documentos institucionales, normas y recursos cartográficos. Cada ficha conserva la procedencia, la URL y sus contextos. Las referencias parciales se identifican y el RIS se limita a los dos estudios cotejados. [Biblioteca digital](biblioteca-digital-v2.md)
 
 ## Navegación principal y secundaria
 
@@ -70,7 +75,7 @@ La Biblioteca conserva la clasificación y los registros vigentes. El campo de t
 | Naturaleza | La entrada temática abre `naturaleza.html`. Flora y Fauna tienen rutas propias. Bosques amazónicos, Ríos y Humedales enlazan los capítulos de Territorio. La ficha de castaña conserva su ruta. |
 | Atlas | Atlas regional; Mapa de áreas protegidas; Fuentes de los mapas. |
 | Conservación | Ambiente de Madre de Dios; Áreas protegidas; Manejo del bosque. |
-| Ciencia | Investigaciones; Biblioteca; Cómo se investiga; Fuentes y metodología. |
+| Ciencia | Ciencia e investigaciones, Biblioteca, Cómo se investiga y Fuentes y metodología. |
 | Aprende | Leer un paisaje; Recorridos de flora; Preguntas de historia; Glosario de la castaña. |
 
 El logotipo abre Inicio. Sobre EcoSelva tiene acceso secundario en la cabecera y el pie. El buscador permanece junto al menú. En móvil, el botón Menú descubre la misma lista. Los desplegables nativos admiten teclado y los destinos se conservan con JavaScript desactivado.
@@ -79,7 +84,7 @@ El logotipo abre Inicio. Sobre EcoSelva tiene acceso secundario en la cabecera y
 - **Índice interno.** En lecturas largas, empieza por temas comprensibles y enlaza encabezados estables. El índice de Territorio da paso a la práctica y la ficha de Castaña conserva sus tres niveles de lectura.
 - **Siguiente lectura y regreso.** Ofrece una acción principal con un destino explícito. También da un camino para regresar a la categoría, sin depender del botón Atrás ni de resultados de búsqueda antiguos.
 - **Referencias.** Ubica la cita junto a la afirmación, ofrece el contexto de uso y conserva el original y el enlace profundo. En capas y tablas, destaca fecha, ámbito, método y límites.
-- **Fichas y cartografía.** «Castaña → castañales → manejo → estudios» enlaza [ficha](../fichas/castana.html), [castañales](../territorio.html#territorio-castanales), [manejo](../flora.html#flora-manejo) e [investigaciones](../index.html#investigaciones). «Río Tambopata → cuencas → Atlas → áreas protegidas» enlaza la [lectura de ríos](../territorio.html#territorio-rios), el [visor regional](../territorio.html) y el [mapa temático](../areas-protegidas.html#explorar).
+- **Fichas y cartografía.** «Castaña → castañales → manejo → estudios» enlaza [ficha](../fichas/castana.html), [castañales](../territorio.html#territorio-castanales), [manejo](../flora.html#flora-manejo) e [investigaciones](../ciencia.html#investigaciones-destacadas). «Río Tambopata → cuencas → Atlas → áreas protegidas» enlaza la [lectura de ríos](../territorio.html#territorio-rios), el [visor regional](../territorio.html) y el [mapa temático](../areas-protegidas.html#explorar).
 - **Aula transversal.** Las lecturas remiten a una actividad relacionada cuando existe. Territorio ofrece una salida a su práctica; Historia enlaza [memoria](../historia.html#memoria) y sus [fuentes](../historia.html#fuentes). El menú Aprende reúne estos accesos para quien llega con una intención educativa.
 
 ## Modelo de profundidad

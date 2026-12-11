@@ -1,0 +1,113 @@
+/* Ciencia y conocimiento regional. */
+.eco-site .eco-ciencia {
+  color: var(--eco-tinta);
+  background: var(--eco-papel);
+  font: 400 var(--text-body)/1.65 var(--font-body);
+  overflow-wrap: anywhere;
+}
+.eco-ciencia .ciencia-marco {
+  width: min(var(--layout-content), calc(100% - 2 * var(--eco-margen)));
+  margin-inline: auto;
+}
+.eco-ciencia-page .eco-ciencia :is(h1, h2, h3) {
+  margin: 0;
+  color: var(--eco-bosque);
+  font: 600 var(--eco-h2)/1.14 var(--font-editorial);
+}
+.eco-ciencia-page .eco-ciencia h1 {
+  font-size: var(--eco-h1);
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.eco-ciencia-page .eco-ciencia h3 { font-size: var(--eco-h3); }
+.eco-ciencia p { max-width: 64ch; margin: .7rem 0 1rem; }
+.eco-ciencia a {
+  color: var(--eco-enlace);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  overflow-wrap: anywhere;
+}
+.eco-ciencia :is(.ciencia-hero,.ciencia-recursos) {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, .85fr);
+  align-items: start;
+  gap: clamp(1.5rem, 5vw, 5rem);
+  padding-block: var(--eco-seccion);
+}
+.eco-ciencia .ciencia-hero { align-items: end; padding-block-start: clamp(.7rem, 3vw, 2.75rem); }
+.eco-ciencia .ciencia-hero p { max-width: 52ch; }
+.eco-ciencia .ciencia-acciones { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin-top: 1.25rem; }
+.eco-ciencia .ciencia-acciones a { align-content: center; min-height: 44px; padding-block: .55rem; font-weight: 650; }
+.eco-ciencia .ciencia-acciones .ciencia-accion {
+  padding-inline: 1rem;
+  background: var(--eco-bosque);
+  color: var(--eco-blanco);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+.eco-ciencia .ciencia-accion:hover { background: var(--eco-accion-hover); }
+.eco-ciencia .ciencia-rutas {
+  padding: clamp(1rem, 3vw, 2rem);
+  border-inline-start: 3px solid var(--eco-salvia);
+  background: var(--eco-suave);
+}
+.eco-ciencia .ciencia-rutas h2 { font-size: var(--eco-h3); }
+.eco-ciencia .ciencia-rutas ul { list-style: none; padding: 0; margin: .85rem 0 0; }
+.eco-ciencia .ciencia-rutas li { border-top: 1px solid var(--eco-borde); padding-block: .7rem; }
+.eco-ciencia .ciencia-rutas li span { display: block; color: var(--eco-secundario); font-size: var(--text-note); }
+.eco-ciencia .ciencia-rutas a { font-weight: 650; }
+.eco-ciencia :is(.ciencia-estudios-fondo,.ciencia-metodos) { background: var(--eco-suave); padding-block: var(--eco-seccion); }
+.eco-ciencia .ciencia-introduccion { margin-bottom: 1.5rem; }
+.eco-ciencia .ciencia-estudio {
+  padding-block: clamp(1.15rem, 3vw, 2.25rem);
+  border-top: 1px solid var(--eco-borde);
+}
+.eco-ciencia .ciencia-estudio :is(h4,dt) { color: var(--eco-bosque); font: 700 var(--text-body)/1.35 var(--font-body); }
+.eco-ciencia .ciencia-estudio h4 { margin-block: .95rem .35rem; }
+.eco-ciencia .ciencia-estudio dl { margin: .8rem 0; }
+.eco-ciencia dt { font-weight: 680; }
+.eco-ciencia dd { margin: 0 0 .55rem; }
+.eco-ciencia .ciencia-estudio ul,
+.eco-ciencia .ciencia-recursos ul { margin: .55rem 0; padding-inline-start: 1.35em; list-style: disc; }
+.eco-ciencia :is(.ciencia-estudio,.ciencia-recursos) li + li { margin-top: .45em; }
+.eco-ciencia .ciencia-metodos dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 1rem clamp(1rem, 3vw, 2rem);
+  margin: 1.25rem 0;
+}
+.eco-ciencia .ciencia-metodos dl div { padding-top: .6rem; border-top: 1px solid var(--eco-borde); }
+.eco-ciencia :is([id]) { scroll-margin-top: 7rem; }
+@media (max-width: 760px) {
+  .eco-ciencia :is(.ciencia-hero,.ciencia-recursos,.ciencia-metodos dl) { grid-template-columns: minmax(0,1fr); }
+}
+
+.eco-ciencia .ciencia-estudio-cuerpo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, .9fr);
+  gap: 1.25rem clamp(1.25rem, 6vw, 5rem);
+  align-items: start;
+  margin-top: .85rem;
+}
+.eco-ciencia .ciencia-estudio-fuente {
+  min-width: 0;
+  padding: 1rem 1.15rem;
+  border-top: 2px solid var(--eco-salvia);
+  background: var(--eco-superficie);
+  overflow-wrap: anywhere;
+}
+.eco-ciencia .ciencia-estudio-fuente h4 { margin-top: 0; }
+.eco-ciencia .ciencia-estudio-fuente summary {
+  min-height: 44px;
+  align-content: center;
+  cursor: pointer;
+  color: var(--eco-enlace);
+  text-decoration: underline;
+}
+.eco-ciencia .ciencia-estudio-contexto {
+  padding-inline-start: 1rem;
+  border-inline-start: 2px solid var(--eco-salvia);
+}
+@media (max-width: 760px) {
+  .eco-ciencia .ciencia-estudio-cuerpo { grid-template-columns: minmax(0, 1fr); }
+}

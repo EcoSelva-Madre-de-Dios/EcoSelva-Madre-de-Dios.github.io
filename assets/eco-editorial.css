@@ -2627,3 +2627,127 @@ html:has(.eco-menu-v2) { scroll-padding-top: .5rem; }
     scroll-behavior: auto;
   }
 }
+
+/* Lectura metodológica. Las referencias extensas conservan sus desplegables nativos. */
+.eco-site main.metodologia .metodologia-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, .75fr);
+  gap: 1.25rem clamp(1.25rem, 5vw, 4.75rem);
+  align-items: end;
+  width: 100%;
+  margin: 0;
+  padding-inline: 0;
+  background: none !important;
+}
+.eco-site main.metodologia :is(h1, .metodologia-seccion > h2) {
+  font-family: var(--font-editorial);
+  font-weight: 600;
+}
+.eco-site .metodologia-itinerarios {
+  display: grid;
+  gap: .35rem;
+  border-inline-start: 1px solid var(--eco-borde);
+  padding-inline-start: 1.3rem;
+}
+.eco-site .metodologia-itinerarios a {
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+  min-height: 44px;
+  color: var(--eco-enlace);
+  font-weight: 650;
+}
+.eco-site .metodologia-indice > div {
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--eco-papel);
+}
+.eco-site .metodologia-indice a {
+  min-height: 44px;
+}
+.eco-site .metodologia-seccion [id] {
+  scroll-margin-top: 112px;
+}
+.eco-site .metodologia-fechas {
+  min-width: 0;
+  max-width: 68ch;
+}
+.eco-site .metodologia-fechas dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .85rem 1.4rem;
+  margin: 0 0 1.1rem;
+}
+.eco-site .metodologia-fechas dl div {
+  border-block-start: 1px solid var(--eco-borde);
+  padding-block-start: .65rem;
+}
+.eco-site .metodologia-fechas dt {
+  color: var(--eco-bosque);
+  font-weight: 700;
+}
+.eco-site .metodologia-fechas dd {
+  margin: .2rem 0 0;
+}
+.eco-site .metodologia-seccion--coleccion {
+  display: block;
+}
+.eco-site .metodologia-seccion--coleccion > details:not([hidden]) {
+  border: 0;
+  border-block-start: 1px solid var(--eco-borde);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.eco-site .metodologia-seccion--coleccion > details > summary {
+  min-height: 54px;
+  padding-inline: .7rem;
+}
+.eco-site .metodologia-seccion--coleccion > details[open] > summary {
+  background: var(--eco-suave);
+}
+.eco-site .metodologia-seccion--creditos ul {
+  margin-block-start: .85rem;
+  padding-inline-start: 1.2rem;
+  list-style: disc;
+}
+.eco-site .metodologia-seccion--creditos li {
+  padding-block: .16rem;
+}
+.eco-site .metodologia-itinerarios a:focus-visible,
+.eco-site .metodologia-indice a:focus-visible {
+  outline: 2px solid var(--eco-foco);
+  outline-offset: 3px;
+}
+@media (max-width: 820px) {
+  .eco-site main.metodologia .metodologia-hero {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+  .eco-site .metodologia-itinerarios {
+    border-inline-start: 0;
+    padding-inline-start: 0;
+  }
+}
+@media (max-width: 720px) {
+  .eco-site .metodologia-indice nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .3rem;
+    overflow: visible;
+  }
+  .eco-site .metodologia-indice a {
+    min-height: 44px;
+    padding: .6rem;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 460px) {
+  .eco-site .metodologia-fechas dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

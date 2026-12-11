@@ -74,3 +74,15 @@ El aviso aparece plegado en el HTML. Conserva texto, sugerencias, cierre persist
 | Visor de conservación | Mapa, filtros de categoría, leyenda junto a fuentes, lista de áreas y consulta de ficha. | Los filtros se ajustan a varias filas. La ficha compacta conserva Escape y retorno de foco. Si falla la carga interactiva permanecen la lista y la alternativa estática. |
 
 La tipografía editorial distingue la entrada al visor y los títulos de consulta. Inter acompaña los controles, la leyenda, los metadatos y los datos de cada elemento. [Atlas interactivo](atlas-interactivo-v2.md)
+
+## Aplicación de la Fase 08 · Estudios y biblioteca
+
+| Componente | Composición y uso | Estados y criterios |
+| --- | --- | --- |
+| Lectura de un estudio | Pregunta, método, resultados de los autores, interpretación regional y límites. La referencia reúne el título original, la autoría y el DOI. | El fragmento lleva directamente a la lectura. El contexto distingue las observaciones compartidas entre estudios y ofrece accesos a la publicación y a la ficha del catálogo. |
+| Búsqueda bibliográfica | Campo de consulta, filtros de tema y tipo, conteo de resultados, ordenamiento y acción de restablecimiento. | El conteo y el estado vacío indican cómo continuar. Los filtros y su restablecimiento conservan acceso por teclado y se ajustan al ancho disponible. |
+| Ficha bibliográfica | Título con ancla, metadatos, contexto, previsualización cuando existe y acceso a la fuente original. | La colección y sus enlaces siguen disponibles con JavaScript desactivado. Las mejoras interactivas conservan el identificador de cada ficha. |
+| Copia y exportación | La acción de copiar indica el alcance de la referencia. El RIS se ofrece para Rockwell y Thomas con campos cotejados. | El estado de la acción informa si se copió la referencia. Los nombres, las tildes y el DOI proceden del texto original cotejado. |
+| Índice metodológico | Enlaces a criterios editoriales, cartografía y créditos, con una guía de fechas. | Sus fragmentos conservan las referencias anteriores. La guía explica observación, registro, publicación e incorporación al portal. |
+
+Los títulos editoriales usan Source Serif 4. La interfaz, los metadatos y las advertencias usan Inter. [Ciencia y conocimiento](ciencia-conocimiento-v2.md) · [Biblioteca digital](biblioteca-digital-v2.md)

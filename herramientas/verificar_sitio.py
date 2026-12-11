@@ -21,7 +21,7 @@ import generar_vista_atlas
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = 'https://ecoselva-madre-de-dios.github.io'
-PAGES = ('index.html', 'region.html', 'fuentes-metodologia.html', 'fichas/castana.html', 'historia.html', 'areas-protegidas.html', 'biblioteca.html', 'flora.html', 'territorio.html', 'ambiente.html', 'naturaleza.html', 'fauna.html')
+PAGES = ('index.html', 'region.html', 'fuentes-metodologia.html', 'fichas/castana.html', 'historia.html', 'areas-protegidas.html', 'biblioteca.html', 'flora.html', 'territorio.html', 'ambiente.html', 'naturaleza.html', 'fauna.html', 'ciencia.html')
 ENTRYPOINTS = PAGES + ('google46599e54e679b03a.html', 'robots.txt', 'sitemap.xml',
                       'tipografias/inter-OFL.txt', 'tipografias/source-serif-OFL.txt')
 
@@ -696,6 +696,16 @@ def verify():
             raise ValueError('Conservación: faltan los tres destinos de Inicio.')
 
         verify_biblioteca()
+        science = pages['ciencia.html']
+        required = {'investigaciones-destacadas', 'estudio-rockwell-2015', 'estudio-thomas-2017',
+                    'ciencia-biblioteca', 'ciencia-datos', 'metodos-investigacion',
+                    'ciencia-fuentes', 'colaboracion-cientifica'}
+        if not required.issubset(science.ids):
+            raise ValueError('Ciencia: faltan investigaciones, datos o lecturas previstas.')
+        origins = {'https://doi.org/10.1371/journal.pone.0135464', 'https://doi.org/10.1371/journal.pone.0183743'}
+        if not origins.issubset(science.anchors):
+            raise ValueError('Ciencia: faltan los enlaces a los artículos originales.')
+
         verify_territorio_educativo()
         atlas = pages['territorio.html']
         required_atlas_ids = {'atlas-mapa', 'atlas-guia', 'atlas-metadatos', 'atlas-lecturas',

@@ -365,3 +365,31 @@ html:has(:is(.eco-region-bridge,.eco-naturaleza-bridge):target) { scroll-behavio
   margin-block: .7rem 0;
   color: var(--eco-secundario);
 }
+
+.eco-portada .selva-investigaciones-contenido.portada-ciencia-breve {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+  gap: .85rem clamp(1.25rem, 5vw, 4rem);
+  align-items: start;
+}
+.eco-portada .portada-ciencia-intro p {
+  margin-block: .6rem .9rem;
+  max-width: 48ch;
+  color: var(--eco-blanco);
+}
+.eco-portada .portada-ciencia-accesos ul { list-style: none; margin: 0; padding: 0; }
+.eco-portada .portada-ciencia-accesos li { border-top: 1px solid rgb(255 255 255 / 30%); }
+.eco-portada .portada-ciencia-accesos a {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 .3em;
+  min-height: 44px;
+  padding-block: .3rem;
+  color: var(--eco-blanco);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+@media (max-width: 760px) {
+  .eco-portada .selva-investigaciones-contenido.portada-ciencia-breve { grid-template-columns: minmax(0,1fr); }
+}

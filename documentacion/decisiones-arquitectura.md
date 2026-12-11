@@ -84,3 +84,15 @@ El cierre del Atlas quedó registrado en `161c8d2c1ce68d2654fb34c21a745b39ec7696
 `areas-protegidas.html` ordena el contexto, la lectura de las superficies, las seis fichas de administración nacional y el visor de conservación. Los datos de área total y porción departamental conservan sus ámbitos. El visor temático y el Atlas regional mantienen fuentes, metodologías y alcances propios con enlaces en ambos sentidos. La información sensible sobre pueblos indígenas en aislamiento se trata según el [control de Áreas protegidas](control-areas-protegidas.md).
 
 El [informe de Ambiente y conservación](ambiente-conservacion-v2.md) acompaña la implementación local en `integracion/ecoselva-v2` sobre el punto de restauración de la Fase 06. Las rutas, referencias y datos conservan su trazabilidad. [Inventario de rutas](inventario-rutas.md)
+
+## Fase 07 · Punto de restauración
+
+El cierre local de Ambiente y conservación quedó registrado en `3b2f1a4fa1a16621ef46964553382d14599ff1a7`. El artefacto corregido `73c36534bfd7` sirve de base para la Fase 08, con doce rutas y 758 identificadores registrados. Las fichas de Áreas protegidas reúnen la categoría, el nombre y la lectura en una composición que evita repetir encabezados al desplegar. [Ambiente y conservación](ambiente-conservacion-v2.md)
+
+## Fase 08 · Ciencia y conocimiento
+
+`ciencia.html` concentra la interpretación editorial de las investigaciones, los métodos, los datos, las fuentes y la colaboración científica. Los estudios explicados de Rockwell y Thomas tienen fragmentos propios y enlazan con sus publicaciones originales y las fichas del catálogo. El contraste de Thomas reutiliza mediciones de Rockwell en un subconjunto de árboles. El contexto de estas lecturas se conserva también en Castaña y en Historia.
+
+`biblioteca.html` conserva los 78 registros. Los filtros separan tema y tipo documental. La copia bibliográfica señala las referencias parciales y la exportación RIS se limita a los dos artículos con metadatos cotejados. El catálogo se genera desde `datos/fuentes.json`. [Biblioteca digital](biblioteca-digital-v2.md)
+
+Inicio conserva `/#investigaciones` como acceso breve, con el video aportado y su control de pausa. Fuentes y metodología mantiene sus ocho bloques y añade una guía para leer las fechas y un acceso a créditos. Los indicadores y descargas de Castaña y los dos visores cartográficos conservan sus rutas. [Ciencia y conocimiento](ciencia-conocimiento-v2.md)

@@ -73,7 +73,15 @@ document.addEventListener('DOMContentLoaded', () => {
             if (document.fecha_documento) metadata.append(node('dt', '', 'Fecha o periodo del documento'), node('dd', '', document.fecha_documento));
             details.append(metadata, node('h4', '', 'Por qué lo usamos'), node('p', '', document.uso));
             const actions = node('div', 'eco-card-actions');
-            actions.append(external(document.pdf || document.url, document.pdf ? 'PDF original / descarga ↗' : 'Consultar fuente original ↗', 'eco-button'));
+            const original = external(document.pdf || document.url, document.pdf ? 'PDF original / descarga ↗' : 'Consultar fuente original ↗', 'eco-button');
+            actions.append(original);
+            if (trigger.closest('[data-biblioteca]')) {
+                const header = dialog.querySelector('.eco-modal-barra');
+                header.querySelector('.biblioteca-visor-original')?.remove();
+                original.classList.add('biblioteca-original-en-cuerpo');
+                const mobileOriginal = external(original.href, 'Abrir original ↗', 'eco-button biblioteca-visor-original');
+                header.querySelector('.eco-overlay-close').before(mobileOriginal);
+            }
             const context = node('a', 'eco-text-link', 'Ver el contexto en EcoSelva →'); context.href = new URL(document.contexto, ecoAssetsBase).href; actions.append(context);
             if (document.contextos?.length > 1) {
                 const contexts = node('details', 'eco-document-contexts');
@@ -119,6 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const source = document.getElementById(id); if (!source) return;
         event.preventDefault();
         contextViewer ||= createDialog('eco-context-viewer', 'eco-drawer eco-context-viewer', 'Contexto y fuente');
+        contextViewer.querySelector('.biblioteca-visor-original')?.remove();
         const content = contextViewer.querySelector('.eco-overlay-body'); content.replaceChildren();
         if (source.querySelector(':scope > summary')) content.append(node('h3', '', source.querySelector('summary').textContent));
         [...source.children].filter(element => element.tagName !== 'SUMMARY').forEach(element => content.append(clone(element)));
