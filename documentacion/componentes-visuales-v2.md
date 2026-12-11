@@ -86,3 +86,10 @@ La tipografía editorial distingue la entrada al visor y los títulos de consult
 | Índice metodológico | Enlaces a criterios editoriales, cartografía y créditos, con una guía de fechas. | Sus fragmentos conservan las referencias anteriores. La guía explica observación, registro, publicación e incorporación al portal. |
 
 Los títulos editoriales usan Source Serif 4. La interfaz, los metadatos y las advertencias usan Inter. [Ciencia y conocimiento](ciencia-conocimiento-v2.md) · [Biblioteca digital](biblioteca-digital-v2.md)
+
+## Fase 09 · Recorridos y prácticas
+
+- Los recorridos usan una rejilla editorial de listas, con preguntas y enlaces a materiales existentes.
+- La práctica incluye un grupo de radios, un botón de revisión, reinicio y una región de estado con texto explicativo. La solución usa un desplegable nativo. El foco vuelve a la primera opción al reiniciar.
+- Los diagramas conceptuales funcionan como figuras con listas en orden de lectura. El título y el texto describen la relación o secuencia. La fotografía de apertura conserva crédito, procedencia y licencia.
+- La impresión desde el enlace de una experiencia conserva tareas, opciones y fuentes. Las guías docentes se leen en su sección. [Aula EcoSelva](aula-ecoselva-v2.md)

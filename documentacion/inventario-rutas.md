@@ -17,6 +17,7 @@ Versión de referencia de producción `c0ad648`, con los destinos de la integrac
 | `/areas-protegidas.html` | Lecturas sobre conservación, seis fichas nacionales y visor temático |
 | `/ciencia.html` | Entrada temática, investigaciones explicadas, datos, métodos, fuentes y colaboración |
 | `/biblioteca.html` | 78 registros, búsqueda bibliográfica, filtros y fuentes originales |
+| `/aula.html` | Recorridos, actividades, glosario educativo y recursos para docentes |
 | `/fuentes-metodologia.html` | Evidencia editorial y cartográfica |
 | `/fichas/castana.html` | Ficha, indicadores y fuentes de la castaña |
 
@@ -50,7 +51,7 @@ Versión de referencia de producción `c0ad648`, con los destinos de la integrac
 | `/biblioteca.html` | 78 referencias y sus contextos | Ciencia y conocimiento | Misma ruta | H | Registro principal `datos/fuentes.json` y catálogo derivado | Vigente, con filtros por tema y tipo | `/#biblioteca` y cada `#titulo-*` |
 | `/ambiente.html#monitoreo` y `/fuentes-metodologia.html` | Métodos de campo, satélite, criterios y fuentes | Ciencia, con contexto ambiental en Ambiente | Mismos destinos | C | Fuentes, citas y advertencias científicas | Vigente | Puentes `#territorio-ciencia*` y referencias de Ambiente |
 | `/territorio.html#territorio-actividades` | Práctica de tres pasos | Aprende, dentro de Territorio | Mismo fragmento | G | Formulario, fotografía acreditada y respuestas HTML | Vigente | 2 puentes de actividad y 3 anclas de funciones |
-| `/flora.html#flora-recorrido`, `/historia.html#memoria`, `/fichas/castana.html#glosario` | Recorridos de plantas, preguntas históricas y glosario de la ficha | Ubicación original, acceso desde Aprende | Mismos fragmentos | G, C, D | Lecturas, preguntas, definiciones y notas | Vigente; recursos docentes y glosario amplio futuros | Puente de Flora y enlaces propios |
+| `/flora.html#flora-recorrido`, `/historia.html#memoria`, `/fichas/castana.html#glosario` | Recorridos de plantas, preguntas históricas y glosario de la ficha | Ubicación original, acceso desde Aprende | Mismos fragmentos | G, C, D | Lecturas, preguntas, definiciones y notas | Vigente, complementado por Aula | Puente de Flora y enlaces propios |
 | `/#quienes-somos`, `/#colabora`, `/#contacto` | Misión, visión, colaboración y contacto | Sobre EcoSelva | Mismos fragmentos | I | Datos de contacto, principios editoriales y créditos | Vigente; ficha institucional propia futura | Conservar los tres fragmentos |
 
 ## Revisión de los veinte destinos que diferían
@@ -209,7 +210,7 @@ Se conservan los IDs del HTML de Inicio. Los destinos son relativos a su raíz y
 | --- | --- |
 | `/#madre-de-dios-en-cifras` | Superficie aproximada, provincias y distritos con contexto de sus fuentes. |
 | `/#historias-amazonia` | Lecturas del paisaje y Castaña junto a las historias breves existentes. |
-| `/#aula-ecoselva` | Práctica de Territorio, recorridos de Flora, preguntas de Historia y glosario de Castaña. |
+| `/#aula-ecoselva` | Entrada breve a Aula EcoSelva, actividades y recursos para docentes. |
 | `#eco-pilot-title` | Resumen del comunicado compartido al que apunta el pie de cada ruta. |
 
 `/#explora-madre-de-dios` identifica un bloque independiente con una vista estática derivada del Atlas y acceso al visor. `/#conoce-madre-de-dios` identifica la entrada resumida a Nuestra región. Los estudios destacados siguen disponibles desde `/#investigaciones`. [Mapa de migración de Inicio](redisenio-portada-v2.md)
@@ -296,3 +297,17 @@ Los capítulos históricos de Ambiente, las referencias individuales y los fragm
 | `/biblioteca.html#titulo-doc-rockwell` y `#titulo-doc-thomas` | Fichas del catálogo con los accesos originales. |
 
 La Fase 08 agrega una ruta canónica a las doce de la Fase 07 y parte de sus 758 identificadores registrados. Se conservan los destinos de las citas y los enlaces a los originales. [Ciencia y conocimiento](ciencia-conocimiento-v2.md) · [Biblioteca digital](biblioteca-digital-v2.md)
+
+## Accesos de Aula EcoSelva · Fase 09
+
+| Ruta o fragmento | Propósito |
+| --- | --- |
+| `/aula.html` | Entrada de aprendizaje del menú Aprende y de Inicio. |
+| `#aula-recorridos` | Siete recorridos por tema con materiales en su ubicación principal. |
+| `#aula-actividades` | Índice de las seis experiencias y guía de los tres niveles. |
+| `#aula-reconocer-region`, `#aula-interpretar-paisaje`, `#aula-relaciones-bosque` | Experiencias de geografía, observación y ecosistemas. |
+| `#aula-interpretar-mapa`, `#aula-cambios-bosque`, `#aula-leer-investigacion` | Experiencias de cartografía, conservación y lectura científica. |
+| `#aula-glosario` | Dieciséis conceptos y navegación alfabética. |
+| `#aula-docentes` | Tres guías para trabajar con fuentes y preguntas. |
+
+[Aula EcoSelva e inventario educativo](aula-ecoselva-v2.md)

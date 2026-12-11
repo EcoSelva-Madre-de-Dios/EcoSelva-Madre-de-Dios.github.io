@@ -84,3 +84,10 @@ Las fases de diseño empiezan tras la revisión de la integración local. La aut
 - Biblioteca conserva los 78 registros, sus URL y anclas. Se comprueban la búsqueda, los filtros combinados, el restablecimiento, las citas parciales, la copia de referencias y el RIS de los dos artículos cotejados.
 - Fuentes y metodología conserva sus ocho bloques. La guía de fechas y los accesos a créditos facilitan la lectura de la procedencia de datos, imágenes y mapas.
 - La revisión local registra 13 rutas, los identificadores heredados, los datos y geometrías, los dos visores y las descargas de Castaña. Las pruebas incluyen navegación por teclado, lectura sin JavaScript, actualización PWA desde la Fase 07 y generación reproducible. [Ciencia y conocimiento](ciencia-conocimiento-v2.md) · [Biblioteca digital](biblioteca-digital-v2.md)
+
+## Criterios de salida de la fase 09
+
+- Cierre local de Ciencia y Biblioteca en `47bec5a7c5ce8eaa7a64a1539aec32c08bfbde86`, con base corregida `7da2bb2a343b`.
+- Aula está integrada en el menú Aprende, el buscador, Inicio y las lecturas temáticas. Reúne siete recorridos, seis actividades, 16 conceptos y tres guías docentes. [Aula EcoSelva](aula-ecoselva-v2.md)
+- Cada actividad conserva fuentes y explicaciones, ofrece alternativas sin JavaScript y permite imprimir la práctica desde su enlace directo. [Modelo pedagógico](modelo-pedagogico-v2.md)
+- Permanecen pendientes Firefox, Safari, dispositivos físicos, lectores de pantalla y visitantes reales, además del alcance de los recuentos de fauna citados por CEPLAN. Las propuestas de simplificación para la Fase 10 quedan registradas. [Rediseño de portada](redisenio-portada-v2.md)

@@ -6,7 +6,7 @@ const os = require('node:os');
 const path = require('node:path');
 const base = process.argv[2] || 'http://127.0.0.1:8765/';
 const sizes = [[1366,768],[1440,900],[1536,864],[1920,1080],[2560,1440],[1024,1024],[900,1024],[820,1024],[768,1024],[390,844],[412,915],[320,800]];
-const pages = ['index.html','region.html','naturaleza.html','flora.html','fauna.html','territorio.html','ambiente.html','historia.html','areas-protegidas.html','ciencia.html', 'biblioteca.html','fuentes-metodologia.html','fichas/castana.html'];
+const pages = ['index.html','region.html','naturaleza.html','flora.html','fauna.html','territorio.html','ambiente.html','historia.html','areas-protegidas.html','ciencia.html', 'biblioteca.html', 'aula.html','fuentes-metodologia.html','fichas/castana.html'];
 async function labels(page, selector) {
   const items = await page.locator(selector + ' .eco-atlas-label').evaluateAll(elements => elements.filter(e => e.dataset.atlasVisible === 'true').map(e => {
     const r = e.getBoundingClientRect(), m = e.getScreenCTM();

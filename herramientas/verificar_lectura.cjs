@@ -3,7 +3,7 @@ const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const base = process.argv[2] || 'http://127.0.0.1:8765/';
-const pages = ['index.html','region.html','naturaleza.html','flora.html','fauna.html','territorio.html','ambiente.html','historia.html','areas-protegidas.html','ciencia.html', 'biblioteca.html','fuentes-metodologia.html','fichas/castana.html'];
+const pages = ['index.html','region.html','naturaleza.html','flora.html','fauna.html','territorio.html','ambiente.html','historia.html','areas-protegidas.html','ciencia.html', 'biblioteca.html', 'aula.html','fuentes-metodologia.html','fichas/castana.html'];
 const faunaData = JSON.parse(fs.readFileSync('datos/fauna/fichas.json', 'utf8'));
 let browser;
 async function position(page, trigger, dialog, close) {
@@ -46,7 +46,9 @@ async function position(page, trigger, dialog, close) {
             source === 'images/conservacion/collpa.webp' && image.fetchPriority === 'high' && image.loading !== 'lazy';
           const aguaje = pageName === 'flora.html' && image.matches('.flora-presentacion img') &&
             source === 'images/aguaje-mauritia-bernard-dupont.jpg' && image.fetchPriority === 'high' && image.loading !== 'lazy';
-          const deferred = image.loading === 'lazy' || /logo/i.test(source) || hero || sandoval || manu || collpa || aguaje;
+          const aula = pageName === 'aula.html' && image.matches('.aula-foto-portada img') &&
+            source === 'images/conservacion/manu.webp' && image.fetchPriority === 'high' && image.loading !== 'lazy';
+          const deferred = aula || image.loading === 'lazy' || /logo/i.test(source) || hero || sandoval || manu || collpa || aguaje;
           return !image.hasAttribute('width') || !image.hasAttribute('height') || !deferred;
         }).map(image => image.getAttribute('src')), file);
       assert.deepEqual(invalidImages, [], 'Imágenes sin dimensiones/carga diferida: ' + file);
@@ -60,6 +62,10 @@ async function position(page, trigger, dialog, close) {
           photos.get(src) === 'region.html' && file === 'ambiente.html';
         const regionalManu = src === new URL('images/conservacion/manu.webp', base).pathname &&
           (file === 'region.html' || (file === 'areas-protegidas.html' && photos.get(src) === 'region.html'));
+        const manuEnAula = file === 'aula.html' && src === new URL('images/conservacion/manu.webp', base).pathname;
+        if (manuEnAula) {
+          assert.match(await page.locator('.aula-foto-portada figcaption').textContent(), /Erfil.*Wikimedia Commons.*CC BY-SA 4\.0/);
+        }
         if (file === 'region.html' && regionalManu) {
           const caption = page.locator('.region-hero figcaption');
           assert.match(await caption.textContent(), /Erfil.*Wikimedia Commons.*CC BY-SA 4\.0/);
@@ -72,7 +78,7 @@ async function position(page, trigger, dialog, close) {
         if (reuseOfCollpa) {
           assert.match(await page.locator('figcaption').filter({ hasText: 'Collpa Colorado' }).first().textContent(), /Olahgy.*CC BY-SA 4\.0/);
         }
-        assert(!photos.has(src) || reuseOfTambopata || reuseOfManuRibera || regionalManu || reuseOfCollpa, 'Fotografía repetida: '+src+' en '+photos.get(src)+' y '+file);
+        assert(!photos.has(src) || reuseOfTambopata || reuseOfManuRibera || regionalManu || reuseOfCollpa || manuEnAula, 'Fotografía repetida: '+src+' en '+photos.get(src)+' y '+file);
         if (reuseOfManuRibera) {
           assert.match(await page.locator('.ambiente-hero-visual figcaption').textContent(), /As578.*Wikimedia Commons.*CC BY-SA 2\.5/);
         }

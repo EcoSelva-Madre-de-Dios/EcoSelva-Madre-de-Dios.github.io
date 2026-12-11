@@ -95,3 +95,13 @@ Las lecturas de los cuatro resúmenes de la portada se consultan en [transformac
 La sección `/#investigaciones` presenta Ciencia y ofrece accesos a los [estudios explicados](../ciencia.html#investigaciones-destacadas), la [Biblioteca](../biblioteca.html) y [Fuentes y metodología](../fuentes-metodologia.html). El video aportado al proyecto permanece como fondo de la entrada, con su control de pausa y la preferencia de reducción de movimiento. Su procedencia sigue pendiente de confirmación.
 
 Ciencia reúne las lecturas de Rockwell y Thomas con los DOI y enlaces a sus referencias en Biblioteca. Mantiene el acceso a los datos de Castaña, los métodos y el canal existente de colaboración científica. [Inventario de rutas](inventario-rutas.md) · [Ciencia y conocimiento](ciencia-conocimiento-v2.md)
+
+## Fase 09 · Entrada a Aula
+
+Inicio conserva `#aula-ecoselva` y su título. El bloque breve ofrece la entrada canónica, actividades y recursos docentes. Las cuatro lecturas que presentaba la portada figuran en el índice, los recorridos o las guías de Aula y conservan su destino original. [Aula EcoSelva](aula-ecoselva-v2.md)
+
+## Propuestas para evaluar en la Fase 10
+
+- Revisar la repetición de Atlas, Biblioteca y Castaña entre «Seguir explorando» y los bloques temáticos. Probar qué accesos conviene presentar en cada punto con usuarios reales.
+- Comparar los distintos enlaces a Naturaleza y Conservación en «Todo está conectado» y en sus entradas temáticas. Preservar las relaciones explicadas y los enlaces directos cuando aporten una tarea propia.
+- Revisar las reiteraciones entre el índice temático, los accesos de Historia y las entradas de Nuestra región. Comprobar identificadores históricos, destinos equivalentes y lectura móvil antes de simplificar. [Inventario de rutas](inventario-rutas.md)

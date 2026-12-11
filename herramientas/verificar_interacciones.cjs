@@ -4,14 +4,14 @@ const { default: AxeBuilder } = require('@axe-core/playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const base = process.argv[2] || 'http://127.0.0.1:8765/';
-const pages = ['index.html', 'region.html', 'naturaleza.html', 'flora.html', 'fauna.html', 'territorio.html', 'ambiente.html', 'ciencia.html', 'biblioteca.html', 'historia.html', 'areas-protegidas.html', 'fichas/castana.html', 'fuentes-metodologia.html'];
+const pages = ['index.html', 'region.html', 'naturaleza.html', 'flora.html', 'fauna.html', 'territorio.html', 'ambiente.html', 'ciencia.html', 'biblioteca.html', 'aula.html', 'historia.html', 'areas-protegidas.html', 'fichas/castana.html', 'fuentes-metodologia.html'];
 const results = [];
 const sections = ['Nuestra región', 'Naturaleza', 'Atlas', 'Conservación', 'Ciencia', 'Aprende'];
 const primarySection = new Map([
     ['naturaleza.html', 'Naturaleza'], ['flora.html', 'Naturaleza'], ['fauna.html', 'Naturaleza'],
     ['fichas/castana.html', 'Naturaleza'], ['historia.html', 'Nuestra región'], ['region.html', 'Nuestra región'],
     ['territorio.html', 'Atlas'], ['ambiente.html', 'Conservación'], ['areas-protegidas.html', 'Conservación'],
-    ['ciencia.html', 'Ciencia'], ['biblioteca.html', 'Ciencia'], ['fuentes-metodologia.html', 'Ciencia']
+    ['ciencia.html', 'Ciencia'], ['biblioteca.html', 'Ciencia'], ['fuentes-metodologia.html', 'Ciencia'], ['aula.html', 'Aprende']
 ]);
 
 async function checkNavigation(page, file, width) {
@@ -35,7 +35,8 @@ async function checkNavigation(page, file, width) {
         assert.equal(await control.getAttribute('aria-expanded'), 'true');
     }
     assert(await nav.getByRole('link', { name: 'Sobre EcoSelva', exact: true }).isVisible());
-    assert.equal(await nav.locator('.selva-nav-mega-link').count(), 25);
+    assert.equal(await nav.locator('.selva-nav-mega-link').count(), 26);
+    assert.equal(await nav.locator('[data-nav-section="aprende"] a[href$="aula.html"]').count(), 1);
     await summaries.first().press('Enter');
     assert(await nav.getByRole('link', { name: /Historia regional/ }).isVisible());
     if (file === 'index.html') {

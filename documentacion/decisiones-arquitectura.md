@@ -96,3 +96,9 @@ El cierre local de Ambiente y conservación quedó registrado en `3b2f1a4fa1a166
 `biblioteca.html` conserva los 78 registros. Los filtros separan tema y tipo documental. La copia bibliográfica señala las referencias parciales y la exportación RIS se limita a los dos artículos con metadatos cotejados. El catálogo se genera desde `datos/fuentes.json`. [Biblioteca digital](biblioteca-digital-v2.md)
 
 Inicio conserva `/#investigaciones` como acceso breve, con el video aportado y su control de pausa. Fuentes y metodología mantiene sus ocho bloques y añade una guía para leer las fechas y un acceso a créditos. Los indicadores y descargas de Castaña y los dos visores cartográficos conservan sus rutas. [Ciencia y conocimiento](ciencia-conocimiento-v2.md)
+
+## Fase 09 · Aula EcoSelva
+
+`aula.html` reúne la navegación educativa y añade seis experiencias pequeñas. El paisaje de tres pasos se practica en Territorio y se amplía en Aula con una pregunta de evidencia. Historia conserva la cronología y sus reflexiones. Las preguntas abiertas de Historia se incorporan a la guía docente. El glosario educativo enlaza sus contextos y conserva el acceso al vocabulario especializado de Castaña.
+
+Las fichas de práctica usan controles nativos y explicaciones HTML. JavaScript actualiza una región de estado. Las respuestas se procesan localmente y no se incluyen etiquetas de Analytics en Aula. Los estilos de impresión permiten imprimir la experiencia seleccionada desde su URL con fragmento. [Modelo pedagógico](modelo-pedagogico-v2.md)

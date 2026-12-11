@@ -21,7 +21,7 @@ import generar_vista_atlas
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = 'https://ecoselva-madre-de-dios.github.io'
-PAGES = ('index.html', 'region.html', 'fuentes-metodologia.html', 'fichas/castana.html', 'historia.html', 'areas-protegidas.html', 'biblioteca.html', 'flora.html', 'territorio.html', 'ambiente.html', 'naturaleza.html', 'fauna.html', 'ciencia.html')
+PAGES = ('index.html', 'region.html', 'fuentes-metodologia.html', 'fichas/castana.html', 'historia.html', 'areas-protegidas.html', 'biblioteca.html', 'flora.html', 'territorio.html', 'ambiente.html', 'naturaleza.html', 'fauna.html', 'ciencia.html', 'aula.html')
 ENTRYPOINTS = PAGES + ('google46599e54e679b03a.html', 'robots.txt', 'sitemap.xml',
                       'tipografias/inter-OFL.txt', 'tipografias/source-serif-OFL.txt')
 
@@ -674,6 +674,10 @@ def verify():
     for entry in PAGES:
         html = (ROOT / entry).read_text(encoding='utf-8')
         head = html.split('<head>', 1)[1].split('</head>', 1)[0]
+        if entry == 'aula.html':
+            if re.search(r'google(?:tagmanager|.analytics)|\bgtag\s*\(|\bGTM-', html, re.I):
+                errors.append('Aula: la página de actividades educativas debe quedar libre de etiquetas de Analytics.')
+            continue
         if html.count('gtag/js?') != 1 or "gtag('config', 'G-0KG7JC82NV');" not in head or 'GTM-' in head:
             errors.append(f'{entry}: Analytics debe tener una sola instalación con ID G-0KG7JC82NV dentro de head.')
     try:
@@ -705,6 +709,12 @@ def verify():
         origins = {'https://doi.org/10.1371/journal.pone.0135464', 'https://doi.org/10.1371/journal.pone.0183743'}
         if not origins.issubset(science.anchors):
             raise ValueError('Ciencia: faltan los enlaces a los artículos originales.')
+
+        aula_ids = {'aula-recorridos', 'aula-actividades', 'aula-glosario', 'aula-docentes',
+                    'aula-reconocer-region', 'aula-interpretar-paisaje', 'aula-relaciones-bosque',
+                    'aula-interpretar-mapa', 'aula-cambios-bosque', 'aula-leer-investigacion'}
+        if not aula_ids.issubset(pages['aula.html'].ids):
+            raise ValueError('Aula: faltan destinos de recorridos, actividades, glosario o docentes.')
 
         verify_territorio_educativo()
         atlas = pages['territorio.html']

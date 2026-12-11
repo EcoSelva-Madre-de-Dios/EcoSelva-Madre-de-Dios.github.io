@@ -1,6 +1,6 @@
 # Arquitectura de información de EcoSelva 2.0
 
-La arquitectura aprobada en la Fase 01 incorpora Nuestra región, Naturaleza, el Atlas regional y las entradas de Ambiente y conservación y Ciencia y conocimiento. El propósito, los públicos y los principios permanentes se recogen en la [visión oficial](vision-ecoselva-v2.md).
+La arquitectura aprobada en la Fase 01 incorpora Nuestra región, Naturaleza, el Atlas regional y las entradas de Ambiente y conservación, Ciencia y conocimiento y Aula EcoSelva. El propósito, los públicos y los principios permanentes se recogen en la [visión oficial](vision-ecoselva-v2.md).
 
 ## Mapa del sitio
 
@@ -12,7 +12,7 @@ flowchart TD
     AT["Atlas interactivo"]
     CO["Ambiente y conservación"]
     CI["Ciencia y conocimiento · /ciencia.html"]
-    AP["Aprende · Aula EcoSelva"]
+    AP["Aprende · Aula EcoSelva · /aula.html"]
     SO["Sobre EcoSelva"]
     IN --> RE & NA & AT & CO & CI & AP & SO
     RE --> UB["Ubicación y provincias · /region.html#conoce-ubicacion y #conoce-provincias"]
@@ -40,7 +40,11 @@ flowchart TD
     ME -. "monitoreo ambiental" .-> AM
     DE -. "indicadores y descargas" .-> CA
     DE -. "metadatos cartográficos" .-> AT
-    AP --> AC["Práctica · /territorio.html#territorio-actividades"]
+    AP --> RO["Recorridos · /aula.html#aula-recorridos"]
+    AP --> EX["Actividades · /aula.html#aula-actividades"]
+    AP --> GL["Glosario · /aula.html#aula-glosario"]
+    AP --> DO["Recursos docentes · /aula.html#aula-docentes"]
+    AP -. "práctica de Territorio" .-> AC["/territorio.html#territorio-actividades"]
     AP -. "recorridos" .-> FL
     AP -. "preguntas de memoria" .-> HI
     AP -. "glosario y ficha" .-> CA
@@ -50,7 +54,7 @@ flowchart TD
     BB --> OR["Fuentes, catálogos y documentos originales"]
 ~~~
 
-El [inventario de rutas](inventario-rutas.md) detalla las trece rutas canónicas de la integración local, los capítulos, los fragmentos, los puentes y las dependencias. Los enlaces transversales llevan a una pieza existente en su ubicación principal.
+El [inventario de rutas](inventario-rutas.md) detalla las catorce rutas canónicas de la integración local, los capítulos, los fragmentos, los puentes y las dependencias. Los enlaces transversales llevan a una pieza existente en su ubicación principal.
 
 ## Función y alcance por categoría
 
@@ -62,7 +66,7 @@ El [inventario de rutas](inventario-rutas.md) detalla las trece rutas canónicas
 | Atlas interactivo | Visor regional de seis capas, visor de Áreas protegidas, explicaciones cartográficas. | Orientar por tarea y enlazar cada capa con su lectura y su fuente. | Nuevas capas solo tras revisión de geometría, método, procedencia y alcance. |
 | Ambiente y conservación | Entrada temática con presiones, métodos, respuestas y actividades. Áreas protegidas amplía el contexto de gestión con seis fichas nacionales y su visor. | Conectar los procesos con su evidencia y sus límites. El detalle de manejo forestal abre en Flora. | Material documentado sobre restauración y seguimiento con ámbito y fechas. |
 | Ciencia y conocimiento | Entrada temática con estudios explicados, Biblioteca con 78 referencias, datos, métodos, fuentes y colaboración. | Relacionar artículos, informes, mapas y recursos educativos. Los datos de Castaña y el Atlas conservan sus destinos. | Nuevas síntesis a medida que se cotejen sus fuentes y sus métodos. |
-| Aprende · Aula EcoSelva | Práctica de Territorio, recorridos de Flora, preguntas de Historia, lectura del Atlas y glosario de Castaña. | Agrupar por objetivo de aprendizaje y hacer visibles las fuentes, respuestas y alternativas HTML. | Guías docentes, infografías revisadas y glosario ambiental más amplio. |
+| Aprende · Aula EcoSelva | Siete recorridos, seis actividades, diagramas conceptuales, glosario y guías docentes. Las lecturas conservan su ubicación propia. | Incorporar observaciones de docentes, estudiantes y visitantes tras las pruebas de uso. | Más experiencias y guías en función de fuentes y necesidades comprobadas. |
 | Sobre EcoSelva | Propósito, misión, visión, colaboración, contacto, metodología y créditos en contexto. | Reunir principios y responsabilidad editorial con acceso secundario. | Página institucional propia cuando la información justifique una lectura autónoma. |
 
 La Biblioteca ofrece filtros separados por tema y tipo sobre los registros vigentes. El tipo identifica artículos científicos, publicaciones académicas, documentos institucionales, normas y recursos cartográficos. Cada ficha conserva la procedencia, la URL y sus contextos. Las referencias parciales se identifican y el RIS se limita a los dos estudios cotejados. [Biblioteca digital](biblioteca-digital-v2.md)
@@ -76,7 +80,7 @@ La Biblioteca ofrece filtros separados por tema y tipo sobre los registros vigen
 | Atlas | Atlas regional; Mapa de áreas protegidas; Fuentes de los mapas. |
 | Conservación | Ambiente de Madre de Dios; Áreas protegidas; Manejo del bosque. |
 | Ciencia | Ciencia e investigaciones, Biblioteca, Cómo se investiga y Fuentes y metodología. |
-| Aprende | Leer un paisaje; Recorridos de flora; Preguntas de historia; Glosario de la castaña. |
+| Aprende | Aula EcoSelva; Leer un paisaje; Recorridos de flora; Preguntas de historia; Glosario de la castaña. |
 
 El logotipo abre Inicio. Sobre EcoSelva tiene acceso secundario en la cabecera y el pie. El buscador permanece junto al menú. En móvil, el botón Menú descubre la misma lista. Los desplegables nativos admiten teclado y los destinos se conservan con JavaScript desactivado.
 

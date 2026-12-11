@@ -13,7 +13,7 @@ const pages = [
   'fauna.html',
   'historia.html',
   'areas-protegidas.html',
-  'ciencia.html', 'biblioteca.html',
+  'ciencia.html', 'biblioteca.html', 'aula.html',
   'fuentes-metodologia.html',
   'fichas/castana.html'
 ];

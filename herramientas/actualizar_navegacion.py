@@ -8,7 +8,7 @@ from datetime import date
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = (
     'ambiente.html', 'naturaleza.html', 'flora.html', 'fauna.html', 'territorio.html', 'historia.html', 'region.html',
-    'areas-protegidas.html', 'ciencia.html', 'biblioteca.html', 'fuentes-metodologia.html', 'fichas/castana.html',
+    'areas-protegidas.html', 'ciencia.html', 'biblioteca.html', 'aula.html', 'fuentes-metodologia.html', 'fichas/castana.html',
 )
 
 SECTIONS = (
@@ -44,6 +44,7 @@ SECTIONS = (
         ('fuentes-metodologia.html', 'Fuentes y metodología', 'Criterios, alcances y referencias.', 'datos'),
     )),
     ('aprende', 'Aprende', (
+        ('aula.html', 'Aula EcoSelva', 'Recorridos, actividades, glosario y recursos para docentes.', 'educacion'),
         ('territorio.html#territorio-actividades', 'Leer un paisaje', 'Práctica de observación e interpretación en tres pasos.', 'mapas'),
         ('flora.html#flora-recorrido', 'Recorridos de flora', 'Aprende cómo se usan y manejan las plantas.', 'flora'),
         ('historia.html#memoria', 'Preguntas de historia', 'Reflexiona a partir de la memoria y las fuentes.', 'documentos'),
@@ -150,7 +151,7 @@ def fragments(page):
     review_text = f'{day.day} de {months[day.month-1]} de {day.year}'
     header = '<!-- sitio:cabecera -->\n' + navigation(prefix, page) + '\n<!-- /sitio:cabecera -->'
     footer = f'''<!-- sitio:pie -->
-<footer class="eco-global-footer">{brand(prefix, motto=True)}<span class="eco-footer-review">Revisión de fuentes: <time datetime="{review}">{review_text}</time></span><nav aria-label="Enlaces del sitio"><a href="{prefix}index.html">Inicio</a><a href="{prefix}biblioteca.html">Biblioteca</a><a href="{prefix}fuentes-metodologia.html">Fuentes y metodología</a><a href="{prefix}index.html#quienes-somos">Sobre EcoSelva</a><a href="{prefix}index.html#colabora">Colabora</a><a href="mailto:ecoselvamadrededios@gmail.com">Contacto</a><a class="eco-pilot-reopen" href="#eco-pilot-title">Ver comunicado piloto</a><a href="#contenido">Volver al comienzo ↑</a></nav></footer>
+<footer class="eco-global-footer">{brand(prefix, motto=True)}<span class="eco-footer-review">Revisión de fuentes: <time datetime="{review}">{review_text}</time></span><nav aria-label="Enlaces del sitio"><a href="{prefix}index.html">Inicio</a><a href="{prefix}aula.html">Aula EcoSelva</a><a href="{prefix}biblioteca.html">Biblioteca</a><a href="{prefix}fuentes-metodologia.html">Fuentes y metodología</a><a href="{prefix}index.html#quienes-somos">Sobre EcoSelva</a><a href="{prefix}index.html#colabora">Colabora</a><a href="mailto:ecoselvamadrededios@gmail.com">Contacto</a><a class="eco-pilot-reopen" href="#eco-pilot-title">Ver comunicado piloto</a><a href="#contenido">Volver al comienzo ↑</a></nav></footer>
 <!-- /sitio:pie -->'''
     return header, footer
 
