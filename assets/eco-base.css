@@ -7253,7 +7253,7 @@ html:has(.eco-menu-v2) { scroll-padding-top: .5rem; }
 .eco-pilot-notice[hidden], .eco-pilot-close[hidden] { display: none !important; }
 .eco-pilot-notice__inner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) 44px;
   gap: .4rem;
   align-items: start;
   max-width: var(--eco-ancho);
@@ -7271,6 +7271,12 @@ html:has(.eco-menu-v2) { scroll-padding-top: .5rem; }
   padding-block: .3rem;
   list-style: none;
   cursor: pointer;
+}
+@media (max-width: 479px) {
+  .eco-site .eco-pilot-notice summary {
+    display: grid;
+    justify-items: start;
+  }
 }
 .eco-pilot-notice summary::-webkit-details-marker { display: none; }
 .eco-pilot-notice summary span,

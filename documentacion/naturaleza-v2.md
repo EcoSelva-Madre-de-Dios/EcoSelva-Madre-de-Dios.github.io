@@ -42,6 +42,6 @@ La revisión dirigida de la Fase 04 queda registrada en `61377bb55fe5336171e7e5b
 | Cartografía | Aprobada en 12 rutas y ocho tamaños. Las geometrías y los siete GeoJSON conservan sus blobs. |
 | PWA y caché | Aprobadas la suite unitaria y la actualización de `b8d9d5ee2975` a `da44d66ef70a` en Chromium. Comprobadas las páginas de Naturaleza, Flora, Fauna y Castaña y una consulta histórica de Fauna sin conexión. |
 | Reproducibilidad | Dos compilaciones de la versión `da44d66ef70a` contienen 143 archivos idénticos, incluido `.nojekyll`. |
-| Fuera de la revisión ejecutada | Firefox, Safari, lector de pantalla y dispositivos físicos. El alcance geográfico, el periodo y el método de los recuentos atribuidos a CEPLAN quedan pendientes de revisión científica. |
+| Fuera de la revisión ejecutada | Firefox, Safari, lector de pantalla y dispositivos físicos. La Fase 10.A rastreó las cifras citadas por CEPLAN. La compilación histórica tiene ámbito departamental, pero el periodo y el método de esos registros y la procedencia exacta de los recuentos de CEPLAN siguen sin confirmarse. [Control documental](control-fauna-ceplan.md). |
 
 `_site/fase-05/publicable/` contiene el artefacto probado. `_site/fase-05/capturas/` reúne primeras pantallas, Naturaleza completa, recorridos de Flora, fichas de los cuatro grupos, niveles de Castaña, la entrada de Inicio, menú y buscador. `_site/fase-05/resumen-visual.jpg` permite comparar los cuatro anchos.

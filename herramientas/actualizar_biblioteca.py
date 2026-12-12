@@ -144,12 +144,13 @@ def card(document):
 
 
 def render():
-    analytics = (ROOT / 'index.html').read_text(encoding='utf-8').split('<head>', 1)[1].split('<meta', 1)[0]
+    statistics = '<meta name="eco-estadisticas" content="G-0KG7JC82NV">'
     header, footer = fragments('biblioteca.html')
     types = sorted({doc['tipo'] for doc in DOCUMENTS}, key=str.casefold)
     metadata = json.dumps(VERIFIED_ARTICLES, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
     return f'''<!DOCTYPE html>
-<html lang="es-PE"><head>{analytics}<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#173c2d">
+<html lang="es-PE"><head>{statistics}
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#173c2d">
 <title>Biblioteca digital | EcoSelva Madre de Dios</title><meta name="description" content="Consulta estudios, mapas y documentos que respaldan las lecturas de EcoSelva sobre Madre de Dios.">
 <link rel="canonical" href="https://ecoselva-madre-de-dios.github.io/biblioteca.html">
 <meta property="og:url" content="https://ecoselva-madre-de-dios.github.io/biblioteca.html"><meta property="og:type" content="website"><meta property="og:title" content="Biblioteca digital | EcoSelva Madre de Dios"><meta property="og:description" content="Estudios, mapas y documentos con sus fuentes originales y el contexto donde se citan."><meta property="og:image" content="https://ecoselva-madre-de-dios.github.io/images/bg-hero.jpg"><meta property="og:image:width" content="2560"><meta property="og:image:height" content="1439"><meta property="og:image:alt" content="Vista de un lago rodeado de bosque, con una embarcación en primer plano."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ecoselva-madre-de-dios.github.io/images/bg-hero.jpg"><meta name="twitter:image:alt" content="Vista de un lago rodeado de bosque, con una embarcación en primer plano."><meta property="og:locale" content="es_PE"><link rel="icon" href="images/favicon-64.png" type="image/png">

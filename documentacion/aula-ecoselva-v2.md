@@ -24,6 +24,14 @@ La fotografía del río Manu procede del registro de imágenes de EcoSelva y lle
 - Genera el sitio con `python -B -X utf8 herramientas/actualizar_sitio.py`. Usa `python -B -X utf8 herramientas/preparar_publicacion.py _site/fase-09/vista` con un destino vacío. Sirve la carpeta con `python -m http.server 8785 --bind 127.0.0.1 --directory _site/fase-09/vista` y abre `http://127.0.0.1:8785/aula.html`.
 - La caché `ecoselva-v2-aula-1` incorpora la ruta y sus recursos. La portada mantiene el ancla `#aula-ecoselva` como entrada breve. [Rediseño de portada](redisenio-portada-v2.md)
 
+## Ajustes de la Fase 10.A
+
+El acceso principal de la cabecera lleva al índice de las seis actividades. El título y el objetivo quedan visibles al plegar una actividad. Su enlace directo lleva al panel con la lectura, la práctica, las explicaciones y las fuentes. El encabezado del glosario destaca el rango de letras seleccionado y las guías distinguen las preguntas, las lecturas y la evidencia.
+
+Las seis figuras combinan pictogramas, texto y listas. Los conectores señalan una secuencia o una relación conceptual según el tipo de figura. En los cambios del bosque se agrupan los cambios y las respuestas para comparar conceptos. La ficha de Castaña orienta la secuencia árbol, fruto, recolección y producto.
+
+Al imprimir el Aula sin un fragmento se incluyen las seis actividades. Al abrir un enlace directo el navegador puede imprimir la actividad correspondiente. El documento reúne las preguntas y las fuentes con los diagramas, las lecturas y los objetivos.
+
 ## Ampliaciones pendientes
 
 Las pruebas con docentes, estudiantes y visitantes ayudarán a ajustar consignas y ejemplos. Las actividades, los casos adicionales y los materiales que aún no se han preparado permanecen en la planificación. Se mantiene pendiente precisar qué abarcan los recuentos de fauna citados por CEPLAN. [Hoja de ruta](hoja-de-ruta-v2.md) · [Naturaleza](naturaleza-v2.md)

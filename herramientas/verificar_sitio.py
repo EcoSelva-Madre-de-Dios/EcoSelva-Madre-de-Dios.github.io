@@ -21,7 +21,7 @@ import generar_vista_atlas
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = 'https://ecoselva-madre-de-dios.github.io'
-PAGES = ('index.html', 'region.html', 'fuentes-metodologia.html', 'fichas/castana.html', 'historia.html', 'areas-protegidas.html', 'biblioteca.html', 'flora.html', 'territorio.html', 'ambiente.html', 'naturaleza.html', 'fauna.html', 'ciencia.html', 'aula.html')
+PAGES = ('index.html', 'region.html', 'fuentes-metodologia.html', 'fichas/castana.html', 'historia.html', 'areas-protegidas.html', 'biblioteca.html', 'flora.html', 'territorio.html', 'ambiente.html', 'naturaleza.html', 'fauna.html', 'ciencia.html', 'aula.html', 'sobre-ecoselva.html')
 ENTRYPOINTS = PAGES + ('google46599e54e679b03a.html', 'robots.txt', 'sitemap.xml',
                       'tipografias/inter-OFL.txt', 'tipografias/source-serif-OFL.txt')
 
@@ -228,16 +228,16 @@ def verify_conoce():
     regional = (ROOT / 'region.html').read_text(encoding='utf-8')
     home.feed(homepage)
     region.feed(regional)
-    editorial = ['inicio', 'madre-de-dios-en-cifras', 'conoce-madre-de-dios',
-                 'explora-madre-de-dios', 'historias-amazonia', 'aula-ecoselva',
-                 'ambiente', 'investigaciones', 'quienes-somos']
+    editorial = ['inicio', 'madre-de-dios-en-cifras', 'conoce-madre-de-dios', 'biodiversidad',
+                 'ambiente', 'investigaciones', 'explora-madre-de-dios', 'historias-amazonia',
+                 'aula-ecoselva', 'quienes-somos']
     if [id for id in home.sequence if id in editorial] != editorial:
         raise ValueError('Inicio: faltan secciones editoriales o cambiaron de orden.')
     modules = ('conoce-ubicacion', 'conoce-provincias', 'conoce-geografia',
                'conoce-historia', 'conoce-personas', 'region-aprender', 'region-fuentes')
     if any(region.parents.get(id) != ('conoce-madre-de-dios',) for id in modules):
         raise ValueError('Región: faltan secciones de la lectura regional.')
-    for id in ('explora-madre-de-dios', 'biodiversidad', 'ambiente', 'investigaciones', 'quienes-somos', 'colabora'):
+    for id in ('explora-madre-de-dios', 'biodiversidad', 'ambiente', 'investigaciones', 'quienes-somos'):
         if home.parents.get(id) != ():
             raise ValueError('Inicio: sección no independiente: ' + id)
     if 'fetchpriority="high"' not in homepage or 'id="portada-total-biblioteca"' not in homepage:
@@ -253,8 +253,11 @@ def verify_conoce():
             raise ValueError('Región: falta una ficha provincial: ' + id)
     if homepage.count('class="eco-legacy-bridge"') != 86 or homepage.count('class="eco-legacy-bridge eco-region-bridge"') != 21:
         raise ValueError('Inicio: faltan puentes históricos o accesos regionales.')
-    if 'href="mailto:ecoselvamadrededios@gmail.com"' not in homepage or 'selva-formulario-contacto' in homepage:
-        raise ValueError('Contacto: debe ofrecer un canal real, sin formulario simulado.')
+    about = (ROOT / 'sobre-ecoselva.html').read_text(encoding='utf-8')
+    if 'href="sobre-ecoselva.html#contacto"' not in homepage or 'href="mailto:ecoselvamadrededios@gmail.com"' not in about or 'selva-formulario-contacto' in homepage + about:
+        raise ValueError('Contacto: debe conservar su acceso en Inicio y ofrecer un canal real.')
+    if '<video' in homepage or 'id="investigaciones-video" controls' not in about:
+        raise ValueError('El audiovisual conserva un destino con reproducción manual en Sobre EcoSelva.')
     for name in ('conoce-peru.svg', 'conoce-limites.svg', 'conoce-relieve.svg', 'mapas/conoce-madre-de-dios-atlas.svg'):
         ET.parse(ROOT / 'images' / name)
     generar_vista_atlas.check_generated()
@@ -651,6 +654,10 @@ def verify():
         if entry in PAGES:
             if not page.metadata.get('description'):
                 errors.append(f'{entry}: falta la descripción de la página.')
+            if not all(page.metadata.get(key) for key in ('og:title', 'og:description', 'og:type', 'og:image:alt')):
+                errors.append(f'{entry}: metadatos sociales incompletos.')
+            if page.metadata.get('og:locale') != 'es_PE':
+                errors.append(f'{entry}: locale social incorrecto.')
             if page.metadata.get('og:url') != expected_url:
                 errors.append(f'{entry}: og:url debe coincidir con la URL canónica.')
             social_image = page.metadata.get('og:image', '')
@@ -671,15 +678,14 @@ def verify():
                 errors.append(f'{entry}: JSON inválido: {error}')
         if re.search(r'^\s*(?:<<<<<<<|=======|>>>>>>>)', html, re.M):
             errors.append(f'{entry}: conflicto de Git sin resolver.')
-    for entry in PAGES:
+    for entry, parsed in pages.items():
         html = (ROOT / entry).read_text(encoding='utf-8')
-        head = html.split('<head>', 1)[1].split('</head>', 1)[0]
-        if entry == 'aula.html':
-            if re.search(r'google(?:tagmanager|.analytics)|\bgtag\s*\(|\bGTM-', html, re.I):
-                errors.append('Aula: la página de actividades educativas debe quedar libre de etiquetas de Analytics.')
-            continue
-        if html.count('gtag/js?') != 1 or "gtag('config', 'G-0KG7JC82NV');" not in head or 'GTM-' in head:
-            errors.append(f'{entry}: Analytics debe tener una sola instalación con ID G-0KG7JC82NV dentro de head.')
+        if re.search(r'googletagmanager|google-analytics|\bgtag\s*\(|\bGTM-', html, re.I):
+            errors.append(f'{entry}: las estadísticas deben cargarse tras una autorización explícita.')
+        eligible = entry not in ('aula.html',)
+        expected = 'G-0KG7JC82NV' if eligible else None
+        if parsed.metadata.get('eco-estadisticas') != expected or html.count('name="eco-estadisticas"') != int(eligible):
+            errors.append(f'{entry}: configuración de estadísticas opcionales incoherente.')
     try:
         actualizar_assets.check_generated()
         actualizar_navegacion.check_generated()
@@ -765,7 +771,7 @@ def verify():
     if errors:
         print('\n'.join(errors), file=sys.stderr)
         return 1
-    print(f'Correcto: páginas, enlaces, indicadores/CSV, Analytics, mapa y {len(files)} archivos necesarios para publicar.')
+    print(f'Correcto: páginas, enlaces, indicadores/CSV, privacidad, mapa y {len(files)} archivos necesarios para publicar.')
     return 0
 
 

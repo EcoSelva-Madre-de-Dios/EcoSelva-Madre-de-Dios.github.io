@@ -105,3 +105,17 @@ Inicio conserva `#aula-ecoselva` y su título. El bloque breve ofrece la entrada
 - Revisar la repetición de Atlas, Biblioteca y Castaña entre «Seguir explorando» y los bloques temáticos. Probar qué accesos conviene presentar en cada punto con usuarios reales.
 - Comparar los distintos enlaces a Naturaleza y Conservación en «Todo está conectado» y en sus entradas temáticas. Preservar las relaciones explicadas y los enlaces directos cuando aporten una tarea propia.
 - Revisar las reiteraciones entre el índice temático, los accesos de Historia y las entradas de Nuestra región. Comprobar identificadores históricos, destinos equivalentes y lectura móvil antes de simplificar. [Inventario de rutas](inventario-rutas.md)
+
+## Portada consolidada · Fase 10.A
+
+La fotografía acreditada del lago Sandoval y las cifras de superficie, provincias y distritos preceden a cuatro entradas temáticas. El Atlas conserva su vista cartográfica y un acceso principal. Las historias de bosque, agua y castaña mantienen sus lecturas. Las seis curiosidades y sus citas siguen disponibles desde un desplegable. Aula conserva una entrada breve antes del cierre institucional.
+
+La misión, visión, colaboración, contacto, créditos y aviso de estadísticas se consultan en [Sobre EcoSelva](../sobre-ecoselva.html). El video de investigaciones conserva sus dos formatos y un control de reproducción manual en su destino propio. La reorganización retira fondos decorativos y accesos redundantes de Inicio. El [inventario](inventario-rutas.md) registra los enlaces históricos que siguen navegables.
+
+## Corrección de calidad · Fase 10.A.1
+
+Las cuatro entradas temáticas de Inicio comparten estructura, superficie clara y una retícula de cuatro, dos o una columna. Sus anclas conservan la navegación histórica. El contador de Biblioteca se mantiene junto a su unidad. Los estilos de las secciones anteriores quedan fuera de estas entradas, incluido el degradado heredado de Naturaleza.
+
+Sandoval mantiene la prioridad alta y el navegador elige cuándo decodificarla. Tambopata conserva la carga diferida y se dimensiona según su proporción 1280:801. La revisión visual espera la pintura verificable de ambas. El candidato local `3b5424810ac0` se comprobó con caché vacía y caliente, red limitada simulada, desplazamiento, movimiento reducido, JavaScript desactivado y actualización PWA.
+
+Las capturas, la procedencia, las huellas y el informe de validación se encuentran en `_site/fase-10a-1/EcoSelva-Candidato-Final.zip`.

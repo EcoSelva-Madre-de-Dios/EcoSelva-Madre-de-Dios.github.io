@@ -12,6 +12,8 @@ Cada experiencia integra un objetivo, una lectura breve, una tarea y un enlace a
 
 Los diagramas presentan secuencias y relaciones conceptuales mediante figuras y listas. En el mapa se conservan las geometrías y las leyendas del Atlas. En la lectura científica se indica cuándo dos estudios comparten mediciones. En Historia se trabaja con la cronología y sus fuentes mediante preguntas abiertas en la guía docente.
 
+Los pictogramas refuerzan la explicación textual. Los pasos conservan el orden de una lista numerada y las relaciones se describen con una lista de elementos. Los diagramas representan conceptos para la lectura y la discusión en clase.
+
 ## Actividades y retroalimentación
 
 ### Reconocer Madre de Dios

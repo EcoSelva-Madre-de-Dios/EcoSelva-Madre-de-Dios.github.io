@@ -13,7 +13,7 @@ const pages = [
   'fauna.html',
   'historia.html',
   'areas-protegidas.html',
-  'ciencia.html', 'biblioteca.html', 'aula.html',
+  'ciencia.html', 'biblioteca.html', 'aula.html', 'sobre-ecoselva.html',
   'fuentes-metodologia.html',
   'fichas/castana.html'
 ];
@@ -163,16 +163,27 @@ const verifyExperience = async browser => {
     assert(await eagle.getByText('Harpia harpyja', { exact: true }).isVisible());
   }
 
-  const chart = page.locator('.fauna-comparacion');
-  assert.equal(await chart.locator('.fauna-recuento').count(), 4, 'La comparación de fauna debe mostrar cuatro grupos');
-  assert.match(await chart.locator('figcaption').textContent(), /relativa al mayor recuento/);
-  const figures = await chart.locator('.fauna-recuento').evaluateAll(rows => rows.map(row => ({
-    count: Number(row.querySelector('[data-fauna-count]').textContent),
-    ratio: parseFloat(row.querySelector('.fauna-recuento-pista span').style.getPropertyValue('--fauna-proporcion'))
-  })));
-  assert.deepEqual(figures.map(record => record.count), [214, 755, 132, 124]);
-  for (const record of figures) assert(Math.abs(record.ratio - record.count * 100 / 755) < .051);
-  assert.match(await page.locator('#fauna-cifras').textContent(), /describir áreas naturales protegidas/);
+  const scope = page.locator('#fauna-cifras-alcance');
+  assert(await scope.isVisible(), 'La advertencia de alcance debe estar visible antes de abrir las cifras');
+  assert.match(await scope.textContent(), /no precisa el ámbito del recuento, el periodo ni el método/);
+  assert.match(await scope.textContent(), /no sustentan un total regional actual ni un inventario de las áreas protegidas/);
+  const sourceDisclosure = page.locator('details.fauna-comparacion');
+  assert.equal(await sourceDisclosure.getAttribute('open'), null);
+  await sourceDisclosure.locator('summary').press('Enter');
+  const figures = sourceDisclosure.getByRole('table', { name: 'Recuentos de especies que figuran en cada documento' });
+  assert(await figures.isVisible());
+  assert.deepEqual(await figures.getByRole('columnheader').allTextContents(), [
+    'Grupo', 'CEPLAN 2024', 'Estrategia regional 2014–2021'
+  ]);
+  assert.deepEqual(await figures.locator('tbody tr').evaluateAll(rows => rows.map(row => [
+    row.querySelector('th').textContent.trim(),
+    ...[...row.querySelectorAll('td')].map(cell => Number(cell.textContent))
+  ])), [
+    ['Mamíferos', 214, 214], ['Aves', 755, 755], ['Reptiles', 132, 123], ['Anfibios', 124, 124]
+  ]);
+  assert.equal(await sourceDisclosure.locator('a[href$="#page=23"]').count(), 1);
+  assert.equal(await sourceDisclosure.locator('a[href$="#page=14"]').count(), 1);
+  assert.equal(await sourceDisclosure.locator('.fauna-recuento-pista').count(), 0);
 
   // El service worker local se habilita solo en esta prueba para no alterar las
   // pruebas de fallos de red del atlas. En producción HTTPS sigue siendo automático.
@@ -215,20 +226,23 @@ const verifyExperience = async browser => {
 
   await assertAmbiente(browser);
 
-  const videoContext = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  const videoContext = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
   try {
     const research = await videoContext.newPage();
+    const videoRequests = [];
+    research.on('request', request => {
+      if (/investigaciones-ecoselva\.(?:mp4|webm)$/.test(request.url())) videoRequests.push(request.url());
+    });
     await research.goto(new URL('index.html', base).href);
-    await research.locator('#investigaciones').scrollIntoViewIfNeeded();
-    const video = research.locator('#investigaciones-video');
+    assert.equal(await research.locator('video').count(), 0, 'Inicio carece de vídeo de fondo');
+    await research.goto(new URL('sobre-ecoselva.html#investigaciones-video', base).href);
+    const video = research.locator('video#investigaciones-video');
+    assert(await video.evaluate(el => el.controls && el.paused && el.preload === 'none'));
+    assert.equal(videoRequests.length, 0, 'La navegación al vídeo no inicia una descarga');
+    await video.evaluate(el => el.play());
     await research.waitForFunction(() => document.getElementById('investigaciones-video').currentTime > 0.1);
-    await research.getByRole('button', { name: 'Pausar vídeo de fondo' }).press('Enter');
-    assert(await video.evaluate(element => element.paused));
-    await research.getByRole('button', { name: 'Reproducir vídeo de fondo' }).press('Enter');
-    await research.waitForFunction(() => !document.getElementById('investigaciones-video').paused);
-    await research.emulateMedia({ reducedMotion: 'reduce' });
-    await research.waitForFunction(() => document.getElementById('investigaciones-video').paused);
-    assert(!(await research.locator('[data-investigaciones-video-toggle]').isVisible()));
+    await video.evaluate(el => el.pause());
+    assert(await video.evaluate(el => el.paused));
   } finally {
     await videoContext.close();
   }

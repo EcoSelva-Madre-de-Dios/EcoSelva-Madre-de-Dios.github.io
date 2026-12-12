@@ -73,45 +73,52 @@ html:has(.eco-fauna-page) { scroll-behavior: auto; }
     border-block: 1px solid var(--eco-borde);
     background: var(--eco-suave);
 }
-.eco-fauna-page :is(.fauna-datos-contenido, .fauna-grupo) {
+.eco-fauna-page .fauna-grupo {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: clamp(1.2rem, 4vw, 3.5rem);
     align-items: start;
 }
-.eco-fauna-page .fauna-datos-contenido { align-items: center; }
-.eco-fauna-page .fauna-fuente-datos { font-size: var(--text-note); }
-.eco-fauna-page .fauna-comparacion {
-    max-width: 40rem;
-    margin: 0;
-}
-.eco-fauna-page .fauna-comparacion figcaption {
-    margin-block-end: .55rem;
-    padding: 0;
-    color: var(--eco-secundario);
-    font: 650 var(--text-note)/1.4 var(--font-body);
-}
-.eco-fauna-page .fauna-recuentos { display: grid; gap: .75rem; padding: 0; margin: 0; }
-.eco-fauna-page .fauna-recuento {
-    display: grid;
-    grid-template-columns: minmax(5.5rem, auto) minmax(1rem, 1fr) auto;
-    gap: .65rem;
-    align-items: center;
-    font-size: var(--text-note);
-}
-.eco-fauna-page .fauna-recuento strong {
+.eco-fauna-page .fauna-comparacion { max-width: 46rem; }
+.eco-fauna-page .fauna-comparacion summary {
+    min-block-size: 44px;
+    padding: .6rem .8rem;
+    border: 1px solid var(--eco-borde);
+    border-radius: 4px;
+    background: var(--eco-blanco);
     color: var(--eco-bosque);
+    cursor: pointer;
+    font-weight: 650;
+}
+.eco-fauna-page .fauna-comparacion > p { margin-block: 1rem; }
+.eco-fauna-page .fauna-recuentos {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
     font-variant-numeric: tabular-nums;
 }
-.eco-fauna-page .fauna-recuento-pista {
-    height: .44rem;
-    background: var(--eco-borde);
+.eco-fauna-page .fauna-recuentos caption {
+    padding-block: 0 .55rem;
+    color: var(--eco-secundario);
+    text-align: start;
+    font-weight: 600;
 }
-.eco-fauna-page .fauna-recuento-pista span {
-    display: block;
-    width: var(--fauna-proporcion);
-    height: 100%;
-    background: var(--eco-verde);
+.eco-fauna-page .fauna-recuentos :is(th, td) {
+    padding: .4rem clamp(.25rem, 1.5vw, .9rem);
+    border-bottom: 1px solid var(--eco-borde);
+    text-align: start;
+    overflow-wrap: anywhere;
+}
+.eco-fauna-page .fauna-recuentos th { font-weight: 650; }
+.eco-fauna-page .fauna-recuentos a,
+.eco-fauna-page .fauna-fuentes-datos a {
+    display: inline-block;
+    min-block-size: 24px;
+}
+.eco-fauna-page .fauna-fuentes-datos {
+    display: grid;
+    gap: .35rem;
+    padding-inline-start: 1.25rem;
 }
 .eco-fauna-page .fauna-casos { padding-block: var(--eco-seccion); }
 .eco-fauna-page .fauna-grupo {
@@ -192,7 +199,7 @@ html:has(.eco-fauna-page) { scroll-behavior: auto; }
     .eco-fauna-page .fauna-grupo:nth-of-type(even) .fauna-grupo-texto { grid-column: 2; }
 }
 @media (max-width: 800px) {
-    .eco-fauna-page :is(.fauna-datos-contenido, .fauna-grupo, .fauna-relacionados ul) {
+    .eco-fauna-page :is(.fauna-grupo, .fauna-relacionados ul) {
         grid-template-columns: minmax(0, 1fr);
     }
 }

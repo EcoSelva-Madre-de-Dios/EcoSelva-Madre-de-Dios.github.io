@@ -18,6 +18,7 @@ Versión de referencia de producción `c0ad648`, con los destinos de la integrac
 | `/ciencia.html` | Entrada temática, investigaciones explicadas, datos, métodos, fuentes y colaboración |
 | `/biblioteca.html` | 78 registros, búsqueda bibliográfica, filtros y fuentes originales |
 | `/aula.html` | Recorridos, actividades, glosario educativo y recursos para docentes |
+| `/sobre-ecoselva.html` | Iniciativa, misión, visión, colaboración, contacto, privacidad y recursos institucionales |
 | `/fuentes-metodologia.html` | Evidencia editorial y cartográfica |
 | `/fichas/castana.html` | Ficha, indicadores y fuentes de la castaña |
 
@@ -311,3 +312,15 @@ La Fase 08 agrega una ruta canónica a las doce de la Fase 07 y parte de sus 758
 | `#aula-docentes` | Tres guías para trabajar con fuentes y preguntas. |
 
 [Aula EcoSelva e inventario educativo](aula-ecoselva-v2.md)
+
+## Accesos consolidados · Fase 10.A
+
+| Ruta o fragmento anterior | Acceso vigente |
+| --- | --- |
+| `/#quienes-somos` | Presentación breve y enlace al propósito en `/sobre-ecoselva.html#quienes-somos`. |
+| `/#colabora` y `/#contacto` | Enlaces directos en la portada a `/sobre-ecoselva.html#colabora` y `/sobre-ecoselva.html#contacto`. |
+| `/#seguir-explorando`, `/#conexiones-titulo` y `/#explorar-titulo` | Accesos históricos a la sección de lecturas complementarias de Sobre EcoSelva. |
+| `/#investigaciones-video` | Acceso histórico al video con reproducción manual. [Material institucional](../sobre-ecoselva.html#investigaciones-video) |
+| `/#biblioteca` | Acceso al catálogo desde Ciencia en Inicio. |
+| `/sobre-ecoselva.html#privacidad` | Aviso y control de estadísticas opcionales. |
+| `/aula.html#aula-*` | Los enlaces profundos a actividades revelan su práctica y conservan las fuentes, la alternativa HTML y la impresión. |

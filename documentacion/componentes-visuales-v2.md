@@ -93,3 +93,9 @@ Los títulos editoriales usan Source Serif 4. La interfaz, los metadatos y las a
 - La práctica incluye un grupo de radios, un botón de revisión, reinicio y una región de estado con texto explicativo. La solución usa un desplegable nativo. El foco vuelve a la primera opción al reiniciar.
 - Los diagramas conceptuales funcionan como figuras con listas en orden de lectura. El título y el texto describen la relación o secuencia. La fotografía de apertura conserva crédito, procedencia y licencia.
 - La impresión desde el enlace de una experiencia conserva tareas, opciones y fuentes. Las guías docentes se leen en su sección. [Aula EcoSelva](aula-ecoselva-v2.md)
+
+## Fase 10.A · Consolidación
+
+La portada presenta entradas temáticas alineadas en una misma retícula. Aula combina pictogramas conceptuales y texto ordenado mediante secuencias, relaciones y contrastes. Los paneles tienen un control nativo y mantienen su enlace directo. Sobre EcoSelva utiliza un ancho editorial de lectura con la cabecera y el pie compartidos.
+
+El comunicado reserva el ancho del cierre y mantiene una estructura estable en móvil. La caja de búsqueda del Atlas ocupa su espacio durante la carga, se activa al llegar sus datos y conserva las alternativas estáticas. Las rutas, capas y huellas cartográficas se comprueban por separado.

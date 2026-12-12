@@ -17,54 +17,6 @@ document.addEventListener("DOMContentLoaded", () => {
         if (target?.dataset.ecoDestino) location.replace(target.dataset.ecoDestino);
     };
     followLegacyHash(); window.addEventListener("hashchange", followLegacyHash);
-    const researchVideo = document.querySelector(".selva-investigaciones-video");
-    if (researchVideo) {
-        const section = researchVideo.closest("#investigaciones");
-        const toggle = section.querySelector("[data-investigaciones-video-toggle]");
-        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-        const connection = navigator.connection;
-        let inView = false;
-        let loaded = false;
-        let pausedByReader = false;
-        let attempt = 0;
-        const motionAllowed = () => !reducedMotion.matches && !connection?.saveData && !["slow-2g", "2g"].includes(connection?.effectiveType);
-        const updateVideo = () => {
-            const token = ++attempt;
-            toggle.hidden = !motionAllowed();
-            toggle.textContent = pausedByReader ? "Reproducir vídeo de fondo" : "Pausar vídeo de fondo";
-            const allowed = inView && !document.hidden && !pausedByReader && motionAllowed();
-            if (!allowed) {
-                researchVideo.pause();
-                section.classList.remove("is-video-playing");
-                return;
-            }
-            if (!loaded) {
-                researchVideo.querySelectorAll("source[data-src]").forEach(source => { source.src = source.dataset.src; });
-                researchVideo.muted = true;
-                researchVideo.load();
-                loaded = true;
-            }
-            researchVideo.play().then(() => {
-                if (token === attempt && !researchVideo.paused) section.classList.add("is-video-playing");
-            }).catch(() => { if (token === attempt) section.classList.remove("is-video-playing"); });
-        };
-        toggle.addEventListener("click", () => {
-            pausedByReader = !pausedByReader;
-            updateVideo();
-        });
-        researchVideo.addEventListener("error", () => section.classList.remove("is-video-playing"));
-        researchVideo.addEventListener("waiting", () => section.classList.remove("is-video-playing"));
-        researchVideo.addEventListener("playing", () => {
-            if (motionAllowed() && inView && !document.hidden && !pausedByReader) section.classList.add("is-video-playing");
-        });
-        reducedMotion.addEventListener("change", updateVideo);
-        connection?.addEventListener("change", updateVideo);
-        document.addEventListener("visibilitychange", updateVideo);
-        if ("IntersectionObserver" in window) {
-            new IntersectionObserver(entries => { inView = entries[0].isIntersecting; updateVideo(); }, { threshold: 0.05 }).observe(section);
-        } else { inView = true; updateVideo(); }
-    }
-
     const currentYear = document.querySelector("#selva-anio-actual");
     if (currentYear) {
         currentYear.textContent = String(new Date().getFullYear());

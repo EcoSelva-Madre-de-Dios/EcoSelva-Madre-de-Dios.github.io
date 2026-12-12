@@ -44,9 +44,10 @@
         ['Interpretar una investigación', '/aula.html#aula-leer-investigacion', 'Actividad sobre métodos, resultados y limitaciones', 'aula investigación evidencia'],
         ['Glosario educativo', '/aula.html#aula-glosario', 'Conceptos de geografía, ecología, conservación e investigación', 'aula definiciones vocabulario'],
         ['Recursos para docentes', '/aula.html#aula-docentes', 'Preguntas, lecturas y evidencias para el aula', 'docente clase maestro profesor impresión'],
-        ['Sobre EcoSelva', '/#quienes-somos', 'Propósito, misión y visión', 'iniciativa educación ambiental'],
-        ['Colabora con EcoSelva', '/#colabora', 'Formas de participar y aportar', 'investigación colaborar'],
-        ['Contacto', '/#contacto', 'Consultas y sugerencias', 'correo email'],
+        ['Sobre EcoSelva', '/sobre-ecoselva.html', 'Propósito, misión y visión', 'iniciativa educación ambiental'],
+        ['Colabora con EcoSelva', '/sobre-ecoselva.html#colabora', 'Formas de participar y aportar', 'investigación colaborar'],
+        ['Contacto', '/sobre-ecoselva.html#contacto', 'Consultas y sugerencias', 'correo email'],
+        ['Estadísticas y privacidad', '/sobre-ecoselva.html#privacidad', 'Preferencias de medición del sitio', 'privacidad datos estadísticas cookies'],
         ['Inicio', '/', 'Portada de EcoSelva Madre de Dios', 'inicio']
     ];
 

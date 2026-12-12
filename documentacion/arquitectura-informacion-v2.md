@@ -13,7 +13,7 @@ flowchart TD
     CO["Ambiente y conservación"]
     CI["Ciencia y conocimiento · /ciencia.html"]
     AP["Aprende · Aula EcoSelva · /aula.html"]
-    SO["Sobre EcoSelva"]
+    SO["Sobre EcoSelva · /sobre-ecoselva.html"]
     IN --> RE & NA & AT & CO & CI & AP & SO
     RE --> UB["Ubicación y provincias · /region.html#conoce-ubicacion y #conoce-provincias"]
     RE --> GE["Geografía y personas · entradas en Región y lecturas en Territorio"]
@@ -48,13 +48,13 @@ flowchart TD
     AP -. "recorridos" .-> FL
     AP -. "preguntas de memoria" .-> HI
     AP -. "glosario y ficha" .-> CA
-    SO --> PR["Misión, visión y contacto · /#quienes-somos, #colabora, #contacto"]
+    SO --> PR["Misión, visión, contacto y preferencias · /sobre-ecoselva.html"]
     SO -. "principios y créditos" .-> FM
     CA --> DA["Indicadores de castaña · CSV y JSON"]
     BB --> OR["Fuentes, catálogos y documentos originales"]
 ~~~
 
-El [inventario de rutas](inventario-rutas.md) detalla las catorce rutas canónicas de la integración local, los capítulos, los fragmentos, los puentes y las dependencias. Los enlaces transversales llevan a una pieza existente en su ubicación principal.
+El [inventario de rutas](inventario-rutas.md) detalla las quince rutas canónicas de la integración local, los capítulos, los fragmentos, los puentes y las dependencias. Los enlaces transversales llevan a una pieza existente en su ubicación principal.
 
 ## Función y alcance por categoría
 
@@ -102,3 +102,7 @@ El logotipo abre Inicio. Sobre EcoSelva tiene acceso secundario en la cabecera y
 La profundidad funciona como criterio editorial flexible. La ficha de Castaña usa tramos explícitos; la Biblioteca sirve directamente a la consulta de evidencia; un mapa combina orientación, lectura y metadatos. Los [recorridos de usuario](recorridos-usuario-v2.md) y las [familias de plantillas](plantillas-editoriales-v2.md) desarrollan esos usos.
 
 El [informe de Ambiente y conservación](ambiente-conservacion-v2.md) reúne el rediseño de ambas rutas. La lectura de Ambiente distingue qué se observó, qué preguntas admite la evidencia y qué respuesta se documenta. Áreas protegidas distingue la categoría, la superficie total y la porción en Madre de Dios cuando existe un registro. Las seis fichas corresponden a la selección nacional documentada en el visor.
+
+## Consolidación editorial
+
+Inicio conserva los accesos temáticos y destaca el Atlas. Sobre EcoSelva agrupa el cierre institucional, la participación, el contacto, las estadísticas opcionales y el material audiovisual. Los fragmentos de Inicio conservan un acceso navegable a sus destinos. Aula revela cada práctica al llegar por su enlace profundo y reúne sus ayudas visuales y fuentes en el mismo panel. [Inventario de rutas](inventario-rutas.md)

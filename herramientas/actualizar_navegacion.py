@@ -8,7 +8,7 @@ from datetime import date
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = (
     'ambiente.html', 'naturaleza.html', 'flora.html', 'fauna.html', 'territorio.html', 'historia.html', 'region.html',
-    'areas-protegidas.html', 'ciencia.html', 'biblioteca.html', 'aula.html', 'fuentes-metodologia.html', 'fichas/castana.html',
+    'areas-protegidas.html', 'ciencia.html', 'biblioteca.html', 'aula.html', 'sobre-ecoselva.html', 'fuentes-metodologia.html', 'fichas/castana.html',
 )
 
 SECTIONS = (
@@ -108,10 +108,11 @@ def brand(prefix='', classes='eco-marca-v2', current='', motto=False):
 
 def navigation(prefix='', page='index.html', home=False):
     home_current = ' data-nav-page aria-current="page"' if home else ''
-    about_href = _target('index.html#quienes-somos', prefix, home)
+    about_href = prefix + 'sobre-ecoselva.html'
+    about_current = ' data-nav-page aria-current="page"' if page == 'sobre-ecoselva.html' else ''
     menu = '<ul class="selva-nav-principal">' + ''.join(
         _dropdown(prefix, page, home, *section) for section in SECTIONS
-    ) + f'<li><a class="eco-nav-secondary" href="{about_href}">Sobre EcoSelva</a></li></ul>'
+    ) + f'<li><a class="eco-nav-secondary" href="{about_href}"{about_current}>Sobre EcoSelva</a></li></ul>'
     return (
         '<header class="menu container eco-menu-v2">'
         + brand(prefix, classes='logo eco-marca-v2', current=home_current)
@@ -151,7 +152,7 @@ def fragments(page):
     review_text = f'{day.day} de {months[day.month-1]} de {day.year}'
     header = '<!-- sitio:cabecera -->\n' + navigation(prefix, page) + '\n<!-- /sitio:cabecera -->'
     footer = f'''<!-- sitio:pie -->
-<footer class="eco-global-footer">{brand(prefix, motto=True)}<span class="eco-footer-review">Revisión de fuentes: <time datetime="{review}">{review_text}</time></span><nav aria-label="Enlaces del sitio"><a href="{prefix}index.html">Inicio</a><a href="{prefix}aula.html">Aula EcoSelva</a><a href="{prefix}biblioteca.html">Biblioteca</a><a href="{prefix}fuentes-metodologia.html">Fuentes y metodología</a><a href="{prefix}index.html#quienes-somos">Sobre EcoSelva</a><a href="{prefix}index.html#colabora">Colabora</a><a href="mailto:ecoselvamadrededios@gmail.com">Contacto</a><a class="eco-pilot-reopen" href="#eco-pilot-title">Ver comunicado piloto</a><a href="#contenido">Volver al comienzo ↑</a></nav></footer>
+<footer class="eco-global-footer">{brand(prefix, motto=True)}<span class="eco-footer-review">Revisión de fuentes: <time datetime="{review}">{review_text}</time></span><nav aria-label="Enlaces del sitio"><a href="{prefix}index.html">Inicio</a><a href="{prefix}aula.html">Aula EcoSelva</a><a href="{prefix}biblioteca.html">Biblioteca</a><a href="{prefix}fuentes-metodologia.html">Fuentes y metodología</a><a href="{prefix}sobre-ecoselva.html">Sobre EcoSelva</a><a href="{prefix}sobre-ecoselva.html#colabora">Colabora</a><a href="{prefix}sobre-ecoselva.html#privacidad">Estadísticas y privacidad</a><a href="mailto:ecoselvamadrededios@gmail.com">Contacto</a><a class="eco-pilot-reopen" href="#eco-pilot-title">Ver comunicado piloto</a><a href="#contenido">Volver al comienzo ↑</a></nav></footer>
 <!-- /sitio:pie -->'''
     return header, footer
 

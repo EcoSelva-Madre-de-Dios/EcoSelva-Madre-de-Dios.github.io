@@ -61,6 +61,9 @@ async function load(url, mode) {
   offline = true;
   assert.equal(await load(navigation, 'navigate'), 'actual: ' + navigation);
   assert.equal(await load(home + '?otro=1', 'navigate'), 'portada anterior');
+  const unavailable = await load('https://example.com/ruta-sin-guardar.html', 'navigate');
+  assert.match(unavailable, /EcoSelva sin conexión/);
+  assert.match(unavailable, /Ir al inicio guardado/);
   let activation;
   handlers.activate({ waitUntil(promise) { activation = promise; } });
   await activation;

@@ -4,7 +4,7 @@ const { default: AxeBuilder } = require('@axe-core/playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const base = process.argv[2] || 'http://127.0.0.1:8765/';
-const pages = ['index.html', 'region.html', 'naturaleza.html', 'flora.html', 'fauna.html', 'territorio.html', 'ambiente.html', 'ciencia.html', 'biblioteca.html', 'aula.html', 'historia.html', 'areas-protegidas.html', 'fichas/castana.html', 'fuentes-metodologia.html'];
+const pages = ['index.html', 'region.html', 'naturaleza.html', 'flora.html', 'fauna.html', 'territorio.html', 'ambiente.html', 'ciencia.html', 'biblioteca.html', 'aula.html', 'sobre-ecoselva.html', 'historia.html', 'areas-protegidas.html', 'fichas/castana.html', 'fuentes-metodologia.html'];
 const results = [];
 const sections = ['Nuestra región', 'Naturaleza', 'Atlas', 'Conservación', 'Ciencia', 'Aprende'];
 const primarySection = new Map([
@@ -25,6 +25,8 @@ async function checkNavigation(page, file, width) {
     if (primarySection.has(file)) {
         assert.equal(await nav.locator('summary[aria-current="true"]').textContent(), primarySection.get(file));
         assert.equal(await nav.locator('a[aria-current="page"]').evaluate(link => new URL(link.href).pathname), new URL(file, base).pathname);
+    } else if (file === 'sobre-ecoselva.html') {
+        assert.equal(await nav.locator('a[aria-current="page"]').getAttribute('href'), 'sobre-ecoselva.html');
     } else {
         assert.equal(await header.locator('.logo').getAttribute('aria-current'), 'page');
     }
@@ -90,10 +92,34 @@ async function accessible(page, selector) {
             assert.equal(await page.locator('h1').count(), 1, file + ': un título principal');
             assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, file + ': desborde horizontal a ' + width);
             if ([390, 1440].includes(width)) await accessible(page);
+            if (file === 'historia.html' || file === 'areas-protegidas.html') {
+                const skip = page.getByRole('link', { name: 'Saltar al contenido', exact: true });
+                assert(await skip.evaluate(link => link.getBoundingClientRect().bottom <= 0));
+                await page.keyboard.press('Tab');
+                assert(await skip.evaluate(link => {
+                    const box = link.getBoundingClientRect();
+                    const topmost = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
+                    return document.activeElement === link && link.matches(':focus-visible') &&
+                        link.contains(topmost);
+                }), file + ': cabecera no cubre el enlace de salto enfocado');
+                await page.keyboard.press('Enter');
+                assert(await page.locator('main#contenido').evaluate(main => document.activeElement === main));
+                await page.goto(new URL(file, base).href);
+            }
             await checkNavigation(page, file, width);
         }
         await page.goto(new URL('index.html', base).href);
-        assert(await page.locator('a[href="mailto:ecoselvamadrededios@gmail.com"]').isVisible());
+        const nature = page.locator('.portada-temas #biodiversidad h2');
+        assert.equal(await nature.textContent(), 'Naturaleza');
+        assert(await nature.evaluate(node => {
+            const lineHeight = parseFloat(getComputedStyle(node).lineHeight);
+            return node.getBoundingClientRect().height <= lineHeight + 1;
+        }), 'Naturaleza cabe en una línea en la portada a ' + width + ' px');
+        const contact = page.locator('main a#contacto[href="sobre-ecoselva.html#contacto"]');
+        assert(await contact.isVisible());
+        await contact.press('Enter');
+        await page.waitForURL('**/sobre-ecoselva.html#contacto');
+        assert(await page.locator('#contacto a[href="mailto:ecoselvamadrededios@gmail.com"]').isVisible());
         await page.goto(new URL('region.html', base).href);
         const province = page.locator('.conoce-provincia').first();
         const provinceTrigger = province.locator('summary');
@@ -342,6 +368,9 @@ async function accessible(page, selector) {
     const gate = new Promise(resolve => { releaseMap = resolve; });
     await pendingPage.route('**/datos/presentacion/mapa-base.svg*', async route => { await gate; await route.continue(); });
     await pendingPage.goto(new URL('territorio.html', base).href);
+    const pendingLayers = pendingPage.locator('[data-atlas-panel="capas"]');
+    assert(!await pendingLayers.evaluate(panel => panel.open), 'Panel móvil plegado durante la carga');
+    await pendingLayers.locator('summary').press('Enter');
     await pendingPage.locator('[data-territorio-capa="humedales"]').check();
     await pendingPage.locator('[data-territorio-capa="bosques"]').check();
     await pendingPage.locator('[data-territorio-capa="rios"]').uncheck();
@@ -359,6 +388,7 @@ async function accessible(page, selector) {
     await pendingPage.locator('.selva-territorio-fuentes-abrir').click();
     await pendingPage.locator('#selva-territorio-fuentes-modal[open]').waitFor();
     await pendingPage.keyboard.press('Escape');
+    await pendingPage.locator('[data-atlas-panel="capas"] summary').press('Enter');
     await pendingPage.locator('[data-territorio-capa="bosques"]').check();
     await pendingPage.locator('[data-territorio-map-src] button').waitFor({ state: 'visible' });
     await pendingPage.unroute('**/datos/presentacion/mapa-base.svg*');
@@ -382,7 +412,13 @@ async function accessible(page, selector) {
         await page.goto(new URL(file, base).href);
         assert(await page.locator('main').isVisible());
         if (file === 'fauna.html') {
-            assert(await page.getByRole('heading', { name: 'Cifras de fauna citadas por CEPLAN' }).isVisible());
+            const documentary = page.locator('#fauna-cifras');
+            assert(await documentary.getByRole('heading', {level: 2}).isVisible());
+            await documentary.locator('details summary').press('Enter');
+            const captions = documentary.getByRole('table');
+            assert(await captions.getByRole('columnheader', {name: /CEPLAN/}).isVisible());
+            assert(await captions.getByRole('cell', {name:'132', exact:true}).isVisible());
+            assert(await captions.getByRole('cell', {name:'123', exact:true}).isVisible());
             assert.equal(await page.locator('details[data-fauna-especie] summary:visible').count(), 12);
         }
         if (file === 'flora.html') assert.equal(await page.locator('[data-flora-caso]:visible').count(), 5);

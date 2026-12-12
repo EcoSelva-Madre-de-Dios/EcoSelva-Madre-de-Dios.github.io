@@ -10,6 +10,14 @@ document.addEventListener("DOMContentLoaded", () => {
     revealReference(); window.addEventListener("hashchange", revealReference);
     const territory = document.querySelector(".selva-territorio-layout");
     if (territory) {
+        const layersPanel = territory.querySelector('[data-atlas-panel="capas"]');
+        const detailPanel = territory.querySelector('[data-atlas-panel="ficha"]');
+        const hashTarget = document.querySelector(":target");
+        if (matchMedia("(max-width: 700px)").matches) {
+            [layersPanel, detailPanel].forEach(panel => {
+                if (panel && !panel.contains(hashTarget)) panel.open = false;
+            });
+        }
         let exploreTopic = null, pendingTopic = null;
         let requestedMode = null;
         let topics, forestData, forestDescriptions, lectura, atlasPresentation, administrativeData;
@@ -50,11 +58,6 @@ document.addEventListener("DOMContentLoaded", () => {
             const resetButton = territory.querySelector(".territorio-restablecer");
             const layerStatus = territory.querySelector("[data-territorio-capas-status]");
             const searchHost = territory.querySelector("[data-territorio-buscador]");
-            const layersPanel = territory.querySelector('[data-atlas-panel="capas"]');
-            const detailPanel = territory.querySelector('[data-atlas-panel="ficha"]');
-            if (matchMedia("(max-width: 700px)").matches) {
-                [layersPanel, detailPanel].forEach(panel => { if (panel) panel.open = false; });
-            }
             const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
             const thematicInputs = [...territory.querySelectorAll("[data-territorio-capa]")];
             const overlayInputs = [...territory.querySelectorAll("[data-territorio-overlay-toggle]")];
@@ -526,21 +529,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 updateStatus();
             }));
             if (searchHost) {
-                const form = node("form", "atlas-busqueda-form");
-                form.setAttribute("role", "search");
-                form.setAttribute("aria-label", "Búsqueda cartográfica");
-                const label = node("label", "atlas-busqueda-label", "Buscar en el Atlas regional");
-                const input = node("input", "territorio-busqueda-global");
-                input.type = "search";
-                input.placeholder = "Ej. Iberia, río Tambopata";
-                input.autocomplete = "off";
-                const button = node("button", "atlas-busqueda-enviar", "Buscar");
-                button.type = "submit";
-                const status = node("p", "atlas-busqueda-estado");
-                status.id = "atlas-busqueda-estado";
-                status.setAttribute("role", "status");
-                input.setAttribute("aria-describedby", status.id);
-                const list = node("ul", "atlas-busqueda-resultados");
+                const form = searchHost.querySelector("form");
+                const input = form.querySelector("input");
+                const button = form.querySelector("button");
+                const status = form.querySelector("p");
+                const list = form.querySelector("ul");
                 const catalog = Object.keys(topics).sort((first, second) => topics[first].name.localeCompare(topics[second].name, "es"));
                 let pending = false;
                 const revealResult = async (key, trigger) => {
@@ -613,11 +606,8 @@ document.addEventListener("DOMContentLoaded", () => {
                     else if (hit) hit.focus();
                     else input.focus();
                 });
-                label.append(input);
-                const controls = node("div", "atlas-busqueda-controles");
-                controls.append(label, button);
-                form.append(controls, status, list);
-                searchHost.replaceChildren(form);
+                input.disabled = false;
+                button.disabled = false;
                 render();
             }
             territory.addEventListener("keydown", event => {

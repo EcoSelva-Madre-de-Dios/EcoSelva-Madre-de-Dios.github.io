@@ -9,7 +9,13 @@ from unicodedata import normalize
 ROOT = Path(__file__).resolve().parents[1]
 PAGE = ROOT / 'fauna.html'
 MODEL = ROOT / 'datos/fauna/fichas.json'
-CIFRAS_CEPLAN = {'mamiferos': 214, 'aves': 755, 'reptiles': 132, 'anfibios': 124}
+# Transcripción de CEPLAN (2024, p. 23) y de la Estrategia Regional (p. 14).
+CIFRAS_DOCUMENTALES = {
+    'mamiferos': (214, 214),
+    'aves': (755, 755),
+    'reptiles': (132, 123),
+    'anfibios': (124, 124),
+}
 
 
 def species_id(name):
@@ -72,15 +78,20 @@ def group_section(key, group):
 
 
 def figures(model):
-    maximum = max(CIFRAS_CEPLAN.values())
-    rows = ['        <ul class="fauna-recuentos">']
-    for key, value in CIFRAS_CEPLAN.items():
+    rows = [
+        '        <table class="fauna-recuentos" aria-describedby="fauna-cifras-alcance">',
+        '          <caption>Recuentos de especies que figuran en cada documento</caption>',
+        '          <thead><tr><th scope="col">Grupo</th><th scope="col">CEPLAN 2024</th>'
+        '<th scope="col">Estrategia regional 2014–2021</th></tr></thead>',
+        '          <tbody>',
+    ]
+    for key, (ceplan, strategy) in CIFRAS_DOCUMENTALES.items():
         rows.append(
-            f'          <li class="fauna-recuento"><a href="#fauna-{key}">{escape(model[key]["name"])}</a>'
-            f'<span class="fauna-recuento-pista" aria-hidden="true"><span style="--fauna-proporcion:{value / maximum:.1%}"></span></span>'
-            f'<strong data-fauna-count="{value}">{value}</strong></li>'
+            f'            <tr class="fauna-recuento"><th scope="row"><a href="#fauna-{key}">'
+            f'{escape(model[key]["name"])}</a></th><td data-fauna-count="{ceplan}">{ceplan}</td>'
+            f'<td>{strategy}</td></tr>'
         )
-    rows.append('        </ul>')
+    rows.extend(['          </tbody>', '        </table>'])
     return '\n'.join(rows)
 
 

@@ -3,7 +3,7 @@ const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const base = process.argv[2] || 'http://127.0.0.1:8765/';
-const pages = ['index.html','region.html','naturaleza.html','flora.html','fauna.html','territorio.html','ambiente.html','historia.html','areas-protegidas.html','ciencia.html', 'biblioteca.html', 'aula.html','fuentes-metodologia.html','fichas/castana.html'];
+const pages = ['index.html','region.html','naturaleza.html','flora.html','fauna.html','territorio.html','ambiente.html','historia.html','areas-protegidas.html','ciencia.html', 'biblioteca.html', 'aula.html', 'sobre-ecoselva.html','fuentes-metodologia.html','fichas/castana.html'];
 const faunaData = JSON.parse(fs.readFileSync('datos/fauna/fichas.json', 'utf8'));
 let browser;
 async function position(page, trigger, dialog, close) {
@@ -109,6 +109,7 @@ async function position(page, trigger, dialog, close) {
     assert(await page.locator('#fuente-ese-eja').evaluate(element => document.activeElement === element));
     await page.goto(new URL('index.html',base).href,{waitUntil:'domcontentloaded'});
     assert.equal(await page.locator('[data-fauna-especie]').count(),0,'Inicio duplica las fichas de Fauna');
+    await page.locator('#portada-curiosidades summary').press('Enter');
     await position(page,page.locator('.selva-flip-toggle').first(),'#selva-historia-modal','.selva-historia-cerrar');
     assert.equal(await page.locator('#inicio a[href="region.html"]').count(),1,'Acceso del héroe duplicado');
     assert.equal(await page.locator('img[src="images/castana.jpg"]').count(),0,'Foto sin relación con uso sostenible');

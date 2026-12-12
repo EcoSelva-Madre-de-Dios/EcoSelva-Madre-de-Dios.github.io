@@ -84,54 +84,6 @@ document.addEventListener("DOMContentLoaded", () => {
         if (target?.dataset.ecoDestino) location.replace(target.dataset.ecoDestino);
     };
     followLegacyHash(); window.addEventListener("hashchange", followLegacyHash);
-    const researchVideo = document.querySelector(".selva-investigaciones-video");
-    if (researchVideo) {
-        const section = researchVideo.closest("#investigaciones");
-        const toggle = section.querySelector("[data-investigaciones-video-toggle]");
-        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-        const connection = navigator.connection;
-        let inView = false;
-        let loaded = false;
-        let pausedByReader = false;
-        let attempt = 0;
-        const motionAllowed = () => !reducedMotion.matches && !connection?.saveData && !["slow-2g", "2g"].includes(connection?.effectiveType);
-        const updateVideo = () => {
-            const token = ++attempt;
-            toggle.hidden = !motionAllowed();
-            toggle.textContent = pausedByReader ? "Reproducir vídeo de fondo" : "Pausar vídeo de fondo";
-            const allowed = inView && !document.hidden && !pausedByReader && motionAllowed();
-            if (!allowed) {
-                researchVideo.pause();
-                section.classList.remove("is-video-playing");
-                return;
-            }
-            if (!loaded) {
-                researchVideo.querySelectorAll("source[data-src]").forEach(source => { source.src = source.dataset.src; });
-                researchVideo.muted = true;
-                researchVideo.load();
-                loaded = true;
-            }
-            researchVideo.play().then(() => {
-                if (token === attempt && !researchVideo.paused) section.classList.add("is-video-playing");
-            }).catch(() => { if (token === attempt) section.classList.remove("is-video-playing"); });
-        };
-        toggle.addEventListener("click", () => {
-            pausedByReader = !pausedByReader;
-            updateVideo();
-        });
-        researchVideo.addEventListener("error", () => section.classList.remove("is-video-playing"));
-        researchVideo.addEventListener("waiting", () => section.classList.remove("is-video-playing"));
-        researchVideo.addEventListener("playing", () => {
-            if (motionAllowed() && inView && !document.hidden && !pausedByReader) section.classList.add("is-video-playing");
-        });
-        reducedMotion.addEventListener("change", updateVideo);
-        connection?.addEventListener("change", updateVideo);
-        document.addEventListener("visibilitychange", updateVideo);
-        if ("IntersectionObserver" in window) {
-            new IntersectionObserver(entries => { inView = entries[0].isIntersecting; updateVideo(); }, { threshold: 0.05 }).observe(section);
-        } else { inView = true; updateVideo(); }
-    }
-
     const currentYear = document.querySelector("#selva-anio-actual");
     if (currentYear) {
         currentYear.textContent = String(new Date().getFullYear());
@@ -900,9 +852,10 @@ document.addEventListener('DOMContentLoaded', () => {
         ['Interpretar una investigación', '/aula.html#aula-leer-investigacion', 'Actividad sobre métodos, resultados y limitaciones', 'aula investigación evidencia'],
         ['Glosario educativo', '/aula.html#aula-glosario', 'Conceptos de geografía, ecología, conservación e investigación', 'aula definiciones vocabulario'],
         ['Recursos para docentes', '/aula.html#aula-docentes', 'Preguntas, lecturas y evidencias para el aula', 'docente clase maestro profesor impresión'],
-        ['Sobre EcoSelva', '/#quienes-somos', 'Propósito, misión y visión', 'iniciativa educación ambiental'],
-        ['Colabora con EcoSelva', '/#colabora', 'Formas de participar y aportar', 'investigación colaborar'],
-        ['Contacto', '/#contacto', 'Consultas y sugerencias', 'correo email'],
+        ['Sobre EcoSelva', '/sobre-ecoselva.html', 'Propósito, misión y visión', 'iniciativa educación ambiental'],
+        ['Colabora con EcoSelva', '/sobre-ecoselva.html#colabora', 'Formas de participar y aportar', 'investigación colaborar'],
+        ['Contacto', '/sobre-ecoselva.html#contacto', 'Consultas y sugerencias', 'correo email'],
+        ['Estadísticas y privacidad', '/sobre-ecoselva.html#privacidad', 'Preferencias de medición del sitio', 'privacidad datos estadísticas cookies'],
         ['Inicio', '/', 'Portada de EcoSelva Madre de Dios', 'inicio']
     ];
 
@@ -1350,4 +1303,84 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         observer.observe(canvas, { childList: true, subtree: true });
     });
+})();
+
+/* estadisticas.js */
+(() => {
+    'use strict';
+    const measurement = document.querySelector('meta[name="eco-estadisticas"]')?.content;
+    if (!measurement) return;
+    const canonical = document.querySelector('link[rel="canonical"]');
+    const publicSite = canonical && new URL(canonical.href).origin === location.origin;
+
+    const preference = 'ecoselva-estadisticas';
+    const disabled = 'ga-disable-' + measurement;
+    const scriptUrl = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(measurement);
+    let active = false;
+    let loaded = false;
+
+    const readPreference = () => {
+        try { return localStorage.getItem(preference) === 'si'; }
+        catch { return false; }
+    };
+
+    function startMeasurement() {
+        if (loaded) return;
+        const locationForReport = new URL(window.location.pathname, window.location.origin);
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { window.dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', measurement, {
+            send_page_view: false,
+            allow_google_signals: false,
+            allow_ad_personalization_signals: false,
+            page_location: locationForReport.href,
+            page_referrer: ''
+        });
+        gtag('event', 'page_view', { page_location: locationForReport.href, page_referrer: '' });
+
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = scriptUrl;
+        script.referrerPolicy = 'no-referrer';
+        document.head.append(script);
+        loaded = true;
+    }
+
+    const container = document.querySelector('[data-eco-estadisticas-control]');
+    const button = container ? document.createElement('button') : null;
+    const status = container ? document.createElement('p') : null;
+
+    function update(enabled) {
+        active = enabled;
+        window[disabled] = !enabled;
+        if (enabled && publicSite) startMeasurement();
+        if (button) button.textContent = enabled ? 'Desactivar estadísticas' : 'Activar estadísticas';
+    }
+
+    if (container && !publicSite) {
+        container.textContent = 'Las estadísticas permanecen desactivadas en la vista local.';
+    } else if (button && status) {
+        button.type = 'button';
+        button.className = 'eco-button';
+        status.setAttribute('role', 'status');
+        container.append(button, status);
+
+        button.addEventListener('click', () => {
+            const allow = !active;
+            try {
+                localStorage.setItem(preference, allow ? 'si' : 'no');
+            } catch {
+                status.textContent = 'El navegador impidió guardar la preferencia.';
+                return;
+            }
+            update(allow);
+            status.textContent = allow ? 'Estadísticas activadas en este navegador.' : 'Estadísticas desactivadas en este navegador.';
+        });
+    }
+
+    window.addEventListener('storage', event => {
+        if (event.key === preference || event.key === null) update(readPreference());
+    });
+    update(readPreference());
 })();

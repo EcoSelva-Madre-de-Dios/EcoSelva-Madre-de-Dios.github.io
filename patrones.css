@@ -18,7 +18,7 @@
 }
 
 /* Biodiversidad: composiciÃ³n visual compartida por Flora y Fauna. */
-.eco-site #biodiversidad {
+.eco-site #biodiversidad:not(:where(.portada-temas > section)) {
   position: relative;
   max-width: min(1440px, calc(100% - 32px));
   margin-inline: auto;

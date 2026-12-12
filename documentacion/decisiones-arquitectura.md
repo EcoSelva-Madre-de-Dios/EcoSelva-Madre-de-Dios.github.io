@@ -102,3 +102,11 @@ Inicio conserva `/#investigaciones` como acceso breve, con el video aportado y s
 `aula.html` reúne la navegación educativa y añade seis experiencias pequeñas. El paisaje de tres pasos se practica en Territorio y se amplía en Aula con una pregunta de evidencia. Historia conserva la cronología y sus reflexiones. Las preguntas abiertas de Historia se incorporan a la guía docente. El glosario educativo enlaza sus contextos y conserva el acceso al vocabulario especializado de Castaña.
 
 Las fichas de práctica usan controles nativos y explicaciones HTML. JavaScript actualiza una región de estado. Las respuestas se procesan localmente y no se incluyen etiquetas de Analytics en Aula. Los estilos de impresión permiten imprimir la experiencia seleccionada desde su URL con fragmento. [Modelo pedagógico](modelo-pedagogico-v2.md)
+
+## Fase 10.A · Portada, privacidad y caché
+
+La ruta `sobre-ecoselva.html` concentra el desarrollo institucional de Inicio. Los identificadores históricos siguen en Inicio para que los enlaces anteriores conserven su función. El menú, los pies, el buscador y el sitemap enlazan la página canónica.
+
+La etiqueta de estadísticas deja de cargarse como script inmediato. El visitante puede conceder o revocar la autorización en el dominio público. La medición explícita usa la ruta sin parámetros ni fragmentos. El código excluye Aula y la vista local. El ensayo se realiza con solicitudes simuladas. [Documentación de Google sobre datos de Analytics](https://support.google.com/analytics/answer/6004245)
+
+El trabajador de servicio conserva los recursos esenciales y ofrece un mensaje específico si la página solicitada no está guardada. Se verifica su actualización desde la base de la Fase 09 y desde los recursos esenciales de la versión pública precedente.

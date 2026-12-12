@@ -915,7 +915,10 @@
 .atlas-regional .selva-territorio-layout:has([data-atlas-panel="capas"]:not([open])) { --atlas-cap: minmax(125px, .55fr); }
 .atlas-regional .selva-territorio-layout:has([data-atlas-panel="ficha"]:not([open])) { --atlas-ficha: minmax(125px, .55fr); }
 .atlas-busqueda { grid-area: buscar; min-width: 0; }
-.atlas-busqueda:empty { display: none; }
+@media (scripting: none) {
+    .atlas-busqueda-form { display: none; }
+}
+.atlas-busqueda button:disabled { opacity: .65; cursor: wait; }
 .eco-atlas-page #explora-madre-de-dios .atlas-regional .territorio-capas { grid-area: capas; }
 .eco-atlas-page #explora-madre-de-dios .atlas-regional .selva-territorio-mapa { grid-area: mapa; }
 .eco-atlas-page #explora-madre-de-dios .atlas-regional .selva-territorio-panel { grid-area: ficha; }

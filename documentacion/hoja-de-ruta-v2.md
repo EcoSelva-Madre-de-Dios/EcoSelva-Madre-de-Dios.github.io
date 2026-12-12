@@ -91,3 +91,24 @@ Las fases de diseño empiezan tras la revisión de la integración local. La aut
 - Aula está integrada en el menú Aprende, el buscador, Inicio y las lecturas temáticas. Reúne siete recorridos, seis actividades, 16 conceptos y tres guías docentes. [Aula EcoSelva](aula-ecoselva-v2.md)
 - Cada actividad conserva fuentes y explicaciones, ofrece alternativas sin JavaScript y permite imprimir la práctica desde su enlace directo. [Modelo pedagógico](modelo-pedagogico-v2.md)
 - Permanecen pendientes Firefox, Safari, dispositivos físicos, lectores de pantalla y visitantes reales, además del alcance de los recuentos de fauna citados por CEPLAN. Las propuestas de simplificación para la Fase 10 quedan registradas. [Rediseño de portada](redisenio-portada-v2.md)
+
+## Criterios de salida de la fase 10.A
+
+- Aula cerrada en `01c7176adad73efe96921ee52393e4de53b8a949`. El registro de la Fase 09 incluye la importación de los dos RIS y de la descarga conjunta en Zotero 10.0.8.
+- Inicio consolida los accesos y traslada contenido institucional a Sobre EcoSelva. Los enlaces antiguos, Biblioteca, Aula, descargas y visores siguen accesibles.
+- Los seis diagramas y el índice de Aula se comprueban con teclado, texto ampliado, tableta, móvil, lectura sin JavaScript e impresión.
+- La revisión de Fauna acota la atribución de los recuentos a sus publicaciones. Sigue sin documentarse el método y ámbito exacto del recuento citado por CEPLAN. [Control de Fauna](control-fauna-ceplan.md)
+- Las verificaciones que no puedan ejecutarse se consignan por separado. La decisión sobre publicación corresponde a la siguiente revisión del propietario.
+
+## Revisión final de la fase 10.A.1
+
+- El candidato local `3b5424810ac0` corrige el contraste de Ciencia y la carga y proporción de las fotografías de Inicio. [Portada](redisenio-portada-v2.md)
+- Pasaron las suites locales y la actualización PWA desde la Fase 10.A y la versión pública reproducida. Se conservaron las 15 rutas, los 837 identificadores y la evidencia científica y cartográfica.
+- Continúan pendientes Firefox, WebKit, Safari real, dispositivos físicos, lectores de pantalla, visitantes reales y el alcance de los recuentos citados por CEPLAN. La revisión del candidato corresponde al propietario.
+
+## Preparación del piloto · Fase 10.B
+
+- Candidato visual aprobado `3b5424810ac0`. La recompilación local se cotejó con los 145 archivos del artefacto, incluidas las 15 rutas y sus 837 identificadores.
+- La revisión manual de teclado detectó el enlace de salto oculto bajo la cabecera de Historia y Áreas protegidas. Se aplicó el componente de salto compartido. El candidato local `25692e6f99ca` cambia únicamente las clases del enlace de salto de esas dos páginas al normalizar los marcadores de versión.
+- Se actualizó la referencia de lectura de `origin/main` y se contrastó con el despliegue y el sitio públicos. La publicación propuesta usa un Pull Request revisado y el flujo de GitHub Pages existente. [Procedimiento](../ACTUALIZAR-GITHUB.md)
+- El informe de preparación conserva las huellas, los respaldos, los límites de las pruebas y los controles posteriores al despliegue. El lanzamiento está pendiente de autorización expresa.
