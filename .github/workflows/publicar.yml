@@ -22,6 +22,16 @@ jobs:
       pages: read
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Preparar directorio de diagnóstico
+        shell: bash
+        run: |
+          diagnostico="$RUNNER_TEMP/ecoselva-diagnostico"
+          mkdir -p "$diagnostico"
+          printf 'ECOSELVA_DIAGNOSTICO=%s\n' "$diagnostico" >> "$GITHUB_ENV"
+          printf 'suite\tcodigo\n' > "$diagnostico/resultados-suites.tsv"
       - name: Configurar Python
         uses: actions/setup-python@v6
         with:
@@ -38,35 +48,52 @@ jobs:
       - name: Generar el sitio desde sus fuentes
         run: python herramientas/actualizar_sitio.py
       - name: Comprobar JavaScript
+        shell: bash
         run: |
-          node --check script.js
-          node --check dialogos.js
-          node --check navegacion.js
-          node --check fichas/ficha.js
-          node --check conoce.js
-          node --check historia.js
-          node --check areas-protegidas.js
-          node --check ecoselva.js
-          node --check cartografia.js
-          node --check flora.js
-          node --check territorio.js
-          node --check mejoras-experiencia.js
-          node --check busqueda.js
-          node --check mejoras-territorio.js
-          node --check service-worker.js
-          node --check assets/eco-base.js
-          node --check assets/eco-editorial.js
+          source herramientas/registrar_suite_ci.sh
+          registrar_suite sintaxis-js bash -e -c '
+            node --check script.js
+            node --check dialogos.js
+            node --check navegacion.js
+            node --check fichas/ficha.js
+            node --check conoce.js
+            node --check historia.js
+            node --check areas-protegidas.js
+            node --check ecoselva.js
+            node --check cartografia.js
+            node --check flora.js
+            node --check territorio.js
+            node --check mejoras-experiencia.js
+            node --check busqueda.js
+            node --check mejoras-territorio.js
+            node --check service-worker.js
+            node --check assets/eco-base.js
+            node --check assets/eco-editorial.js
+            node --check herramientas/verificar_migracion_pwa.cjs
+            node --check herramientas/verificar_biblioteca.cjs
+            node --check herramientas/verificar_aula.cjs
+          '
       - name: Verificar el sitio
-        run: python herramientas/verificar_sitio.py
+        shell: bash
+        run: |
+          source herramientas/registrar_suite_ci.sh
+          registrar_suite estatica python herramientas/verificar_sitio.py
       - name: Verificar actualizaciones y caché offline
-        run: node herramientas/verificar_cache.cjs
+        shell: bash
+        run: |
+          source herramientas/registrar_suite_ci.sh
+          registrar_suite cache node herramientas/verificar_cache.cjs
       - name: Preparar el sitio para publicar
         run: python herramientas/preparar_publicacion.py _site
-      - name: Probar interacciones, lectura y atlas en Chromium
+      - name: Inventariar el artefacto de Ubuntu
+        id: inventario
+        run: python herramientas/inventariar_pwa_ci.py _site "$ECOSELVA_DIAGNOSTICO"
+      - name: Probar interacciones, lectura, Atlas, experiencia, Biblioteca y Aula
         shell: bash
         run: |
           set -euo pipefail
-          server_log="${RUNNER_TEMP}/ecoselva-http.log"
+          source herramientas/registrar_suite_ci.sh
+          server_log="$ECOSELVA_DIAGNOSTICO/servidor-http.log"
           python -m http.server 8765 --bind 127.0.0.1 --directory _site >"${server_log}" 2>&1 &
           server_pid=$!
           cleanup() {
@@ -92,10 +119,59 @@ jobs:
             exit 1
           fi
 
-          node herramientas/verificar_interacciones.cjs
-          node herramientas/verificar_lectura.cjs
-          node herramientas/verificar_atlas.cjs
-          node herramientas/verificar_experiencia.cjs
+          registrar_suite interacciones node herramientas/verificar_interacciones.cjs
+          registrar_suite lectura node herramientas/verificar_lectura.cjs
+          registrar_suite atlas node herramientas/verificar_atlas.cjs
+          registrar_suite experiencia node herramientas/verificar_experiencia.cjs
+          registrar_suite biblioteca node herramientas/verificar_biblioteca.cjs http://127.0.0.1:8765 "$ECOSELVA_DIAGNOSTICO"
+          registrar_suite aula node herramientas/verificar_aula.cjs http://127.0.0.1:8765 "$ECOSELVA_DIAGNOSTICO"
+      - name: Verificar las migraciones PWA con el build de Ubuntu
+        shell: bash
+        run: |
+          source herramientas/registrar_suite_ci.sh
+          bases="$RUNNER_TEMP/eco-pwa-bases"
+          registrar_suite bases-pwa python herramientas/preparar_bases_pwa_ci.py "$bases"
+          cp "$bases"/{procedencia-bases.json,huellas-anterior.sha256,huellas-piloto.sha256} "$ECOSELVA_DIAGNOSTICO/"
+          ECOSELVA_PWA_TMP="$RUNNER_TEMP" registrar_suite migracion-pwa \
+            node herramientas/verificar_migracion_pwa.cjs \
+            "$bases/anterior" "$bases/piloto" _site "$ECOSELVA_DIAGNOSTICO/migracion-pwa.json"
+      - name: Adjuntar el sitio de Ubuntu para cotejo
+        id: paquete_ubuntu
+        if: ${{ !cancelled() && github.event_name == 'pull_request' && steps.inventario.outcome == 'success' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: pwa-artefacto-ubuntu-${{ github.run_attempt }}
+          path: _site/
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 14
+      - name: Recuperar el artefacto de esta ejecución
+        id: descarga_ubuntu
+        if: ${{ !cancelled() && steps.paquete_ubuntu.outcome == 'success' }}
+        uses: actions/download-artifact@v8
+        with:
+          artifact-ids: ${{ steps.paquete_ubuntu.outputs.artifact-id }}
+          path: ${{ runner.temp }}/eco-pwa-recuperado
+      - name: Cotejar los bytes recuperados con el inventario original
+        id: cotejo_descarga
+        if: ${{ !cancelled() && steps.descarga_ubuntu.outcome == 'success' }}
+        shell: bash
+        run: |
+          python herramientas/inventariar_pwa_ci.py "$RUNNER_TEMP/eco-pwa-recuperado" "$RUNNER_TEMP/eco-pwa-cotejo"
+          cmp "$ECOSELVA_DIAGNOSTICO/huellas-publicable.csv" "$RUNNER_TEMP/eco-pwa-cotejo/huellas-publicable.csv"
+      - name: Registrar un resumen consultable del PR
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+        env:
+          ECOSELVA_COTEJO_DESCARGADO: ${{ steps.cotejo_descarga.outcome }}
+        run: python herramientas/resumir_pwa_ci.py "$ECOSELVA_DIAGNOSTICO"
+      - name: Adjuntar resultados de diagnóstico
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: pwa-diagnostico-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ecoselva-diagnostico/
+          if-no-files-found: error
+          retention-days: 14
       - name: Configurar Pages
         if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v6

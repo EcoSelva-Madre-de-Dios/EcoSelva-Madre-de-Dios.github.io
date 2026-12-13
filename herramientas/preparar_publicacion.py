@@ -48,6 +48,13 @@ if __name__ == '__main__':
 
             html = re.sub(r'((?:src|href)=")([^"]+)(")', version_asset, html)
             target.write_text(html, encoding='utf-8', newline='\n')
+        elif source == ROOT / 'service-worker.js':
+            worker = source.read_text(encoding='utf-8')
+            placeholder = 'const SITE_VERSION = null;'
+            if worker.count(placeholder) != 1:
+                raise ValueError('El worker debe declarar una versión de publicación pendiente.')
+            worker = worker.replace(placeholder, f"const SITE_VERSION = '{version}';")
+            target.write_text(worker, encoding='utf-8', newline='\n')
         else:
             shutil.copy2(source, target)
     (destination / '.nojekyll').touch()

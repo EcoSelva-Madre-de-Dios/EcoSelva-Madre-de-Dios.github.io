@@ -1,4 +1,5 @@
-const CACHE_VERSION = 'ecoselva-v2-consolidacion-2';
+const SITE_VERSION = null;
+const CACHE_VERSION = `ecoselva-v2.0.1-${SITE_VERSION ?? 'local'}`;
 const CORE = [
   '/',
   '/index.html',
@@ -81,8 +82,49 @@ const CORE = [
   '/images/territorio-observacion-campo.webp'
 ];
 
+const isDocumentPath = path => path === '/' || path.endsWith('.html');
+const isHtml = response => /^text\/html(?:;|$)/i.test(response.headers.get('Content-Type') || '');
+
+async function isCurrentDocument(response) {
+  if (!isHtml(response)) return false;
+  if (!SITE_VERSION) return true;
+  const html = await response.clone().text();
+  const version = /<html\b[^>]*\sdata-eco-version="([a-f0-9]{12})"/i.exec(html)?.[1];
+  return version === SITE_VERSION;
+}
+
+async function belongsInCache(path, response) {
+  return !SITE_VERSION || (!isDocumentPath(path) && !isHtml(response)) || await isCurrentDocument(response);
+}
+
+async function precache() {
+  // Primero comprueba todas las respuestas. La caché en uso se conserva si falla la descarga.
+  const entries = await Promise.all(CORE.map(async path => {
+    const key = new URL(path, self.location.origin);
+    const source = new URL(key);
+    if (SITE_VERSION) source.searchParams.set('v', SITE_VERSION);
+    const response = await fetch(source, { cache: 'reload', redirect: 'error' });
+    const compatible = isDocumentPath(path) ? await isCurrentDocument(response) : !isHtml(response);
+    if (response.status !== 200 || !compatible) {
+      throw new Error('Precarga de EcoSelva: respuesta incompatible para ' + path);
+    }
+    return [/\.(?:css|js)$/.test(path) ? source.href : key.href, response];
+  }));
+
+  const cache = await caches.open(CACHE_VERSION);
+  try {
+    for (const [key, response] of entries) {
+      await cache.put(key, response);
+    }
+  } catch (error) {
+    await caches.delete(CACHE_VERSION);
+    throw error;
+  }
+}
+
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE_VERSION).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
+  // El navegador activa la actualización cuando se cierran las pestañas controladas por la anterior.
+  event.waitUntil(precache());
 });
 
 self.addEventListener('activate', event => {
@@ -92,7 +134,27 @@ self.addEventListener('activate', event => {
   );
 });
 
-const matchIgnoringVersion = request => caches.match(request, { ignoreSearch: true });
+async function matchOffline(cache, request) {
+  return (await cache?.match(request)) || (await cache?.match(request, { ignoreSearch: true }));
+}
+
+async function navigate(request, path, cache) {
+  let response;
+  try {
+    response = await fetch(request, { cache: 'no-cache' });
+  } catch {
+    return (await matchOffline(cache, request)) || new Response(
+      '<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>EcoSelva sin conexión</title><body style="font-family:system-ui;padding:2rem;max-width:42rem;margin:auto"><h1>EcoSelva sin conexión</h1><p>Esta página todavía no fue almacenada en este dispositivo. Vuelve a conectarte una vez para guardarla automáticamente.</p><p><a href="/">Ir al inicio guardado</a></p></body></html>',
+      { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
+    );
+  }
+  if (!response.ok) return response;
+  if (!await belongsInCache(path, response)) {
+    return (await matchOffline(cache, request)) || response;
+  }
+  await cache?.put(request, response.clone()).catch(() => {});
+  return response;
+}
 
 self.addEventListener('fetch', event => {
   const request = event.request;
@@ -101,34 +163,30 @@ self.addEventListener('fetch', event => {
   if (target.origin !== self.location.origin) return;
   if (request.headers.has('range') || ['video', 'audio'].includes(request.destination) || /\.(?:mp4|webm|mp3|ogg)$/i.test(target.pathname)) return;
 
+  const cache = caches.open(CACHE_VERSION).catch(() => null);
   if (request.mode === 'navigate') {
-    event.respondWith((async () => {
-      try {
-        const response = await fetch(request);
-        const cache = await caches.open(CACHE_VERSION);
-        if (response.ok) await cache.put(request, response.clone());
-        return response;
-      } catch {
-        return (await caches.match(request)) || (await matchIgnoringVersion(request)) || new Response(
-          '<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>EcoSelva sin conexión</title><body style="font-family:system-ui;padding:2rem;max-width:42rem;margin:auto"><h1>EcoSelva sin conexión</h1><p>Esta página todavía no fue almacenada en este dispositivo. Vuelve a conectarte una vez para guardarla automáticamente.</p><p><a href="/">Ir al inicio guardado</a></p></body></html>',
-          { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
-        );
-      }
-    })());
+    event.respondWith(cache.then(store => navigate(request, target.pathname, store)));
     return;
   }
 
+  const version = target.searchParams.get('v');
+  const cached = cache.then(store => store?.match(request));
+  const update = cached.then(async hit => {
+    if (hit && SITE_VERSION && version === SITE_VERSION) return hit;
+    const response = await fetch(request);
+    if (response.ok && (!SITE_VERSION || !version || version === SITE_VERSION)
+        && await belongsInCache(target.pathname, response)) {
+      const store = await cache;
+      await store?.put(request, response.clone()).catch(() => {});
+    }
+    return response;
+  }).catch(() => null);
+  event.waitUntil(update);
   event.respondWith((async () => {
-    // Una versión nueva debe descargarse antes de recurrir a otra versión offline.
-    const cached = await caches.match(request);
-    const update = fetch(request).then(async response => {
-      if (response.ok) {
-        const cache = await caches.open(CACHE_VERSION);
-        await cache.put(request, response.clone());
-      }
-      return response;
-    }).catch(() => null);
-    event.waitUntil(update);
-    return cached || (await update) || (await matchIgnoringVersion(request)) || new Response('', { status: 504, statusText: 'Sin conexión' });
+    const response = (await cached) || (await update);
+    if (response) return response;
+    const store = await cache;
+    return (await store?.match(request, { ignoreSearch: true }))
+      || new Response('', { status: 504, statusText: 'Sin conexión' });
   })());
 });
