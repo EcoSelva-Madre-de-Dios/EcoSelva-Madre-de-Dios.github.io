@@ -110,3 +110,11 @@ La ruta `sobre-ecoselva.html` concentra el desarrollo institucional de Inicio. L
 La etiqueta de estadísticas deja de cargarse como script inmediato. El visitante puede conceder o revocar la autorización en el dominio público. La medición explícita usa la ruta sin parámetros ni fragmentos. El código excluye Aula y la vista local. El ensayo se realiza con solicitudes simuladas. [Documentación de Google sobre datos de Analytics](https://support.google.com/analytics/answer/6004245)
 
 El trabajador de servicio conserva los recursos esenciales y ofrece un mensaje específico si la página solicitada no está guardada. Se verifica su actualización desde la base de la Fase 09 y desde los recursos esenciales de la versión pública precedente.
+
+## 2026-12-13 · Hotfix 2.0.1 de actualización PWA
+
+La preparación de publicación inserta en el trabajador de servicio el mismo identificador que marca los HTML y los recursos versionados. Lo calcula antes de insertar el valor, a partir de las fuentes. Cada build publicado tiene su caché propia con prefijo `ecoselva-v2.0.1-`.
+
+La instalación solicita los recursos esenciales con `cache: 'reload'` y una URL que incluye el identificador del build. Comprueba que cada HTML corresponde al build antes de escribir la caché. Ante una respuesta antigua o una descarga fallida, el navegador conserva el trabajador activo. La activación espera a que terminen los clientes del trabajador anterior y retira las cachés de EcoSelva después de la instalación completa.
+
+La prueba de migración usa los artefactos de producción anterior, del piloto y del candidato. Comprueba una precarga con vigencia HTTP de 600 segundos, cambios de trabajador entre pestañas, reapertura y las 15 rutas en desconexión. [Prueba de migración](../herramientas/verificar_migracion_pwa.cjs)

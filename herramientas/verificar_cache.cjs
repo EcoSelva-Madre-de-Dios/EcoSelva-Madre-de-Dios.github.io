@@ -8,6 +8,11 @@ let offline = false;
 const removed = [];
 const key = request => typeof request === 'string' ? request : request.url;
 const cache = {
+  async match(request, options) {
+    let entry = key(request);
+    if (options?.ignoreSearch) entry = [...stored.keys()].find(value => value.split('?')[0] === entry.split('?')[0]);
+    return stored.has(entry) ? new Response(stored.get(entry)) : undefined;
+  },
   async put(request, response) { stored.set(key(request), await response.text()); },
 };
 vm.runInNewContext(fs.readFileSync('service-worker.js', 'utf8'), {
@@ -21,11 +26,6 @@ vm.runInNewContext(fs.readFileSync('service-worker.js', 'utf8'), {
     async open() { return cache; },
     async keys() { return ['ecoselva-old', 'other-app']; },
     async delete(name) { removed.push(name); },
-    async match(request, options) {
-      let entry = key(request);
-      if (options?.ignoreSearch) entry = [...stored.keys()].find(value => value.split('?')[0] === entry.split('?')[0]);
-      return stored.has(entry) ? new Response(stored.get(entry)) : undefined;
-    },
   },
   async fetch(request) {
     if (offline) throw new Error('offline');
