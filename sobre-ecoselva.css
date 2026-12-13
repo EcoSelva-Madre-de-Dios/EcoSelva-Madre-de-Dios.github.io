@@ -1,0 +1,47 @@
+.eco-sobre {
+  width: min(calc(100% - 2 * var(--eco-margen)), 48rem);
+  margin-inline: auto;
+  padding-block-end: var(--eco-seccion);
+  color: var(--eco-tinta);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.eco-site .eco-sobre :is(h1,h2,h3) {
+  font-family: var(--font-editorial);
+  font-weight: 600;
+  color: var(--eco-bosque);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.eco-site.eco-reading-page .eco-sobre h1 { font-size: var(--eco-h1); }
+.eco-sobre h2 { font-size: var(--eco-h2); }
+.eco-sobre h3 { font-size: var(--eco-h4); }
+.eco-sobre .sobre-lema { color: var(--eco-bosque); font-weight: 730; }
+.sobre-seccion {
+  padding-block: clamp(1.5rem, 3.8vw, 3rem);
+  border-block-end: 1px solid var(--eco-borde);
+}
+.sobre-seccion:last-child { border-block-end: 0; }
+.sobre-seccion [id] { scroll-margin-block-start: 1.25rem; }
+.eco-sobre :is(p,dd) { margin-block: .65rem; }
+.sobre-propositos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%, 13.5rem),1fr));
+  gap: 1rem;
+  margin-block-start: 1.4rem;
+}
+.sobre-propositos div { border-block-start: 2px solid var(--eco-salvia); padding-block-start: .7rem; }
+.sobre-propositos dt { font-weight: 740; }
+.sobre-propositos dd { margin-inline: 0; }
+.eco-sobre :is(ul, ol) { padding-inline-start: 1.25rem; }
+.eco-sobre li { margin-block: .7rem; }
+.eco-sobre video {
+  display: block;
+  width: 100%;
+  max-height: 26rem;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: var(--eco-fondo);
+}
+.eco-sobre a:not(.eco-button) { color: var(--eco-enlace); text-decoration: underline; text-underline-offset: .18em; }
+.eco-sobre :is(a, button, summary, video):focus-visible { outline: 3px solid var(--eco-foco); outline-offset: 3px; }

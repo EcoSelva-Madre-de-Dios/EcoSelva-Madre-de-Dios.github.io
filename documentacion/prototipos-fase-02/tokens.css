@@ -1,0 +1,75 @@
+/* Candidatos de la Fase 02. Se cargan en la galería local. */
+:root {
+  --bosque: #123d30;
+  --verde: #477657;
+  --salvia: #a7b89b;
+  --papel: #f7f5ef;
+  --blanco: #ffffff;
+  --tierra: #a57845;
+  --rio: #4f8190;
+  --tinta: #202b25;
+  --niebla: #dce3d8;
+
+  --fondo: var(--papel);
+  --superficie: var(--blanco);
+  --superficie-suave: #eff2e9;
+  --texto: var(--tinta);
+  --texto-secundario: #4a5950;
+  --titulo: var(--bosque);
+  --enlace: #235767;
+  --enlace-visitado: #654660;
+  --accion: var(--bosque);
+  --accion-hover: #245746;
+  --texto-inverso: var(--blanco);
+  --borde: #ced7ca;
+  --borde-control: #65766b;
+  --foco: #195c74;
+  --foco-inverso: #ffe193;
+  --activo: #e2ebdc;
+  --info: #244f61;
+  --info-fondo: #e8f1f4;
+  --aviso: #65461d;
+  --aviso-fondo: #f3ecd9;
+  --error: #8f3030;
+  --error-fondo: #faefec;
+  --exito: #28583a;
+  --exito-fondo: #e8f0e4;
+  --mapa-control: var(--superficie);
+  --mapa-icono: var(--bosque);
+  --mapa-leyenda: var(--superficie-suave);
+  --mapa-borde: var(--borde-control);
+
+  --fuente-lectura: Inter, "Segoe UI", system-ui, sans-serif;
+  --fuente-titulo: "Source Serif 4", Georgia, serif;
+  --fuente-anterior: Manrope, "Segoe UI", system-ui, sans-serif;
+  --font-heading: var(--fuente-lectura);
+  --font-body: var(--fuente-lectura);
+  --h1: clamp(2rem, 1.45rem + 2.8vw, 4rem);
+  --h2: clamp(1.75rem, 1.36rem + 1.9vw, 3rem);
+  --h3: clamp(1.375rem, 1.15rem + 1vw, 2rem);
+  --h4: 1.25rem;
+  --h5: 1.125rem;
+  --h6: 1rem;
+  --entradilla: clamp(1.1875rem, 1.03rem + .7vw, 1.5rem);
+  --cuerpo: clamp(1rem, .96rem + .2vw, 1.125rem);
+  --intro: clamp(1.0625rem, .99rem + .38vw, 1.25rem);
+  --nota: .9375rem;
+  --credito: .875rem;
+  --etiqueta: .8125rem;
+  --dato: clamp(1.875rem, 1.35rem + 2.2vw, 3.5rem);
+
+  --ancho: 81rem;
+  --lectura: min(100%, 68ch, 46rem);
+  --margen: clamp(16px, 4vw, 64px);
+  --columna: clamp(1rem, 2.1vw, 2rem);
+  --seccion: clamp(3rem, 1.65rem + 4.55vw, 7rem);
+  --e1: .25rem;
+  --e2: .5rem;
+  --e3: .75rem;
+  --e4: 1rem;
+  --e5: 1.5rem;
+  --e6: 2rem;
+  --e7: 3rem;
+  --e8: 4rem;
+  --toque: 2.75rem;
+}

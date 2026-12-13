@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const format = value => money.format(value).replace(/,/g, ' ').replace(/\.(\d{2})$/, ',$1');
   const panel = document.querySelector('.anp-panel');
   const map = document.querySelector('.anp-mapa');
+  const mapStatus = document.querySelector('.anp-mapa-estado');
   const ficheDialog = document.querySelector('.anp-dialogo-ficha');
   const sourceDialog = document.querySelector('.anp-dialogo-fuente');
   const enhanced = typeof ficheDialog.showModal === 'function';
@@ -117,12 +118,16 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelector('.anp-conteo').textContent = `${count} de ${areas.size} áreas nacionales · selecciona un nombre`;
   });
   async function loadMap() {
+    const staticMap = map.querySelector('img');
+    mapStatus.textContent = 'Cargando el mapa interactivo…';
     try {
       const response = await fetch(window.ecoResourceURL('datos/conservacion/mapa.svg'));
-      if (!response.ok) return;
+      if (!response.ok) throw new Error('Mapa de conservación no disponible');
       const doc = new DOMParser().parseFromString(await response.text(), 'image/svg+xml');
       const root = doc.documentElement;
-      if (root.localName !== 'svg' || root.querySelector('parsererror') || root.querySelectorAll('[data-anp]').length !== areas.size) return;
+      if (root.localName !== 'svg' || root.querySelector('parsererror') || root.querySelectorAll('[data-anp]').length !== areas.size) {
+        throw new Error('Mapa de conservación incompleto');
+      }
       svg = document.importNode(root, true);
       svg.querySelectorAll('[data-anp]').forEach(zone => {
         zone.setAttribute('href', '#ficha-' + zone.dataset.anp);
@@ -131,7 +136,13 @@ document.addEventListener('DOMContentLoaded', () => {
       map.replaceChildren(svg);
       setupAtlas();
       renderMapState();
-    } catch { /* The static map and HTML fiches remain available. */ }
+      mapStatus.textContent = '';
+    } catch {
+      if (staticMap && !map.contains(staticMap)) map.replaceChildren(staticMap);
+      svg = null;
+      refreshAtlas = () => {};
+      mapStatus.textContent = 'La vista interactiva no está disponible. Puedes usar la lista de áreas para consultar las fichas.';
+    }
   }
   function setupAtlas() {
     const ns = svg.namespaceURI;
@@ -164,7 +175,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const compass = document.createElement('div'); compass.className = 'eco-atlas-compass';
     compass.setAttribute('aria-label', 'Norte arriba'); compass.innerHTML = '<strong>N</strong><i></i>';
     const tooltip = document.createElement('div'); tooltip.className = 'eco-atlas-tooltip'; tooltip.hidden = true;
+    tooltip.setAttribute('aria-hidden', 'true');
     map.append(context, scale, compass, tooltip);
+    map.addEventListener('keydown', event => {
+      if (event.key === 'Escape') tooltip.hidden = true;
+    });
     const provinces = [...svg.querySelectorAll('.anp-provincia')].map(text => ({text, anchor:{x:Number(text.getAttribute('x')),y:Number(text.getAttribute('y'))}, priority:80, size:12}));
     const badges = [...svg.querySelectorAll('[data-anp]')].map(zone => {
       const text = zone.querySelector('.anp-numero'), circle = zone.querySelector('.anp-numero-fondo');
@@ -197,8 +212,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const show = event => {
         const area = areas.get(zone.dataset.anp);
         tooltip.textContent = area.nombre + ' · ' + area.categoria; tooltip.hidden = false;
-        const rect = map.getBoundingClientRect(), target = zone.querySelector('.anp-numero').getBoundingClientRect();
-        const x = event.clientX || target.left, y = event.clientY || target.top;
+        const rect = map.getBoundingClientRect();
+        const marker = zone.querySelector('.anp-numero').getBoundingClientRect();
+        const target = marker.width ? marker : zone.getBoundingClientRect();
+        const x = event.clientX ?? target.left + target.width / 2;
+        const y = event.clientY ?? target.top + target.height / 2;
         tooltip.style.left = Math.max(12, Math.min(rect.width - tooltip.offsetWidth - 12, x - rect.left + 10)) + 'px';
         tooltip.style.top = Math.max(12, Math.min(rect.height - tooltip.offsetHeight - 12, y - rect.top + 10)) + 'px';
       };

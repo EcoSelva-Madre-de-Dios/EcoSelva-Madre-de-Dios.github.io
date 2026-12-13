@@ -73,7 +73,15 @@ document.addEventListener('DOMContentLoaded', () => {
             if (document.fecha_documento) metadata.append(node('dt', '', 'Fecha o periodo del documento'), node('dd', '', document.fecha_documento));
             details.append(metadata, node('h4', '', 'Por qué lo usamos'), node('p', '', document.uso));
             const actions = node('div', 'eco-card-actions');
-            actions.append(external(document.pdf || document.url, document.pdf ? 'PDF original / descarga ↗' : 'Consultar fuente original ↗', 'eco-button'));
+            const original = external(document.pdf || document.url, document.pdf ? 'PDF original / descarga ↗' : 'Consultar fuente original ↗', 'eco-button');
+            actions.append(original);
+            if (trigger.closest('[data-biblioteca]')) {
+                const header = dialog.querySelector('.eco-modal-barra');
+                header.querySelector('.biblioteca-visor-original')?.remove();
+                original.classList.add('biblioteca-original-en-cuerpo');
+                const mobileOriginal = external(original.href, 'Abrir original ↗', 'eco-button biblioteca-visor-original');
+                header.querySelector('.eco-overlay-close').before(mobileOriginal);
+            }
             const context = node('a', 'eco-text-link', 'Ver el contexto en EcoSelva →'); context.href = new URL(document.contexto, ecoAssetsBase).href; actions.append(context);
             if (document.contextos?.length > 1) {
                 const contexts = node('details', 'eco-document-contexts');
@@ -119,6 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const source = document.getElementById(id); if (!source) return;
         event.preventDefault();
         contextViewer ||= createDialog('eco-context-viewer', 'eco-drawer eco-context-viewer', 'Contexto y fuente');
+        contextViewer.querySelector('.biblioteca-visor-original')?.remove();
         const content = contextViewer.querySelector('.eco-overlay-body'); content.replaceChildren();
         if (source.querySelector(':scope > summary')) content.append(node('h3', '', source.querySelector('summary').textContent));
         [...source.children].filter(element => element.tagName !== 'SUMMARY').forEach(element => content.append(clone(element)));
@@ -136,7 +145,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const original = svg.getAttribute('viewBox'); if (!original) return;
             const [x, y, width, height] = original.trim().split(/[\s,]+/).map(Number);
             if (![x, y, width, height].every(Number.isFinite) || width <= 0 || height <= 0) return;
-            let zoom = 1, centerX = x + width / 2, centerY = y + height / 2, drag;
+            let zoom = 1, centerX = x + width / 2, centerY = y + height / 2, drag, suppressDragClick = false;
             const controls = node('div', 'eco-map-tools'); controls.setAttribute('role', 'group'); controls.setAttribute('aria-label', 'Controles del mapa');
             const update = () => {
                 centerX = Math.max(x + width / zoom / 2, Math.min(x + width - width / zoom / 2, centerX));
@@ -160,7 +169,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 centerX += (event.key === 'ArrowLeft' ? -1 : event.key === 'ArrowRight' ? 1 : 0) * width * step;
                 centerY += (event.key === 'ArrowUp' ? -1 : event.key === 'ArrowDown' ? 1 : 0) * height * step; update();
             });
-            svg.addEventListener('pointerdown', event => { if (zoom > 1 && event.button === 0) drag = { startX: event.clientX, startY: event.clientY, centerX, centerY, moved: false, pointer: event.pointerId }; });
+            svg.addEventListener('pointerdown', event => {
+                if (event.button !== 0 || !event.isPrimary) return;
+                suppressDragClick = false;
+                if (zoom > 1) drag = { startX: event.clientX, startY: event.clientY, centerX, centerY, moved: false, pointer: event.pointerId };
+            });
             svg.addEventListener('pointermove', event => {
                 if (!drag || event.pointerId !== drag.pointer) return;
                 const dx = event.clientX - drag.startX, dy = event.clientY - drag.startY;
@@ -168,8 +181,22 @@ document.addEventListener('DOMContentLoaded', () => {
                 drag.moved = true; svg.setPointerCapture(event.pointerId); const matrix = svg.getScreenCTM();
                 centerX = drag.centerX - dx / matrix.a; centerY = drag.centerY - dy / matrix.a; update();
             });
-            svg.addEventListener('click', event => { if (drag?.moved) { event.preventDefault(); event.stopImmediatePropagation(); } drag = null; }, true);
-            svg.addEventListener('pointercancel', () => { drag = null; }); update();
+            const endDrag = event => {
+                if (drag?.pointer !== event.pointerId) return;
+                suppressDragClick = event.type === 'pointerup' && drag.moved;
+                drag = null;
+            };
+            svg.addEventListener('pointerup', endDrag);
+            svg.addEventListener('pointercancel', endDrag);
+            svg.addEventListener('click', event => {
+                // La activación por teclado tiene detail 0 y no pertenece al arrastre.
+                if (suppressDragClick && event.detail !== 0) {
+                    event.preventDefault();
+                    event.stopImmediatePropagation();
+                }
+                suppressDragClick = false;
+            }, true);
+            update();
         };
         new MutationObserver(attach).observe(container, { childList: true }); attach();
     });

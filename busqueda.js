@@ -14,7 +14,9 @@
 
     const secciones = [
         ['Territorio y atlas', '/territorio.html', 'Mapa interactivo de Madre de Dios', 'mapa visor capas geografía cartografía'],
-        ['Conoce Madre de Dios', '/#conoce-madre-de-dios', 'Ubicación, provincias y distritos', 'Tambopata Manu Tahuamanu Puerto Maldonado'],
+        ['Conoce Madre de Dios', '/region.html', 'Nuestra región, ubicación, provincias y distritos', 'Tambopata Manu Tahuamanu Puerto Maldonado'],
+        ['Geografía y clima de Madre de Dios', '/region.html#conoce-geografia', 'Relieve, cuencas y paisajes', 'mapas hidrografía'],
+        ['Pueblos y sociedad', '/region.html#conoce-personas', 'Memoria, lenguas y trabajo', 'historia cultura'],
         ['Áreas naturales protegidas', '/areas-protegidas.html', 'Reservas y parques de Madre de Dios', 'ANP SERNANP conservación Tambopata Manu'],
         ['Biblioteca', '/biblioteca.html', 'Documentos, mapas e investigaciones', 'catálogo publicaciones archivos'],
         ['Bosques y cobertura', '/territorio.html#territorio-bosques', 'Tipos de bosque y cobertura vegetal', 'terraza pacal castañales'],
@@ -25,13 +27,27 @@
         ['Datos y fuentes del territorio', '/territorio.html#territorio-metodologia', 'Criterios y límites de lectura del atlas', 'metodología cartografía'],
         ['Historia de Madre de Dios', '/historia.html', 'Pueblos, procesos históricos y memoria', 'caucho hitos cronología'],
         ['Flora de Madre de Dios', '/flora.html', 'Plantas, productos y usos del bosque', 'maderables medicinales alimenticias'],
-        ['Biodiversidad', '/#biodiversidad', 'Flora y fauna de Madre de Dios', 'mamíferos aves reptiles anfibios'],
+        ['Naturaleza', '/naturaleza.html', 'Biodiversidad y ecosistemas de Madre de Dios', 'flora fauna bosques ríos humedales'],
+        ['Fauna de Madre de Dios', '/fauna.html', 'Cuatro grupos y doce fichas de animales amazónicos', 'mamíferos aves reptiles anfibios biodiversidad'],
         ['Ambiente', '/ambiente.html', 'Cambios, evidencia y conservación', 'monitoreo presiones'],
-        ['Investigaciones', '/#investigaciones', 'Ciencia y datos en EcoSelva', 'estudios investigación'],
+        ['Conservación y manejo sostenible', '/ambiente.html#respuestas', 'Respuestas, restauración y manejo del bosque', 'reforestación participación castaña'],
+        ['Ciencia e investigaciones', '/ciencia.html', 'Estudios, métodos y datos sobre Madre de Dios', 'ciencia investigaciones evidencia'],
+        ['Uso múltiple del bosque · Rockwell, 2015', '/ciencia.html#estudio-rockwell-2015', 'Castaña y extracción de madera en el mismo bosque', 'artículo estudio concesiones'],
+        ['Conocimiento local · Thomas, 2017', '/ciencia.html#estudio-thomas-2017', 'Estimaciones de producción de quienes recolectan castaña', 'artículo estudio concesiones'],
         ['Fuentes y metodología', '/fuentes-metodologia.html', 'Selección y revisión de las fuentes', 'datos referencias criterios'],
-        ['Sobre EcoSelva', '/#quienes-somos', 'Propósito, misión y visión', 'iniciativa educación ambiental'],
-        ['Colabora con EcoSelva', '/#colabora', 'Formas de participar y aportar', 'investigación colaborar'],
-        ['Contacto', '/#contacto', 'Consultas y sugerencias', 'correo email'],
+        ['Aula EcoSelva', '/aula.html', 'Recorridos educativos sobre Madre de Dios', 'aprendizaje aprender actividades aula escuela'],
+        ['Reconocer Madre de Dios', '/aula.html#aula-reconocer-region', 'Actividad de organización territorial', 'localizador provincias distritos'],
+        ['Interpretar un paisaje', '/aula.html#aula-interpretar-paisaje', 'Actividad sobre observación, interpretación y evidencia', 'aula fotografía paisaje'],
+        ['Relaciones del bosque', '/aula.html#aula-relaciones-bosque', 'Actividad sobre flora, fauna, ríos, humedales y castaña', 'aula ecosistemas'],
+        ['Interpretar un mapa', '/aula.html#aula-interpretar-mapa', 'Actividad sobre capas, leyendas y límites cartográficos', 'aula mapas'],
+        ['Comprender los cambios ambientales', '/aula.html#aula-cambios-bosque', 'Actividad sobre deforestación, degradación, conservación y restauración', 'aula bosque'],
+        ['Interpretar una investigación', '/aula.html#aula-leer-investigacion', 'Actividad sobre métodos, resultados y limitaciones', 'aula investigación evidencia'],
+        ['Glosario educativo', '/aula.html#aula-glosario', 'Conceptos de geografía, ecología, conservación e investigación', 'aula definiciones vocabulario'],
+        ['Recursos para docentes', '/aula.html#aula-docentes', 'Preguntas, lecturas y evidencias para el aula', 'docente clase maestro profesor impresión'],
+        ['Sobre EcoSelva', '/sobre-ecoselva.html', 'Propósito, misión y visión', 'iniciativa educación ambiental'],
+        ['Colabora con EcoSelva', '/sobre-ecoselva.html#colabora', 'Formas de participar y aportar', 'investigación colaborar'],
+        ['Contacto', '/sobre-ecoselva.html#contacto', 'Consultas y sugerencias', 'correo email'],
+        ['Estadísticas y privacidad', '/sobre-ecoselva.html#privacidad', 'Preferencias de medición del sitio', 'privacidad datos estadísticas cookies'],
         ['Inicio', '/', 'Portada de EcoSelva Madre de Dios', 'inicio']
     ];
 
@@ -103,7 +119,9 @@
                 agregar: data => Object.entries(data).forEach(([grupo, ficha]) => {
                     ficha.species?.forEach(([title, cientifico]) => {
                         const params = new URLSearchParams({ fauna: grupo, especie: title });
-                        agregar({ title, href: '/?' + params + '#biodiversidad', detalle: cientifico,
+                        const id = title.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+                            .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+                        agregar({ title, href: '/fauna.html?' + params + '#fauna-' + id, detalle: cientifico,
                             keywords: ficha.name + ' fauna', tipo: 'especie' });
                     });
                 })
@@ -380,6 +398,7 @@
     document.addEventListener('DOMContentLoaded', () => {
         const trigger = document.querySelector('.eco-search-trigger');
         if (!trigger || !window.ecoDialog) return;
+        trigger.hidden = false;
         const dialog = document.createElement('dialog');
         dialog.id = 'eco-search-dialog';
         dialog.className = 'eco-search-dialog';

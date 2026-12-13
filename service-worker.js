@@ -1,17 +1,39 @@
-const CACHE_VERSION = 'ecoselva-2026-10-q';
+const CACHE_VERSION = 'ecoselva-v2-consolidacion-2';
 const CORE = [
   '/',
   '/index.html',
+  '/region.html',
+  '/region.css',
+  '/images/mapas/atlas-regional-vista.svg',
   '/territorio.html',
   '/ambiente.html',
+  '/naturaleza.html',
+  '/naturaleza.css',
   '/flora.html',
+  '/fauna.html',
+  '/fauna.css',
+  '/fauna.js',
   '/historia.html',
   '/areas-protegidas.html',
+  '/aula.html',
+  '/aula.css',
+  '/aula.js',
+  '/sobre-ecoselva.html',
+  '/sobre-ecoselva.css',
+  '/ciencia.html',
+  '/ciencia.css',
   '/biblioteca.html',
+  '/biblioteca.css',
+  '/biblioteca.js',
   '/fuentes-metodologia.html',
   '/fichas/castana.html',
   '/manifest.json',
   '/assets/eco-tokens.css',
+  '/assets/eco-portada.css',
+  '/tipografias/source-serif-4-600-latin.woff2',
+  '/tipografias/inter-latin.woff2',
+  '/tipografias/inter-italic-latin.woff2',
+  '/images/lago-sandoval-carine06.jpg',
   '/assets/eco-base.css',
   '/assets/eco-editorial.css',
   '/assets/eco-lecturas.css',
@@ -35,6 +57,12 @@ const CORE = [
   '/images/lago-sandoval-768.webp',
   '/images/rio-tambopata-andreas-koenig.jpg',
   '/images/conservacion/manu.webp',
+  '/images/conservacion/collpa.webp',
+  '/images/aguaje-mauritia-bernard-dupont.jpg',
+  '/images/jaguar-madre-de-dios.jpg',
+  '/images/fauna-guacamayo.jpg',
+  '/images/fauna-caiman.jpg',
+  '/images/fauna-rana.jpg',
   '/images/manu-ribera-as578.jpg',
   '/images/castanal-amazonia-peru.jpg',
   '/images/mapas/minimapa-tambopata.svg',
@@ -81,9 +109,9 @@ self.addEventListener('fetch', event => {
         if (response.ok) await cache.put(request, response.clone());
         return response;
       } catch {
-        return (await matchIgnoringVersion(request)) || (await caches.match('/index.html')) || new Response(
+        return (await caches.match(request)) || (await matchIgnoringVersion(request)) || new Response(
           '<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>EcoSelva sin conexión</title><body style="font-family:system-ui;padding:2rem;max-width:42rem;margin:auto"><h1>EcoSelva sin conexión</h1><p>Esta página todavía no fue almacenada en este dispositivo. Vuelve a conectarte una vez para guardarla automáticamente.</p><p><a href="/">Ir al inicio guardado</a></p></body></html>',
-          { headers: { 'Content-Type': 'text/html; charset=utf-8' } }
+          { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
         );
       }
     })());

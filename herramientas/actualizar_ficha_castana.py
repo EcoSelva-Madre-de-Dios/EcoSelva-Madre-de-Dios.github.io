@@ -118,7 +118,7 @@ def render_csv(model):
 
 def check_generated():
     model = json.loads(MODEL.read_text(encoding='utf-8'))
-    if render_html(model, HTML.read_text(encoding='utf-8')) != HTML.read_text(encoding='utf-8') or render_csv(model) != CSV.read_bytes():
+    if render_html(model, HTML.read_text(encoding='utf-8')) != HTML.read_text(encoding='utf-8') or render_csv(model) != CSV.read_bytes().replace(b'\r\n', b'\n'):
         raise ValueError('Ficha desincronizada: ejecuta python herramientas/actualizar_ficha_castana.py después de revisar los datos.')
 
 

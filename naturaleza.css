@@ -1,0 +1,109 @@
+.eco-naturaleza {
+  color: var(--eco-tinta);
+  background: var(--eco-papel);
+  font: 400 var(--text-body)/1.65 var(--font-body);
+}
+.eco-naturaleza .eco-naturaleza-wrap {
+  width: min(var(--layout-content), calc(100% - var(--eco-margen) * 2));
+  margin-inline: auto;
+}
+.eco-naturaleza-page .eco-naturaleza :is(h1, h2, h3) {
+  margin: 0;
+  color: var(--eco-bosque);
+  font: 600 var(--eco-h2)/1.12 var(--font-editorial);
+}
+.eco-naturaleza-page .eco-naturaleza h1 {
+  font-size: var(--eco-h1);
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.eco-naturaleza-page .eco-naturaleza h3 { font-size: var(--eco-h3); }
+.eco-naturaleza p { max-width: 58ch; margin: .9rem 0 1.15rem; }
+.eco-naturaleza a {
+  color: var(--eco-enlace);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  overflow-wrap: anywhere;
+}
+.eco-naturaleza a:hover { color: var(--eco-bosque); }
+.eco-naturaleza :is(.eco-naturaleza-hero, .eco-naturaleza-reticula, .eco-naturaleza-recursos) {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: clamp(1.5rem, 5vw, 5rem);
+}
+.eco-naturaleza .eco-naturaleza-hero {
+  align-items: center;
+  padding-block: clamp(.8rem, 2vw, 2rem) var(--eco-seccion);
+}
+.eco-naturaleza .eco-naturaleza-hero p { max-width: 43ch; }
+.eco-naturaleza figure { margin: 0; }
+.eco-naturaleza img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+}
+.eco-naturaleza figcaption {
+  margin-top: .6rem;
+  color: var(--eco-secundario);
+  font-size: var(--text-credit);
+}
+.eco-naturaleza .eco-naturaleza-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem 1.45rem;
+  margin-top: 1.5rem;
+  align-items: center;
+  font-weight: 650;
+}
+.eco-naturaleza .eco-naturaleza-acciones a {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 44px;
+  padding-block: .55rem;
+}
+.eco-naturaleza .eco-naturaleza-acciones .eco-naturaleza-principal {
+  padding-inline: 1rem;
+  background: var(--eco-bosque);
+  color: var(--eco-blanco);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+.eco-naturaleza .eco-naturaleza-principal:hover { background: var(--eco-accion-hover); }
+.eco-naturaleza :is(.eco-naturaleza-paisajes, .eco-naturaleza-aprende, .eco-naturaleza-recursos) {
+  padding-block: var(--eco-seccion);
+}
+.eco-naturaleza .eco-naturaleza-paisajes { background: var(--eco-suave); }
+.eco-naturaleza p.eco-naturaleza-etapa {
+  margin: 0 0 .5rem;
+  color: var(--eco-secundario);
+  font-size: var(--text-note);
+  font-weight: 700;
+}
+.eco-naturaleza .eco-naturaleza-rutas { margin: 0; }
+.eco-naturaleza .eco-naturaleza-rutas div {
+  padding: .75rem 0;
+  border-top: 1px solid var(--eco-borde);
+}
+.eco-naturaleza .eco-naturaleza-rutas dt {
+  font: 600 var(--eco-h3)/1.25 var(--font-editorial);
+}
+.eco-naturaleza .eco-naturaleza-rutas dd { margin: .35rem 0 0; }
+.eco-naturaleza :is(.eco-naturaleza-recursos, .eco-naturaleza-lecturas) ul {
+  margin: .75rem 0 0;
+  padding-inline-start: 1.25em;
+  list-style: disc;
+}
+.eco-naturaleza :is(.eco-naturaleza-recursos, .eco-naturaleza-lecturas) li + li { margin-top: .55em; }
+.eco-naturaleza .eco-naturaleza-aprende {
+  background: var(--eco-bosque);
+  color: var(--eco-blanco);
+}
+.eco-naturaleza .eco-naturaleza-aprende :is(h2, h3, p, a) { color: var(--eco-blanco); }
+.eco-naturaleza .eco-naturaleza-aprende a:focus-visible { outline-color: var(--eco-foco-inverso); }
+@media (max-width: 767px) {
+  .eco-naturaleza :is(.eco-naturaleza-hero, .eco-naturaleza-reticula, .eco-naturaleza-recursos) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

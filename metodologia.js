@@ -33,13 +33,8 @@
       disclosure.open = true;
       disclosure = disclosure.parentElement?.closest('details');
     }
-    const scrollTarget = target.closest('.metodologia-seccion') || target;
-    const alignTarget = () => {
-      const header = document.querySelector('.eco-global-header');
-      const headerHeight = header?.getBoundingClientRect().height || 0;
-      const top = window.scrollY + scrollTarget.getBoundingClientRect().top - headerHeight - 24;
-      window.scrollTo({ top: Math.max(0, top), behavior: 'instant' });
-    };
+    const scrollTarget = target.closest('[hidden]') ? target.closest('.metodologia-seccion') || target : target;
+    const alignTarget = () => scrollTarget.scrollIntoView({ block: 'start', behavior: 'instant' });
     requestAnimationFrame(() => requestAnimationFrame(alignTarget));
     document.fonts?.ready.then(alignTarget);
     setTimeout(alignTarget, 160);

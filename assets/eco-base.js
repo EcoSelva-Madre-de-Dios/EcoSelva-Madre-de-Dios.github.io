@@ -68,311 +68,25 @@
 document.addEventListener("DOMContentLoaded", () => {
     const followLegacyHash = () => {
         let id; try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+        const legacyFauna = new URLSearchParams(location.search);
+        const faunaGroups = ["mamiferos", "aves", "reptiles", "anfibios"];
+        const oldFaunaAnchors = ["", "biodiversidad", "programas", "selva-biodiversidad-tab-fauna",
+            "selva-biodiversidad-panel-fauna", "selva-fauna-modal", "selva-fauna-modal-titulo"];
+        if (document.body.classList.contains("eco-portada") && oldFaunaAnchors.includes(id)
+            && faunaGroups.includes(legacyFauna.get("fauna")) && legacyFauna.get("especie")) {
+            const destination = new URL("fauna.html", location.href);
+            destination.search = location.search;
+            destination.hash = "selva-biodiversidad-panel-fauna";
+            location.replace(destination.href);
+            return;
+        }
         const target = document.getElementById(id);
         if (target?.dataset.ecoDestino) location.replace(target.dataset.ecoDestino);
     };
     followLegacyHash(); window.addEventListener("hashchange", followLegacyHash);
-    const researchVideo = document.querySelector(".selva-investigaciones-video");
-    if (researchVideo) {
-        const section = researchVideo.closest("#investigaciones");
-        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-        const connection = navigator.connection;
-        let inView = false;
-        let loaded = false;
-        let attempt = 0;
-        const updateVideo = () => {
-            const token = ++attempt;
-            const allowed = inView && !document.hidden && !reducedMotion.matches && !connection?.saveData && !["slow-2g", "2g"].includes(connection?.effectiveType);
-            if (!allowed) {
-                researchVideo.pause();
-                section.classList.remove("is-video-playing");
-                return;
-            }
-            if (!loaded) {
-                researchVideo.querySelectorAll("source[data-src]").forEach(source => { source.src = source.dataset.src; });
-                researchVideo.muted = true;
-                researchVideo.load();
-                loaded = true;
-            }
-            researchVideo.play().then(() => {
-                if (token === attempt && !researchVideo.paused) section.classList.add("is-video-playing");
-            }).catch(() => section.classList.remove("is-video-playing"));
-        };
-        researchVideo.addEventListener("error", () => section.classList.remove("is-video-playing"));
-        researchVideo.addEventListener("waiting", () => section.classList.remove("is-video-playing"));
-        researchVideo.addEventListener("playing", () => {
-            if (!reducedMotion.matches && inView && !document.hidden) section.classList.add("is-video-playing");
-        });
-        reducedMotion.addEventListener("change", updateVideo);
-        connection?.addEventListener("change", updateVideo);
-        document.addEventListener("visibilitychange", updateVideo);
-        if ("IntersectionObserver" in window) {
-            new IntersectionObserver(entries => { inView = entries[0].isIntersecting; updateVideo(); }, { threshold: 0.05 }).observe(section);
-        } else { inView = true; updateVideo(); }
-    }
-
     const currentYear = document.querySelector("#selva-anio-actual");
     if (currentYear) {
         currentYear.textContent = String(new Date().getFullYear());
-    }
-
-    const navbar = document.querySelector(".navbar");
-    if (navbar) {
-        const navigationLinks = [...navbar.querySelectorAll('a[href^="#"]')];
-        const dropdowns = [...navbar.querySelectorAll(".selva-nav-desplegable details")];
-        const menuBar = navbar.closest(".menu");
-
-        const updateMenuSurface = () => {
-            menuBar?.classList.toggle("selva-menu-scrolled", window.scrollY > 48);
-        };
-
-        const setActiveNavigationLink = (activeLink) => {
-            navigationLinks.forEach((link) => link.removeAttribute("aria-current"));
-            if (activeLink) {
-                activeLink.setAttribute("aria-current", "location");
-            }
-
-            dropdowns.forEach((dropdown) => {
-                const dropdownSummary = dropdown.querySelector("summary");
-                const activeDropdownLink = dropdown.querySelector('a[aria-current="location"]');
-                if (activeDropdownLink) {
-                    dropdownSummary.setAttribute("aria-current", "location");
-                } else {
-                    dropdownSummary.removeAttribute("aria-current");
-                }
-            });
-        };
-
-        [...navbar.querySelectorAll("a[href]")].forEach((link) => {
-            link.addEventListener("click", () => {
-                setActiveNavigationLink(link);
-            });
-        });
-
-        const updateActiveNavigation = () => {
-            const targets = navigationLinks
-                .map((link) => ({
-                    link,
-                    target: document.querySelector(link.getAttribute("href"))
-                }))
-                .filter(({ target }) => target);
-            let activeLink = targets[0]?.link;
-
-            targets.forEach(({ link, target }) => {
-                if (target.getBoundingClientRect().top <= 150) {
-                    activeLink = link;
-                }
-            });
-            setActiveNavigationLink(activeLink);
-        };
-
-        window.addEventListener("scroll", updateActiveNavigation, { passive: true });
-        window.addEventListener("resize", updateActiveNavigation);
-        window.addEventListener("scroll", updateMenuSurface, { passive: true });
-        window.addEventListener("resize", updateMenuSurface);
-        window.addEventListener("hashchange", () => {
-            const activeLink = navigationLinks.find((link) => link.hash === window.location.hash);
-            if (activeLink) {
-                setActiveNavigationLink(activeLink);
-            }
-        });
-        updateMenuSurface();
-        updateActiveNavigation();
-    }
-    const biodiversity = document.querySelector("#biodiversidad");
-    if (biodiversity) {
-        const tabs = [...biodiversity.querySelectorAll('[role="tab"]')];
-        const activateTab = (activeTab, moveFocus = false) => {
-            tabs.forEach((tab) => {
-                const selected = tab === activeTab;
-                tab.setAttribute("aria-selected", String(selected));
-                tab.tabIndex = selected ? 0 : -1;
-                const panel = document.getElementById(tab.getAttribute("aria-controls"));
-                if (panel) panel.hidden = !selected;
-            });
-            const panel = document.getElementById(activeTab.getAttribute("aria-controls"));
-            panel?.dispatchEvent(new CustomEvent('eco:panelopen', { bubbles: true }));
-            if (moveFocus) activeTab.focus({ preventScroll: true });
-        };
-        tabs.forEach((tab, index) => {
-            tab.addEventListener("click", () => activateTab(tab));
-            tab.addEventListener("keydown", (event) => {
-                let nextIndex;
-                if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
-                else if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
-                else if (event.key === "Home") nextIndex = 0;
-                else if (event.key === "End") nextIndex = tabs.length - 1;
-                else return;
-                event.preventDefault();
-                activateTab(tabs[nextIndex], true);
-            });
-        });
-    }
-
-    const floraCounters = [...document.querySelectorAll(".selva-flora-stats [data-flora-count]")];
-    if (floraCounters.length > 0) {
-        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-        if (reducedMotion || !("IntersectionObserver" in window)) {
-            floraCounters.forEach((counter) => {
-                counter.textContent = counter.dataset.floraCount;
-            });
-        } else {
-            const animatedCounters = new WeakSet();
-            const counterObserver = new IntersectionObserver((entries, observer) => {
-                entries.forEach((entry) => {
-                    if (!entry.isIntersecting || animatedCounters.has(entry.target)) {
-                        return;
-                    }
-
-                    animatedCounters.add(entry.target);
-                    observer.unobserve(entry.target);
-                    const counter = entry.target;
-                    const target = Number(counter.dataset.floraCount);
-                    let startedAt;
-                    counter.textContent = "0";
-                    const updateCounter = (now) => {
-                        startedAt ??= now;
-                        const progress = Math.max(0, Math.min((now - startedAt) / 1000, 1));
-                        const easedProgress = 1 - Math.pow(1 - progress, 3);
-                        counter.textContent = String(Math.round(target * easedProgress));
-
-                        if (progress < 1) {
-                            window.requestAnimationFrame(updateCounter);
-                        }
-                    };
-
-                    window.requestAnimationFrame(updateCounter);
-                });
-            }, { threshold: 0.35 });
-
-            floraCounters.forEach((counter) => {
-                counterObserver.observe(counter);
-            });
-        }
-    }
-
-    // Las cifras de Fauna permanecen visibles con su valor documental desde el inicio.
-    const faunaModal = document.querySelector("#selva-fauna-modal");
-    if (faunaModal) {
-        let faunaGroups, activeGroup, back;
-        const body = faunaModal.querySelector(".selva-fauna-modal-cuerpo");
-        const title = faunaModal.querySelector("#selva-fauna-modal-titulo");
-        window.ecoDialog.register(faunaModal, { closeSelector: '.selva-fauna-modal-cerrar' });
-        const element = (tag, text, className) => {
-            const node = document.createElement(tag);
-            if (text) node.textContent = text;
-            if (className) node.className = className;
-            return node;
-        };
-        const link = (text, url) => {
-            const node = element("a", text); node.href = url;
-            node.target = "_blank"; node.rel = "noopener noreferrer";
-            return node;
-        };
-        const references = entries => {
-            const footer = element("div", null, "eco-block-sources");
-            const list = element("ol");
-            [...new Map(entries.map(([label, url]) => [url, [label, url]])).values()].forEach(([label, url]) => {
-                const item = element("li"); item.append(link(label, url)); list.append(item);
-            });
-            footer.append(element("h4", "Fuentes de los registros"), list); return footer;
-        };
-        const showGroup = (focusTitle = false) => {
-            const group = faunaGroups[activeGroup]; body.replaceChildren();
-            title.textContent = "Especies destacadas";
-            if (back) back.hidden = true;
-            body.append(element("p", `Una selección de especies representativas documentadas para ${group.name.toLowerCase()} en las fuentes consultadas.`, "selva-fauna-modal-intro"));
-            const list = element("ul", null, "selva-fauna-especies");
-            group.species.forEach((species, index) => {
-                const item = element("li"), content = element("div");
-                item.append(element("span", String(index + 1).padStart(2, "0"), "selva-fauna-especie-indice"));
-                content.append(element("h4", species[0]), element("em", species[1]), element("p", `Registro: ${species[2] || group.place}.`));
-                const button = element("button", `Ver ${species[0]} →`, "selva-fauna-conocer");
-                button.type = "button"; button.setAttribute("aria-label", `Ver ficha de ${species[0]}`);
-                button.addEventListener("click", () => showSpecies(species)); content.append(button); item.append(content); list.append(item);
-            });
-            body.append(list, references(group.species.map(species => [species[4] || group.reference, species[3] || group.source])));
-            if (focusTitle) { title.tabIndex = -1; title.focus({ preventScroll: true }); faunaModal.scrollTop = 0; }
-        };
-        const showSpecies = species => {
-            const group = faunaGroups[activeGroup]; body.replaceChildren(); title.textContent = species[0];
-            if (!back) {
-                back = element("button", null, "selva-fauna-volver"); back.type = "button";
-                back.addEventListener("click", () => showGroup(true)); title.before(back);
-            }
-            back.hidden = false; back.textContent = `← Volver a ${group.name.toLowerCase()}`;
-            body.append(element("em", species[1], "selva-fauna-cientifico"));
-            const record = element("dl", null, "selva-fauna-ficha");
-            record.append(element("dt", "Dónde se ha registrado"), element("dd", species[2] || group.place));
-            body.append(record, references([[species[4] || group.reference, species[3] || group.source]]));
-            if (species !== group.species[0]) body.append(element("p", `La fotografía de referencia corresponde a ${group.species[0][0].toLowerCase()}.`, "selva-fauna-ficha-revision"));
-            back.focus({ preventScroll: true }); faunaModal.scrollTop = 0;
-        };
-        const validGroup = group => group && typeof group.name === 'string' && group.name.trim()
-            && typeof group.place === 'string' && typeof group.source === 'string' && /^https:\/\//.test(group.source)
-            && typeof group.photo === 'string' && Number.isFinite(group.photoWidth) && Number.isFinite(group.photoHeight)
-            && Array.isArray(group.species) && group.species.length > 0
-            && group.species.every(species => Array.isArray(species) && species.slice(0, 2).length === 2
-                && species.slice(0, 2).every(value => typeof value === 'string' && value.trim()));
-        const openGroup = async (button, speciesName) => {
-            if (!button || faunaModal.open) return;
-            button.disabled = true; button.setAttribute("aria-busy", "true");
-            try {
-                if (!faunaGroups) {
-                    const response = await fetch(window.ecoResourceURL("datos/fauna/fichas.json"));
-                    if (!response.ok) throw new Error("No se pudo cargar Fauna.");
-                    faunaGroups = await response.json();
-                }
-                const group = faunaGroups[button.dataset.faunaExplorar];
-                if (!validGroup(group)) throw new Error('La ficha no contiene registros completos.');
-                if (document.querySelector("dialog[open]")) return;
-                activeGroup = button.dataset.faunaExplorar;
-                button.parentElement.querySelector(".eco-document-error")?.remove();
-                faunaModal.querySelector(".selva-fauna-modal-categoria").textContent = group.name;
-                const photo = faunaModal.querySelector("[data-fauna-photo]");
-                photo.src = group.photo; photo.alt = `${group.species[0][0]} (${group.species[0][1]}). ${group.photoPlace}.`;
-                photo.width = group.photoWidth; photo.height = group.photoHeight;
-                faunaModal.querySelector(".selva-fauna-foto-nombre").textContent = group.species[0][0];
-                faunaModal.querySelector(".selva-fauna-foto-cientifico").textContent = group.species[0][1];
-                faunaModal.querySelector(".selva-fauna-foto-credito").replaceChildren(
-                    document.createTextNode(`Foto: ${group.author} · `), link("Wikimedia Commons", group.photoSource),
-                    document.createTextNode(" · "), link(group.license, group.licenseUrl), document.createTextNode(`. ${group.photoPlace}.`));
-                showGroup();
-                window.ecoDialog.open(faunaModal, button);
-                const species = speciesName && group.species.find(entry => entry[0] === speciesName);
-                if (species) showSpecies(species);
-            } catch {
-                faunaGroups = undefined;
-                const feedback = element("p", "No se pudo cargar una ficha completa. Puedes volver a intentarlo.", "eco-document-error");
-                feedback.setAttribute("role", "status"); button.parentElement.querySelector(".eco-document-error")?.remove();
-                button.parentElement.append(feedback);
-            } finally { button.disabled = false; button.removeAttribute("aria-busy"); }
-        };
-        const prepareFaunaActions = () => {
-            const panel = document.getElementById('selva-biodiversidad-panel-fauna');
-            if (panel.hidden) return;
-            panel.querySelectorAll('[data-fauna-actions]').forEach(host => {
-                if (host.querySelector('button')) return;
-                const button = element('button', host.dataset.faunaActionLabel, 'selva-fauna-explorar');
-                button.type = 'button'; button.dataset.faunaExplorar = host.dataset.faunaActions;
-                button.setAttribute('aria-haspopup', 'dialog'); button.setAttribute('aria-controls', faunaModal.id);
-                button.addEventListener('click', () => openGroup(button)); host.append(button);
-            });
-        };
-        biodiversity.addEventListener('eco:panelopen', prepareFaunaActions);
-        prepareFaunaActions();
-        const params = new URLSearchParams(location.search);
-        const group = params.get('fauna');
-        const speciesName = params.get('especie');
-        if (group && speciesName) {
-            const host = [...biodiversity.querySelectorAll('[data-fauna-actions]')]
-                .find(node => node.dataset.faunaActions === group);
-            if (host) {
-                document.getElementById('selva-biodiversidad-tab-fauna').click();
-                openGroup(host.querySelector('.selva-fauna-explorar'), speciesName);
-            }
-        }
     }
 
     const storyModal = document.querySelector("#selva-historia-modal");
@@ -518,64 +232,126 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 /* navegacion.js */
-/* Menú compartido: desplegables exclusivos, cierre exterior y control completo por teclado. */
+/* Navegación compartida con controles nativos y mejora progresiva. */
 document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('.menu.container').forEach(header => {
-        const toggle = header.querySelector('.selva-menu-toggle');
-        const control = header.querySelector('.selva-menu-control');
-        const nav = header.querySelector('.navbar');
-        const dropdowns = [...header.querySelectorAll('.selva-nav-desplegable details')];
-        if (!nav) return;
+    const header = document.querySelector('.menu.container');
+    const nav = header?.querySelector('.navbar');
+    const toggle = header?.querySelector('.selva-menu-toggle');
+    const fallback = header?.querySelector('label.selva-menu-control');
+    if (!nav || !toggle || !fallback) return;
 
-        const syncControl = () => control?.setAttribute('aria-expanded', String(Boolean(toggle?.checked)));
-        const closeDropdowns = except => dropdowns.forEach(item => {
-            if (item !== except) item.open = false;
-        });
-        const closeMenu = ({ restoreFocus = false } = {}) => {
-            closeDropdowns();
-            if (toggle) toggle.checked = false;
-            syncControl();
-            if (restoreFocus) control?.focus({ preventScroll: true });
+    const control = document.createElement('button');
+    control.type = 'button';
+    control.className = fallback.className;
+    control.append(...fallback.childNodes);
+    fallback.replaceWith(control);
+
+    const dropdowns = [...nav.querySelectorAll('details')];
+    const sections = dropdowns.map(dropdown => dropdown.querySelector('summary'));
+    const items = [...nav.querySelectorAll('a[href]')];
+    const defaultLink = header.querySelector('[data-nav-page]');
+    const links = items.map(link => {
+        const url = new URL(link.href);
+        return {
+            link,
+            url,
+            fragment: url.hash.slice(1),
+            aliases: link.dataset.navAliases?.split(' ') || []
         };
-
-        toggle?.addEventListener('change', () => {
-            syncControl();
-            if (!toggle.checked) closeDropdowns();
-        });
-        control?.addEventListener('keydown', event => {
-            if (event.key !== 'Enter' && event.key !== ' ') return;
-            event.preventDefault();
-            toggle.checked = !toggle.checked;
-            toggle.dispatchEvent(new Event('change'));
-        });
-        dropdowns.forEach(dropdown => {
-            dropdown.addEventListener('toggle', () => {
-                if (dropdown.open) closeDropdowns(dropdown);
-            });
-        });
-        header.addEventListener('keydown', event => {
-            if (event.key !== 'Escape') return;
-            const openDropdown = dropdowns.find(item => item.open);
-            if (openDropdown) {
-                event.preventDefault();
-                openDropdown.open = false;
-                openDropdown.querySelector('summary')?.focus({ preventScroll: true });
-            } else if (toggle?.checked) {
-                event.preventDefault();
-                closeMenu({ restoreFocus: true });
-            }
-        });
-        nav.addEventListener('click', event => {
-            if (event.target.closest('a[href]')) closeMenu();
-        });
-        document.addEventListener('click', event => {
-            if (!header.contains(event.target)) closeMenu();
-        });
-        window.addEventListener('resize', () => {
-            if (window.innerWidth > 1180 && toggle?.checked) closeMenu();
-        });
-        syncControl();
     });
+    const compact = window.matchMedia('(max-width: 1180px)');
+    const samePage = url => url.origin === location.origin &&
+        url.pathname.replace(/\/index\.html$/, '/') === location.pathname.replace(/\/index\.html$/, '/');
+    const targetId = hash => {
+        try { return decodeURIComponent(hash.slice(1)); }
+        catch { return ''; }
+    };
+
+    const updateCurrent = () => {
+        const local = links.filter(item => samePage(item.url));
+        const fragment = targetId(location.hash);
+        const linkedTo = id => local.find(item => item.fragment === id || item.aliases.includes(id));
+        let current = fragment ? linkedTo(fragment) : undefined;
+        for (let node = document.getElementById(fragment); node && !current; node = node.parentElement) {
+            if (node.id) current = linkedTo(node.id);
+        }
+        const activeLink = current?.link || defaultLink;
+        items.forEach(link => link.removeAttribute('aria-current'));
+        defaultLink?.removeAttribute('aria-current');
+        sections.forEach(summary => summary.removeAttribute('aria-current'));
+        activeLink?.setAttribute('aria-current', current ? 'location' : 'page');
+        activeLink?.closest('details')?.querySelector('summary')?.setAttribute('aria-current', 'true');
+    };
+
+    const syncControl = () => control.setAttribute('aria-expanded', String(toggle.checked));
+    const closeDropdowns = except => dropdowns.forEach(item => {
+        if (item !== except) item.open = false;
+    });
+    const closeMenu = ({ restoreFocus = false } = {}) => {
+        closeDropdowns();
+        toggle.checked = false;
+        syncControl();
+        if (restoreFocus) control.focus({ preventScroll: true });
+    };
+
+    header.classList.add('eco-nav-ready');
+    toggle.hidden = true;
+    control.setAttribute('aria-label', 'Menú principal');
+    control.setAttribute('aria-controls', nav.id);
+    control.addEventListener('click', () => {
+        toggle.checked = !toggle.checked;
+        toggle.dispatchEvent(new Event('change', { bubbles: true }));
+        control.focus({ preventScroll: true });
+    });
+    toggle.addEventListener('change', () => {
+        syncControl();
+        if (!toggle.checked) closeDropdowns();
+    });
+    dropdowns.forEach(dropdown => {
+        dropdown.querySelector('summary').addEventListener('click', () => {
+            if (!dropdown.open) closeDropdowns(dropdown);
+        });
+    });
+    header.addEventListener('keydown', event => {
+        if (event.key !== 'Escape') return;
+        const openDropdown = dropdowns.find(item => item.open);
+        if (openDropdown) {
+            event.preventDefault();
+            openDropdown.open = false;
+            openDropdown.querySelector('summary').focus({ preventScroll: true });
+        } else if (toggle.checked) {
+            event.preventDefault();
+            closeMenu({ restoreFocus: true });
+        }
+    });
+    header.addEventListener('click', event => {
+        const link = event.target.closest('.navbar a[href], .eco-nav-secondary');
+        if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        closeMenu();
+        const url = new URL(link.href);
+        if (!samePage(url) || !url.hash) return;
+        const target = document.getElementById(targetId(url.hash));
+        if (!target) return;
+        const focusTarget = () => requestAnimationFrame(() => {
+            if (!target.matches('a[href],button,[tabindex]')) target.tabIndex = -1;
+            target.focus({ preventScroll: true });
+        });
+        if (url.hash === location.hash) focusTarget();
+        else window.addEventListener('hashchange', focusTarget, { once: true });
+    });
+    header.querySelector('.eco-search-trigger')?.addEventListener('click', () => closeMenu());
+    document.addEventListener('focusin', event => {
+        if (!header.contains(event.target) && !event.target.closest('.eco-search-dialog')) closeMenu();
+    });
+    document.addEventListener('click', event => {
+        if (!header.contains(event.target) && !event.target.closest('.eco-search-dialog')) closeMenu();
+    });
+    compact.addEventListener('change', () => {
+        if (!compact.matches && toggle.checked) closeMenu();
+    });
+    window.addEventListener('hashchange', updateCurrent);
+    syncControl();
+    updateCurrent();
 });
 
 /* cartografia.js */
@@ -705,7 +481,15 @@ document.addEventListener('DOMContentLoaded', () => {
             if (document.fecha_documento) metadata.append(node('dt', '', 'Fecha o periodo del documento'), node('dd', '', document.fecha_documento));
             details.append(metadata, node('h4', '', 'Por qué lo usamos'), node('p', '', document.uso));
             const actions = node('div', 'eco-card-actions');
-            actions.append(external(document.pdf || document.url, document.pdf ? 'PDF original / descarga ↗' : 'Consultar fuente original ↗', 'eco-button'));
+            const original = external(document.pdf || document.url, document.pdf ? 'PDF original / descarga ↗' : 'Consultar fuente original ↗', 'eco-button');
+            actions.append(original);
+            if (trigger.closest('[data-biblioteca]')) {
+                const header = dialog.querySelector('.eco-modal-barra');
+                header.querySelector('.biblioteca-visor-original')?.remove();
+                original.classList.add('biblioteca-original-en-cuerpo');
+                const mobileOriginal = external(original.href, 'Abrir original ↗', 'eco-button biblioteca-visor-original');
+                header.querySelector('.eco-overlay-close').before(mobileOriginal);
+            }
             const context = node('a', 'eco-text-link', 'Ver el contexto en EcoSelva →'); context.href = new URL(document.contexto, ecoAssetsBase).href; actions.append(context);
             if (document.contextos?.length > 1) {
                 const contexts = node('details', 'eco-document-contexts');
@@ -751,6 +535,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const source = document.getElementById(id); if (!source) return;
         event.preventDefault();
         contextViewer ||= createDialog('eco-context-viewer', 'eco-drawer eco-context-viewer', 'Contexto y fuente');
+        contextViewer.querySelector('.biblioteca-visor-original')?.remove();
         const content = contextViewer.querySelector('.eco-overlay-body'); content.replaceChildren();
         if (source.querySelector(':scope > summary')) content.append(node('h3', '', source.querySelector('summary').textContent));
         [...source.children].filter(element => element.tagName !== 'SUMMARY').forEach(element => content.append(clone(element)));
@@ -768,7 +553,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const original = svg.getAttribute('viewBox'); if (!original) return;
             const [x, y, width, height] = original.trim().split(/[\s,]+/).map(Number);
             if (![x, y, width, height].every(Number.isFinite) || width <= 0 || height <= 0) return;
-            let zoom = 1, centerX = x + width / 2, centerY = y + height / 2, drag;
+            let zoom = 1, centerX = x + width / 2, centerY = y + height / 2, drag, suppressDragClick = false;
             const controls = node('div', 'eco-map-tools'); controls.setAttribute('role', 'group'); controls.setAttribute('aria-label', 'Controles del mapa');
             const update = () => {
                 centerX = Math.max(x + width / zoom / 2, Math.min(x + width - width / zoom / 2, centerX));
@@ -792,7 +577,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 centerX += (event.key === 'ArrowLeft' ? -1 : event.key === 'ArrowRight' ? 1 : 0) * width * step;
                 centerY += (event.key === 'ArrowUp' ? -1 : event.key === 'ArrowDown' ? 1 : 0) * height * step; update();
             });
-            svg.addEventListener('pointerdown', event => { if (zoom > 1 && event.button === 0) drag = { startX: event.clientX, startY: event.clientY, centerX, centerY, moved: false, pointer: event.pointerId }; });
+            svg.addEventListener('pointerdown', event => {
+                if (event.button !== 0 || !event.isPrimary) return;
+                suppressDragClick = false;
+                if (zoom > 1) drag = { startX: event.clientX, startY: event.clientY, centerX, centerY, moved: false, pointer: event.pointerId };
+            });
             svg.addEventListener('pointermove', event => {
                 if (!drag || event.pointerId !== drag.pointer) return;
                 const dx = event.clientX - drag.startX, dy = event.clientY - drag.startY;
@@ -800,8 +589,22 @@ document.addEventListener('DOMContentLoaded', () => {
                 drag.moved = true; svg.setPointerCapture(event.pointerId); const matrix = svg.getScreenCTM();
                 centerX = drag.centerX - dx / matrix.a; centerY = drag.centerY - dy / matrix.a; update();
             });
-            svg.addEventListener('click', event => { if (drag?.moved) { event.preventDefault(); event.stopImmediatePropagation(); } drag = null; }, true);
-            svg.addEventListener('pointercancel', () => { drag = null; }); update();
+            const endDrag = event => {
+                if (drag?.pointer !== event.pointerId) return;
+                suppressDragClick = event.type === 'pointerup' && drag.moved;
+                drag = null;
+            };
+            svg.addEventListener('pointerup', endDrag);
+            svg.addEventListener('pointercancel', endDrag);
+            svg.addEventListener('click', event => {
+                // La activación por teclado tiene detail 0 y no pertenece al arrastre.
+                if (suppressDragClick && event.detail !== 0) {
+                    event.preventDefault();
+                    event.stopImmediatePropagation();
+                }
+                suppressDragClick = false;
+            }, true);
+            update();
         };
         new MutationObserver(attach).observe(container, { childList: true }); attach();
     });
@@ -954,118 +757,53 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* aviso-piloto.js */
-/* Aviso compartido de etapa piloto. El cierre se recuerda entre páginas. */
-(() => {
-  'use strict';
+/* Mantiene la preferencia de cierre ya establecida en el portal. */
+document.addEventListener('DOMContentLoaded', () => {
+  const notice = document.querySelector('.eco-pilot-notice');
+  if (!notice) return;
+  const details = notice.querySelector('details');
+  const summary = details.querySelector('summary');
+  const close = notice.querySelector('.eco-pilot-close');
+  const opener = document.querySelector('.eco-pilot-reopen');
+  const key = 'ecoselva-aviso-piloto-v1';
+  let origin = null;
+  close.hidden = false;
 
-  const STORAGE_KEY = 'ecoselva-aviso-piloto-v1';
-  const STORAGE_VALUE = 'entendido';
-
-  const readAcknowledgement = () => {
-    try {
-      return window.localStorage.getItem(STORAGE_KEY) === STORAGE_VALUE;
-    } catch {
-      return false;
-    }
-  };
-
-  const saveAcknowledgement = () => {
-    try {
-      window.localStorage.setItem(STORAGE_KEY, STORAGE_VALUE);
-    } catch {
-      /* La navegación continúa aunque el navegador bloquee el almacenamiento. */
-    }
-  };
-
-  document.addEventListener('DOMContentLoaded', () => {
-    if (!document.body.classList.contains('eco-site')) return;
-
-    const notice = document.createElement('aside');
-    notice.className = 'eco-pilot-notice';
-    notice.hidden = true;
-    notice.setAttribute('aria-labelledby', 'eco-pilot-title');
-    notice.setAttribute('aria-describedby', 'eco-pilot-description');
-    notice.innerHTML = [
-      '<div class="eco-pilot-notice__inner">',
-      '<span class="eco-pilot-notice__mark" aria-hidden="true">i</span>',
-      '<div class="eco-pilot-notice__content">',
-      '<p class="eco-pilot-notice__label">Comunicado importante</p>',
-      '<h2 id="eco-pilot-title">EcoSelva está en etapa piloto</h2>',
-      '<p class="eco-pilot-notice__text" id="eco-pilot-description">Estamos revisando contenidos, fuentes y herramientas para mejorar esta experiencia educativa sobre Madre de Dios. Si encuentras un error o deseas sugerir una mejora, puedes escribirnos.</p>',
-      '</div>',
-      '<div class="eco-pilot-notice__actions">',
-      '<button class="eco-pilot-notice__accept" type="button">Entendido</button>',
-      '<a class="eco-pilot-notice__suggestion" href="mailto:ecoselvamadrededios@gmail.com?subject=Sugerencia%20para%20EcoSelva">Enviar una sugerencia</a>',
-      '</div>',
-      '</div>'
-    ].join('');
-
-    const header = document.querySelector('.menu.container, .eco-global-header');
-    if (header) header.insertAdjacentElement('afterend', notice);
-    else document.body.prepend(notice);
-
-    const footerTarget = document.querySelector('.eco-global-footer nav, .selva-pie-final-contenido');
-    const reopen = document.createElement('button');
-    reopen.className = 'eco-pilot-reopen';
-    reopen.type = 'button';
-    reopen.textContent = 'Ver aviso de etapa piloto';
-    if (footerTarget) footerTarget.append(reopen);
-
-    const accept = notice.querySelector('.eco-pilot-notice__accept');
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let returnFocus = null;
-    let returnPosition = null;
-
-    const showNotice = ({ origin = null, bringIntoView = false } = {}) => {
-      returnFocus = origin;
-      returnPosition = origin ? { left: window.scrollX, top: window.scrollY } : null;
-      notice.hidden = false;
-      window.requestAnimationFrame(() => notice.classList.add('is-visible'));
-      if (!bringIntoView) return;
-      notice.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
-      window.setTimeout(() => accept.focus({ preventScroll: true }), reducedMotion.matches ? 0 : 220);
-    };
-
-    const hideNotice = ({ remember = true } = {}) => {
-      if (remember) saveAcknowledgement();
-      notice.classList.remove('is-visible');
-      const finish = () => {
-        notice.hidden = true;
-        if (returnPosition) {
-          window.scrollTo({ ...returnPosition, behavior: 'instant' });
-          returnFocus?.focus({ preventScroll: true });
-        } else if (document.activeElement === accept) {
-          document.querySelector('.eco-marca, .logo, #contenido')?.focus({ preventScroll: true });
-        }
-        returnFocus = null;
-        returnPosition = null;
-      };
-      window.setTimeout(finish, reducedMotion.matches ? 0 : 190);
-    };
-
-    accept.addEventListener('click', () => hideNotice());
-    reopen.addEventListener('click', () => showNotice({ origin: reopen, bringIntoView: true }));
-
-    if (!readAcknowledgement()) {
-      showNotice();
-      /* El aviso se inserta después de resolver el ancla inicial; recupera su posición. */
-      if (window.location.hash) {
-        const restoreAnchor = () => {
-          let id;
-          try {
-            id = decodeURIComponent(window.location.hash.slice(1));
-          } catch {
-            return;
-          }
-          document.getElementById(id)?.scrollIntoView({ behavior: 'instant', block: 'start' });
-        };
-        window.requestAnimationFrame(() => window.requestAnimationFrame(restoreAnchor));
-        if (document.readyState === 'complete') restoreAnchor();
-        else window.addEventListener('load', restoreAnchor, { once: true });
+  try {
+    notice.hidden = localStorage.getItem(key) === 'entendido';
+  } catch {
+    /* La lectura sigue disponible si el almacenamiento está bloqueado. */
+  }
+  if (notice.hidden && location.hash) {
+    requestAnimationFrame(() => {
+      let id;
+      try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+      if (id === summary.id) {
+        notice.hidden = false;
+        details.open = true;
+        summary.scrollIntoView();
+      } else {
+        document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
       }
-    }
+    });
+  }
+
+  close.addEventListener('click', () => {
+    notice.hidden = true;
+    details.open = false;
+    try { localStorage.setItem(key, 'entendido'); } catch { /* Cierre de esta visita. */ }
+    (origin || document.querySelector('.menu .logo'))?.focus();
+    origin = null;
   });
-})();
+  opener?.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    origin = opener;
+    notice.hidden = false;
+    details.open = true;
+    summary.focus();
+  });
+});
 
 /* busqueda.js */
 /* Buscador global de secciones, especies y fuentes de EcoSelva. */
@@ -1084,7 +822,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const secciones = [
         ['Territorio y atlas', '/territorio.html', 'Mapa interactivo de Madre de Dios', 'mapa visor capas geografía cartografía'],
-        ['Conoce Madre de Dios', '/#conoce-madre-de-dios', 'Ubicación, provincias y distritos', 'Tambopata Manu Tahuamanu Puerto Maldonado'],
+        ['Conoce Madre de Dios', '/region.html', 'Nuestra región, ubicación, provincias y distritos', 'Tambopata Manu Tahuamanu Puerto Maldonado'],
+        ['Geografía y clima de Madre de Dios', '/region.html#conoce-geografia', 'Relieve, cuencas y paisajes', 'mapas hidrografía'],
+        ['Pueblos y sociedad', '/region.html#conoce-personas', 'Memoria, lenguas y trabajo', 'historia cultura'],
         ['Áreas naturales protegidas', '/areas-protegidas.html', 'Reservas y parques de Madre de Dios', 'ANP SERNANP conservación Tambopata Manu'],
         ['Biblioteca', '/biblioteca.html', 'Documentos, mapas e investigaciones', 'catálogo publicaciones archivos'],
         ['Bosques y cobertura', '/territorio.html#territorio-bosques', 'Tipos de bosque y cobertura vegetal', 'terraza pacal castañales'],
@@ -1095,13 +835,27 @@ document.addEventListener('DOMContentLoaded', () => {
         ['Datos y fuentes del territorio', '/territorio.html#territorio-metodologia', 'Criterios y límites de lectura del atlas', 'metodología cartografía'],
         ['Historia de Madre de Dios', '/historia.html', 'Pueblos, procesos históricos y memoria', 'caucho hitos cronología'],
         ['Flora de Madre de Dios', '/flora.html', 'Plantas, productos y usos del bosque', 'maderables medicinales alimenticias'],
-        ['Biodiversidad', '/#biodiversidad', 'Flora y fauna de Madre de Dios', 'mamíferos aves reptiles anfibios'],
+        ['Naturaleza', '/naturaleza.html', 'Biodiversidad y ecosistemas de Madre de Dios', 'flora fauna bosques ríos humedales'],
+        ['Fauna de Madre de Dios', '/fauna.html', 'Cuatro grupos y doce fichas de animales amazónicos', 'mamíferos aves reptiles anfibios biodiversidad'],
         ['Ambiente', '/ambiente.html', 'Cambios, evidencia y conservación', 'monitoreo presiones'],
-        ['Investigaciones', '/#investigaciones', 'Ciencia y datos en EcoSelva', 'estudios investigación'],
+        ['Conservación y manejo sostenible', '/ambiente.html#respuestas', 'Respuestas, restauración y manejo del bosque', 'reforestación participación castaña'],
+        ['Ciencia e investigaciones', '/ciencia.html', 'Estudios, métodos y datos sobre Madre de Dios', 'ciencia investigaciones evidencia'],
+        ['Uso múltiple del bosque · Rockwell, 2015', '/ciencia.html#estudio-rockwell-2015', 'Castaña y extracción de madera en el mismo bosque', 'artículo estudio concesiones'],
+        ['Conocimiento local · Thomas, 2017', '/ciencia.html#estudio-thomas-2017', 'Estimaciones de producción de quienes recolectan castaña', 'artículo estudio concesiones'],
         ['Fuentes y metodología', '/fuentes-metodologia.html', 'Selección y revisión de las fuentes', 'datos referencias criterios'],
-        ['Sobre EcoSelva', '/#quienes-somos', 'Propósito, misión y visión', 'iniciativa educación ambiental'],
-        ['Colabora con EcoSelva', '/#colabora', 'Formas de participar y aportar', 'investigación colaborar'],
-        ['Contacto', '/#contacto', 'Consultas y sugerencias', 'correo email'],
+        ['Aula EcoSelva', '/aula.html', 'Recorridos educativos sobre Madre de Dios', 'aprendizaje aprender actividades aula escuela'],
+        ['Reconocer Madre de Dios', '/aula.html#aula-reconocer-region', 'Actividad de organización territorial', 'localizador provincias distritos'],
+        ['Interpretar un paisaje', '/aula.html#aula-interpretar-paisaje', 'Actividad sobre observación, interpretación y evidencia', 'aula fotografía paisaje'],
+        ['Relaciones del bosque', '/aula.html#aula-relaciones-bosque', 'Actividad sobre flora, fauna, ríos, humedales y castaña', 'aula ecosistemas'],
+        ['Interpretar un mapa', '/aula.html#aula-interpretar-mapa', 'Actividad sobre capas, leyendas y límites cartográficos', 'aula mapas'],
+        ['Comprender los cambios ambientales', '/aula.html#aula-cambios-bosque', 'Actividad sobre deforestación, degradación, conservación y restauración', 'aula bosque'],
+        ['Interpretar una investigación', '/aula.html#aula-leer-investigacion', 'Actividad sobre métodos, resultados y limitaciones', 'aula investigación evidencia'],
+        ['Glosario educativo', '/aula.html#aula-glosario', 'Conceptos de geografía, ecología, conservación e investigación', 'aula definiciones vocabulario'],
+        ['Recursos para docentes', '/aula.html#aula-docentes', 'Preguntas, lecturas y evidencias para el aula', 'docente clase maestro profesor impresión'],
+        ['Sobre EcoSelva', '/sobre-ecoselva.html', 'Propósito, misión y visión', 'iniciativa educación ambiental'],
+        ['Colabora con EcoSelva', '/sobre-ecoselva.html#colabora', 'Formas de participar y aportar', 'investigación colaborar'],
+        ['Contacto', '/sobre-ecoselva.html#contacto', 'Consultas y sugerencias', 'correo email'],
+        ['Estadísticas y privacidad', '/sobre-ecoselva.html#privacidad', 'Preferencias de medición del sitio', 'privacidad datos estadísticas cookies'],
         ['Inicio', '/', 'Portada de EcoSelva Madre de Dios', 'inicio']
     ];
 
@@ -1173,7 +927,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 agregar: data => Object.entries(data).forEach(([grupo, ficha]) => {
                     ficha.species?.forEach(([title, cientifico]) => {
                         const params = new URLSearchParams({ fauna: grupo, especie: title });
-                        agregar({ title, href: '/?' + params + '#biodiversidad', detalle: cientifico,
+                        const id = title.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+                            .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+                        agregar({ title, href: '/fauna.html?' + params + '#fauna-' + id, detalle: cientifico,
                             keywords: ficha.name + ' fauna', tipo: 'especie' });
                     });
                 })
@@ -1450,6 +1206,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('DOMContentLoaded', () => {
         const trigger = document.querySelector('.eco-search-trigger');
         if (!trigger || !window.ecoDialog) return;
+        trigger.hidden = false;
         const dialog = document.createElement('dialog');
         dialog.id = 'eco-search-dialog';
         dialog.className = 'eco-search-dialog';
@@ -1471,37 +1228,10 @@ document.addEventListener('DOMContentLoaded', () => {
 })();
 
 /* mejoras-experiencia.js */
-/* Mejoras progresivas de experiencia: PWA y lectura comparativa. */
+/* Habilitación progresiva de la aplicación web. */
 (() => {
     const ROOT = `${location.origin}/`;
     const url = path => new URL(path.replace(/^\//, ''), ROOT).href;
-
-    const crearComparacionFauna = () => {
-        const grid = document.querySelector('#selva-biodiversidad-panel-fauna .selva-biodiversidad-stats');
-        if (!grid || grid.nextElementSibling?.classList.contains('selva-fauna-comparacion')) return;
-        const cards = [...grid.querySelectorAll('.selva-fauna-stat')];
-        const records = cards.map(card => ({
-            label: card.querySelector('h3')?.textContent.trim(),
-            value: Number(card.querySelector('[data-fauna-count]')?.dataset.faunaCount)
-        })).filter(item => item.label && Number.isFinite(item.value));
-        if (records.length < 2) return;
-        const max = Math.max(...records.map(item => item.value));
-        const figure = document.createElement('figure');
-        figure.className = 'selva-fauna-comparacion';
-        figure.setAttribute('aria-labelledby', 'selva-fauna-comparacion-titulo');
-        figure.innerHTML = '<figcaption><strong id="selva-fauna-comparacion-titulo">Comparación visual de las cifras registradas</strong><span>La longitud es relativa al valor más alto de estos cuatro grupos.</span></figcaption><div class="selva-fauna-comparacion-barras"></div><p>Lectura orientativa: compara cifras documentadas, no abundancia de individuos ni porcentaje de toda la fauna regional.</p>';
-        const bars = figure.querySelector('.selva-fauna-comparacion-barras');
-        records.forEach(record => {
-            const row = document.createElement('div');
-            row.className = 'selva-fauna-comparacion-fila';
-            row.innerHTML = '<span class="selva-fauna-comparacion-etiqueta"></span><span class="selva-fauna-comparacion-pista"><i></i></span><strong></strong>';
-            row.querySelector('.selva-fauna-comparacion-etiqueta').textContent = record.label;
-            row.querySelector('i').style.setProperty('--eco-fauna-bar', `${Math.max(8, (record.value / max) * 100)}%`);
-            row.querySelector('strong').textContent = String(record.value);
-            bars.append(row);
-        });
-        grid.after(figure);
-    };
 
     const activarPWA = () => {
         if (!document.querySelector('link[rel="manifest"]')) {
@@ -1517,10 +1247,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    document.addEventListener('DOMContentLoaded', () => {
-        crearComparacionFauna();
-        activarPWA();
-    });
+    document.addEventListener('DOMContentLoaded', activarPWA);
 })();
 
 /* mejoras-territorio.js */
@@ -1576,4 +1303,84 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         observer.observe(canvas, { childList: true, subtree: true });
     });
+})();
+
+/* estadisticas.js */
+(() => {
+    'use strict';
+    const measurement = document.querySelector('meta[name="eco-estadisticas"]')?.content;
+    if (!measurement) return;
+    const canonical = document.querySelector('link[rel="canonical"]');
+    const publicSite = canonical && new URL(canonical.href).origin === location.origin;
+
+    const preference = 'ecoselva-estadisticas';
+    const disabled = 'ga-disable-' + measurement;
+    const scriptUrl = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(measurement);
+    let active = false;
+    let loaded = false;
+
+    const readPreference = () => {
+        try { return localStorage.getItem(preference) === 'si'; }
+        catch { return false; }
+    };
+
+    function startMeasurement() {
+        if (loaded) return;
+        const locationForReport = new URL(window.location.pathname, window.location.origin);
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { window.dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', measurement, {
+            send_page_view: false,
+            allow_google_signals: false,
+            allow_ad_personalization_signals: false,
+            page_location: locationForReport.href,
+            page_referrer: ''
+        });
+        gtag('event', 'page_view', { page_location: locationForReport.href, page_referrer: '' });
+
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = scriptUrl;
+        script.referrerPolicy = 'no-referrer';
+        document.head.append(script);
+        loaded = true;
+    }
+
+    const container = document.querySelector('[data-eco-estadisticas-control]');
+    const button = container ? document.createElement('button') : null;
+    const status = container ? document.createElement('p') : null;
+
+    function update(enabled) {
+        active = enabled;
+        window[disabled] = !enabled;
+        if (enabled && publicSite) startMeasurement();
+        if (button) button.textContent = enabled ? 'Desactivar estadísticas' : 'Activar estadísticas';
+    }
+
+    if (container && !publicSite) {
+        container.textContent = 'Las estadísticas permanecen desactivadas en la vista local.';
+    } else if (button && status) {
+        button.type = 'button';
+        button.className = 'eco-button';
+        status.setAttribute('role', 'status');
+        container.append(button, status);
+
+        button.addEventListener('click', () => {
+            const allow = !active;
+            try {
+                localStorage.setItem(preference, allow ? 'si' : 'no');
+            } catch {
+                status.textContent = 'El navegador impidió guardar la preferencia.';
+                return;
+            }
+            update(allow);
+            status.textContent = allow ? 'Estadísticas activadas en este navegador.' : 'Estadísticas desactivadas en este navegador.';
+        });
+    }
+
+    window.addEventListener('storage', event => {
+        if (event.key === preference || event.key === null) update(readPreference());
+    });
+    update(readPreference());
 })();

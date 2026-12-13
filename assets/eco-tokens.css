@@ -1,4 +1,20 @@
 /* tokens.css */
+@font-face {
+  font-family:"Source Serif 4"; font-style:normal; font-weight:600; font-display:swap;
+  src:url("../tipografias/source-serif-4-600-latin.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family:"Inter"; font-style:normal; font-weight:400 800; font-display:swap;
+  src:url("../tipografias/inter-latin.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family:"Inter"; font-style:italic; font-weight:400 700; font-display:swap;
+  src:url("../tipografias/inter-italic-latin.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
 /* Variables compartidas de EcoSelva. */
 :root {
   --layout-max:1440px; --layout-wide:1320px; --layout-content:1180px;
@@ -11,7 +27,8 @@
   --earth:#c77a3d; --water:#287c83; --sand:#cfb45c;
   --ink:#202a25; --muted:#59635d; --paper:#f3f0e6; --white:#fff;
   --earth-text:#82502c; --water-text:#24656b; --line:#d3dbd1;
-  --font-heading:Manrope,Arial,sans-serif; --font-body:Inter,Arial,sans-serif;
+  --font-body:Inter,"Segoe UI",system-ui,sans-serif; --font-heading:var(--font-body);
+  --font-editorial:"Source Serif 4",Georgia,serif;
   --shadow-raised:0 8px 24px rgb(16 46 34 / 8%);
   --shadow-dialog:0 24px 80px rgb(16 46 34 / 24%);
   --motion-fast:180ms; --motion-card:220ms; --motion-dialog:220ms;
@@ -26,4 +43,21 @@
   --text-display:clamp(32px,1.6rem + 2vw,56px);
   --text-credit:var(--text-note); --text-reading:var(--text-body); --text-subtitle:var(--text-title);
   --padding-section:clamp(48px,6vw,88px); --padding-block:32px; --padding-card:24px;
+}
+/* Tokens editoriales aprobados para Inicio e interfaz compartida. */
+:root {
+  --eco-bosque:#123d30; --eco-verde:#477657; --eco-salvia:#a7b89b; --eco-papel:#f7f5ef;
+  --eco-blanco:#fff; --eco-tierra:#a57845; --eco-rio:#4f8190; --eco-tinta:#202b25; --eco-niebla:#dce3d8;
+  --eco-fondo:var(--eco-papel); --eco-superficie:var(--eco-blanco); --eco-suave:#eff2e9;
+  --eco-secundario:#4a5950; --eco-enlace:#235767; --eco-visitado:#654660;
+  --eco-accion:var(--eco-bosque); --eco-accion-hover:#245746;
+  --eco-borde:#ced7ca; --eco-borde-control:#65766b; --eco-foco:#195c74; --eco-foco-inverso:#ffe193;
+  --eco-activo:#e2ebdc; --eco-info:#244f61; --eco-info-fondo:#e8f1f4;
+  --eco-aviso:#65461d; --eco-aviso-fondo:#f3ecd9; --eco-error:#8f3030; --eco-error-fondo:#faefec;
+  --eco-exito:#28583a; --eco-exito-fondo:#e8f0e4;
+  --eco-mapa-control:var(--eco-superficie); --eco-mapa-borde:var(--eco-borde-control);
+  --eco-ancho:81rem; --eco-lectura:min(100%,68ch,46rem); --eco-margen:clamp(18px,4vw,64px);
+  --eco-mediana:clamp(1rem,2.1vw,2rem); --eco-seccion:clamp(2.75rem,1.6rem + 3.9vw,6.25rem);
+  --eco-h1:clamp(2.1rem,1.4rem + 3.2vw,4.5rem); --eco-h2:clamp(1.75rem,1.35rem + 1.65vw,3rem);
+  --eco-h3:clamp(1.375rem,1.14rem + .85vw,1.875rem); --eco-h4:1.25rem; --eco-h5:1.125rem; --eco-h6:1rem;
 }

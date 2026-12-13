@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Galería de revisión local de la Fase 02 de EcoSelva Madre de Dios.">
+  <title>Galería de diseño · EcoSelva Madre de Dios</title>
+  <link rel="stylesheet" href="/mejoras-experiencia.css">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="galeria.css">
+  <script src="/navegacion.js" defer></script>
+  <script src="/dialogos.js" defer></script>
+  <script src="/busqueda.js" defer></script>
+  <script src="galeria.js" defer></script>
+</head>
+<body>
+  <a class="salto" href="#contenido">Ir al contenido</a>
+  <div class="revision">
+    <div class="contenedor revision-fila">
+      <a class="revision-titulo" href="#muestras">EcoSelva · Galería de diseño</a>
+      <fieldset class="selector-cabecera">
+        <legend class="solo-lectura">Variante de cabecera</legend>
+        <label><input type="radio" name="cabecera" value="clara" checked><span>A · Clara</span></label>
+        <label><input type="radio" name="cabecera" value="oscura"><span>B · Oscura</span></label>
+      </fieldset>
+    </div>
+  </div>
+
+  <header class="cabecera">
+    <div class="menu container contenedor cabecera-fila">
+        <a class="marca" href="/index.html" aria-label="EcoSelva Madre de Dios · inicio">
+          <span class="marca-simbolo"><img src="/images/logo-ecoselva-educacion-256.webp" width="256" height="256" alt=""></span>
+          <span class="marca-texto"><strong>EcoSelva</strong><span>Madre de Dios</span></span>
+        </a>
+        <button class="eco-search-trigger" type="button" aria-haspopup="dialog" aria-label="Buscar en EcoSelva" aria-keyshortcuts="Control+K Meta+K" hidden>
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="5.8"/><path d="m15.2 15.2 4 4"/></svg></span><span>Buscar</span>
+        </button>
+        <noscript><a class="sin-guion" href="/biblioteca.html" aria-label="Biblioteca: alternativa al buscador">Biblioteca</a></noscript>
+        <input class="selva-menu-toggle" type="checkbox" id="menu" aria-label="Menú principal" aria-controls="navegacion">
+        <label class="selva-menu-control" for="menu"><span class="lineas-menu" aria-hidden="true"></span>Menú</label>
+        <nav class="navbar" id="navegacion" aria-label="Navegación principal">
+          <ul class="menu-temas">
+          <li>
+            <details name="menu-tematico" data-tema="region">
+              <summary>Nuestra región</summary>
+              <ul class="panel-menu">
+                <li><a href="/index.html#conoce-madre-de-dios"><strong>Ubicación y provincias</strong><small>Localizador, capitales y distritos.</small></a></li>
+                <li><a href="/territorio.html#conoce-geografia"><strong>Geografía y clima</strong><small>Relieve, cuencas y climas de Madre de Dios.</small></a></li>
+                <li><a href="/historia.html"><strong>Historia regional</strong><small>Pueblos, economía y cambios en el territorio.</small></a></li>
+                <li><a href="/territorio.html#conoce-personas"><strong>Pueblos y cultura</strong><small>Lenguas, comunidades y saberes del bosque.</small></a></li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details name="menu-tematico" data-tema="naturaleza">
+              <summary>Naturaleza</summary>
+              <ul class="panel-menu">
+                <li><a href="/index.html#biodiversidad"><strong>Biodiversidad</strong><small>Flora y fauna en cifras, con sus fuentes.</small></a></li>
+                <li><a href="/flora.html"><strong>Flora</strong><small>Plantas, productos y usos del bosque.</small></a></li>
+                <li><a href="/index.html#selva-biodiversidad-panel-fauna"><strong>Fauna</strong><small>Grupos y ejemplos de animales amazónicos.</small></a></li>
+                <li><a href="/territorio.html#territorio-bosques"><strong>Bosques amazónicos</strong><small>Cobertura vegetal, castañales y otros ambientes.</small></a></li>
+                <li><a href="/territorio.html#territorio-rios"><strong>Ríos</strong><small>Trazados, cuencas y dinámica fluvial.</small></a></li>
+                <li><a href="/territorio.html#territorio-humedales"><strong>Humedales</strong><small>Lagunas, pantanos y aguajales.</small></a></li>
+                <li><a href="/fichas/castana.html"><strong>Ficha de castaña</strong><small>Ecología, recolección y datos regionales.</small></a></li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details name="menu-tematico" data-tema="atlas">
+              <summary>Atlas</summary>
+              <ul class="panel-menu">
+                <li><a href="/territorio.html"><strong>Atlas regional</strong><small>Provincias, distritos, bosques, ríos y humedales.</small></a></li>
+                <li><a href="/areas-protegidas.html#explorar"><strong>Mapa de áreas protegidas</strong><small>Visor temático de conservación.</small></a></li>
+                <li><a href="/fuentes-metodologia.html#metodologia-cartografica"><strong>Fuentes de los mapas</strong><small>Procedencia, escalas y límites de interpretación.</small></a></li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details name="menu-tematico" data-tema="conservacion">
+              <summary>Conservación</summary>
+              <ul class="panel-menu">
+                <li><a href="/ambiente.html"><strong>Ambiente de Madre de Dios</strong><small>Cambios en el bosque y el agua, minería e incendios.</small></a></li>
+                <li><a href="/areas-protegidas.html"><strong>Áreas protegidas</strong><small>Espacios, categorías y formas de gestión.</small></a></li>
+                <li><a href="/flora.html#flora-manejo"><strong>Manejo del bosque</strong><small>Regeneración y aprovechamiento de recursos.</small></a></li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details name="menu-tematico" data-tema="ciencia">
+              <summary>Ciencia</summary>
+              <ul class="panel-menu">
+                <li><a href="/index.html#investigaciones"><strong>Investigaciones</strong><small>Estudios sobre el uso del bosque y la castaña.</small></a></li>
+                <li><a href="/biblioteca.html"><strong>Biblioteca</strong><small>Estudios, informes y mapas con sus fuentes.</small></a></li>
+                <li><a href="/ambiente.html#monitoreo"><strong>Cómo se investiga</strong><small>Campo, mapas e imágenes satelitales.</small></a></li>
+                <li><a href="/fuentes-metodologia.html"><strong>Fuentes y metodología</strong><small>Criterios, alcances y referencias.</small></a></li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details name="menu-tematico" data-tema="aprende">
+              <summary>Aprende</summary>
+              <ul class="panel-menu">
+                <li><a href="/territorio.html#territorio-actividades"><strong>Leer un paisaje</strong><small>Práctica de observación e interpretación en tres pasos.</small></a></li>
+                <li><a href="/flora.html#flora-recorrido"><strong>Recorridos de flora</strong><small>Aprende cómo se usan y manejan las plantas.</small></a></li>
+                <li><a href="/historia.html#memoria"><strong>Preguntas de historia</strong><small>Reflexiona a partir de la memoria y las fuentes.</small></a></li>
+                <li><a href="/fichas/castana.html#glosario"><strong>Glosario de la castaña</strong><small>Términos de la ficha de especie.</small></a></li>
+              </ul>
+            </details>
+          </li>
+            <li><a class="eco-nav-secondary" href="/index.html#quienes-somos">Sobre EcoSelva</a></li>
+          </ul>
+        </nav>
+    </div>
+  </header>
+
+  <aside class="aviso-piloto" id="piloto" aria-label="Comunicado piloto">
+    <div class="contenedor aviso-fila">
+      <details>
+        <summary><strong>EcoSelva está en etapa piloto</strong> <span>Ver comunicado</span></summary>
+        <div class="aviso-texto">
+          <p>Estamos revisando contenidos, fuentes y herramientas para mejorar esta experiencia educativa sobre Madre de Dios. Si encuentras un error o deseas sugerir una mejora, puedes escribirnos.</p>
+          <a href="mailto:ecoselvamadrededios@gmail.com?subject=Sugerencia%20para%20EcoSelva">Enviar una sugerencia</a>
+        </div>
+      </details>
+      <button class="cerrar-aviso" type="button" aria-label="Cerrar comunicado piloto" hidden>×</button>
+    </div>
+  </aside>
+
+  <main id="contenido" tabindex="-1">
+    <section class="portada contenedor" id="portada" aria-label="Propuesta de portada">
+      <div class="portada-texto">
+        <p class="etiqueta portada-categoria">Amazonía peruana</p>
+        <h1>Descubre <span>Madre de Dios.</span></h1>
+        <p class="entrada">Un territorio vivo de bosques, ríos, biodiversidad, culturas y conocimiento.</p>
+        <div class="acciones">
+          <a class="boton" href="/index.html#conoce-madre-de-dios">Explorar la región <span aria-hidden="true">↗</span></a>
+          <a class="boton secundario" href="/territorio.html">Abrir el atlas</a>
+        </div>
+      </div>
+      <figure class="portada-foto">
+        <img src="/images/lago-sandoval-carine06.jpg" srcset="/images/lago-sandoval-768.webp 768w, /images/lago-sandoval-carine06.jpg 1280w" sizes="(max-width: 680px) 92vw, 57vw" width="1280" height="855" fetchpriority="high" alt="Palmeras de la orilla del lago Sandoval reflejadas en el agua.">
+        <figcaption>Lago Sandoval, 2010. <a href="https://commons.wikimedia.org/wiki/File:Lake_Sandoval_(7958399600).jpg">Carine06 / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a> · Copia reducida. Encuadre adaptado.</figcaption>
+      </figure>
+    </section>
+
+    <section class="indice-muestras" id="muestras" aria-label="Índice de la galería">
+      <div class="contenedor">
+        <h2>Explora la propuesta</h2>
+        <nav aria-label="Muestras de diseño">
+          <a href="#tipografia">Tipografía</a><a href="#paleta">Paleta</a><a href="#componentes">Componentes</a>
+          <a href="#marca">Marca</a><a href="#ficha">Ficha científica</a><a href="#actividad">Actividad educativa</a>
+          <a href="#lectura">Lectura científica</a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="seccion contenedor" id="tipografia" aria-label="Comparación tipográfica">
+      <header class="introduccion">
+        <p class="etiqueta">Comparación tipográfica</p>
+        <h2>Un mismo texto, dos lecturas</h2>
+        <p class="intro">Comparamos el mismo contenido y tamaño en ambos ejemplos. Las capturas muestran alternativas del sistema porque las tres familias no están disponibles como fuentes locales del proyecto.</p>
+      </header>
+      <div class="dos-columnas">
+        <article class="especimen">
+          <h3 class="identificador">Source Serif 4 + Inter <small>Georgia + Segoe UI en estas capturas</small></h3>
+          <p class="etiqueta">Naturaleza · Flora</p>
+            <p class="titulo-muestra">La castaña amazónica</p>
+            <p class="entrada">Un árbol que relaciona la vida del bosque con el trabajo de las familias de Madre de Dios.</p>
+            <p>La ficha de <i lang="la">Bertholletia excelsa</i> reúne su historia natural, los registros de recolección y el contexto de los estudios. ¿Qué sabemos del árbol y qué preguntas siguen abiertas?</p>
+            <p class="nota">Los registros de SERFOR de 2021 a 2023 describen producción registrada de castaña con cáscara en Madre de Dios.</p>
+            <p><a href="/fichas/castana.html#datos-evidencia">Consultar datos y evidencia</a></p>
+        </article>
+        <article class="especimen anterior">
+          <h3 class="identificador">Manrope + Inter <small>Segoe UI + Segoe UI en estas capturas</small></h3>
+          <p class="etiqueta">Naturaleza · Flora</p>
+            <p class="titulo-muestra">La castaña amazónica</p>
+            <p class="entrada">Un árbol que relaciona la vida del bosque con el trabajo de las familias de Madre de Dios.</p>
+            <p>La ficha de <i lang="la">Bertholletia excelsa</i> reúne su historia natural, los registros de recolección y el contexto de los estudios. ¿Qué sabemos del árbol y qué preguntas siguen abiertas?</p>
+            <p class="nota">Los registros de SERFOR de 2021 a 2023 describen producción registrada de castaña con cáscara en Madre de Dios.</p>
+            <p><a href="/fichas/castana.html#datos-evidencia">Consultar datos y evidencia</a></p>
+        </article>
+      </div>
+      <div class="escala" aria-label="Escala de los encabezados">
+        <p><code>H1</code><span class="muestra-h1">Descubre Madre de Dios.</span></p>
+        <p><code>H2</code><span class="muestra-h2">Bosques, ríos y humedales</span></p>
+        <p><code>H3</code><span class="muestra-h3">El agua conecta el bosque</span></p>
+        <p><code>H4</code><span class="muestra-h4">Observa el paisaje</span></p>
+        <p><code>H5</code><span class="muestra-h5">Procedencia del registro</span></p>
+        <p><code>H6</code><span class="muestra-h6">Notas de la fuente</span></p>
+      </div>
+    </section>
+
+    <section class="seccion contenedor" id="paleta" aria-label="Paleta cromática">
+      <header class="introduccion">
+        <p class="etiqueta">Paleta cromática</p>
+        <h2>Color para leer y orientarse</h2>
+      </header>
+      <ul class="paleta">
+        <li><span class="color" style="--muestra:var(--bosque)" aria-hidden="true"></span><strong>Bosque profundo</strong><code>#123D30</code></li>
+        <li><span class="color" style="--muestra:var(--verde)" aria-hidden="true"></span><strong>Verde natural</strong><code>#477657</code></li>
+        <li><span class="color" style="--muestra:var(--salvia)" aria-hidden="true"></span><strong>Salvia</strong><code>#A7B89B</code></li>
+        <li><span class="color" style="--muestra:var(--papel)" aria-hidden="true"></span><strong>Papel natural</strong><code>#F7F5EF</code></li>
+        <li><span class="color" style="--muestra:var(--blanco)" aria-hidden="true"></span><strong>Blanco</strong><code>#FFFFFF</code></li>
+        <li><span class="color" style="--muestra:var(--tierra)" aria-hidden="true"></span><strong>Tierra</strong><code>#A57845</code></li>
+        <li><span class="color" style="--muestra:var(--rio)" aria-hidden="true"></span><strong>Azul fluvial</strong><code>#4F8190</code></li>
+        <li><span class="color" style="--muestra:var(--tinta)" aria-hidden="true"></span><strong>Tinta</strong><code>#202B25</code></li>
+        <li><span class="color" style="--muestra:var(--niebla)" aria-hidden="true"></span><strong>Niebla</strong><code>#DCE3D8</code></li>
+      </ul>
+      <ul class="estados">
+        <li class="estado" data-estado="info"><strong>Información.</strong> Consulta la fecha de la capa.</li>
+        <li class="estado" data-estado="aviso"><strong>Advertencia.</strong> La imagen representa una fecha de observación.</li>
+        <li class="estado" data-estado="error"><strong>Error.</strong> Vuelve a elegir una capa disponible.</li>
+        <li class="estado" data-estado="exito"><strong>Selección guardada.</strong> Puedes continuar la actividad.</li>
+      </ul>
+    </section>
+
+    <section class="seccion contenedor" id="componentes" aria-label="Biblioteca de componentes">
+      <header class="introduccion">
+        <p class="etiqueta">Biblioteca de componentes</p>
+        <h2>Leer, explorar y comprobar</h2>
+        <p class="intro">Cada componente ofrece una tarea concreta. Usa Tab para revisar su foco, y activa los controles para ver su respuesta.</p>
+      </header>
+      <div class="dos-columnas">
+        <div class="muestra-componente">
+          <h3>Controles de lectura</h3>
+          <div class="acciones">
+            <a class="boton" href="/territorio.html">Abrir el atlas</a>
+            <a class="boton secundario" href="/fuentes-metodologia.html">Consultar fuentes</a>
+            <button class="boton secundario" type="button" disabled>Descarga no disponible</button>
+          </div>
+          <p><a href="/biblioteca.html">Explorar la biblioteca de estudios</a></p>
+          <details class="desplegable"><summary>¿De dónde vienen los mapas?</summary><p>Consulta la procedencia, fecha, escala y límites de los conjuntos usados en el portal.</p><a href="/fuentes-metodologia.html#metodologia-cartografica">Leer metodología cartográfica</a></details>
+        </div>
+        <article class="muestra-componente tarjeta-editorial">
+          <span class="tematica">Bosques y agua</span>
+          <h3>Un territorio conectado</h3>
+          <p>Los bosques, ríos y humedales de Madre de Dios forman parte de un territorio donde el agua, el suelo, la vegetación, los animales y las personas mantienen múltiples relaciones.</p>
+          <a href="/territorio.html#territorio-conexiones">Leer sobre las conexiones del paisaje</a>
+        </article>
+      </div>
+      <div class="dos-columnas muestras-datos">
+        <figure class="muestra-componente" id="controles-mapa">
+          <h3>Controles de mapa</h3>
+          <div class="mapa-local" tabindex="0" role="region" aria-label="Mapa localizador, desplazable con zoom">
+            <img src="/images/conoce-peru.svg" alt="Mapa localizador del Perú con Madre de Dios señalado en el sureste." loading="lazy">
+          </div>
+          <figcaption>Mapa localizador educativo de EcoSelva. <a href="/index.html#conoce-fuentes-comunes">Ver fuentes de ubicación</a>.</figcaption>
+          <div class="acciones" data-requiere-js hidden>
+            <button class="boton secundario mapa-boton" type="button" data-zoom="menos" aria-label="Alejar mapa">−</button>
+            <button class="boton secundario mapa-boton" type="button" data-zoom="mas" aria-label="Acercar mapa">+</button>
+            <button class="boton secundario mapa-boton" type="button" data-zoom="restablecer">Restablecer</button>
+            <output aria-live="polite"></output>
+          </div>
+          <details class="desplegable mapa-leyenda"><summary>Leyenda y acceso al atlas</summary><p>El nombre Madre de Dios señala la región en el localizador. <a href="/territorio.html">Abrir el atlas y sus capas</a>.</p></details>
+        </figure>
+        <div class="muestra-componente">
+          <h3>Indicador y tabla de datos</h3>
+          <dl class="indicador"><dt>Producción registrada de castaña con cáscara</dt><dd><strong>10&#8239;<wbr>156&#8239;<wbr>532,82</strong> kg</dd></dl>
+          <p class="nota">Madre de Dios · 2023 · SERFOR, tabla 40. Registro preliminar.</p>
+          <table class="tabla">
+            <caption>Producción registrada en Madre de Dios</caption>
+            <thead><tr><th scope="col">Año</th><th scope="col">Castaña con cáscara (kg)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">2021</th><td>8&#8239;<wbr>638&#8239;<wbr>185</td></tr>
+              <tr><th scope="row">2022</th><td>14&#8239;<wbr>447&#8239;<wbr>374,26</td></tr>
+              <tr><th scope="row">2023</th><td>10&#8239;<wbr>156&#8239;<wbr>532,82</td></tr>
+            </tbody>
+          </table>
+          <p><a href="/fichas/castana.html#fichas-datos">Ver los registros y sus fuentes en la ficha</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion contenedor" id="marca" aria-label="Variantes de marca">
+      <header class="introduccion">
+        <p class="etiqueta">Identidad de marca</p>
+        <h2>EcoSelva, Madre de Dios</h2>
+      </header>
+      <div class="muestras-marca dos-columnas">
+        <div class="placa placa-clara"><a class="marca" href="/index.html" aria-label="EcoSelva Madre de Dios · inicio">
+          <span class="marca-simbolo"><img src="/images/logo-ecoselva-educacion-256.webp" width="256" height="256" alt=""></span>
+          <span class="marca-texto"><strong>EcoSelva</strong><span>Madre de Dios</span></span>
+        </a><p>Cabecera clara</p></div>
+        <div class="placa placa-oscura"><a class="marca" href="/index.html" aria-label="EcoSelva Madre de Dios · inicio">
+          <span class="marca-simbolo"><img src="/images/logo-ecoselva-educacion-256.webp" width="256" height="256" alt=""></span>
+          <span class="marca-texto"><strong>EcoSelva</strong><span>Madre de Dios</span></span>
+        </a><p>Cabecera oscura</p></div>
+        <div class="placa placa-compacta"><a class="marca" href="/index.html" aria-label="EcoSelva Madre de Dios · inicio">
+          <span class="marca-simbolo"><img src="/images/logo-ecoselva-educacion-256.webp" width="256" height="256" alt=""></span>
+          <span class="marca-texto"><strong>EcoSelva</strong><span>Madre de Dios</span></span>
+        </a><p>Versión compacta</p></div>
+        <figure class="placa-foto">
+          <div class="placa foto-marca"><a class="marca marca-pie" href="/index.html" aria-label="EcoSelva Madre de Dios · inicio">
+          <span class="marca-simbolo"><img src="/images/logo-ecoselva-educacion-256.webp" width="256" height="256" alt=""></span>
+          <span class="marca-texto"><strong>EcoSelva</strong><span>Madre de Dios</span><em>Educar para preservar</em></span>
+        </a></div>
+          <figcaption>Lago Sandoval, 2010. <a href="https://commons.wikimedia.org/wiki/File:Lake_Sandoval_(7958399600).jpg">Carine06 / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a> · Copia reducida. Encuadre adaptado.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="muestra-ficha" id="ficha" aria-label="Prototipo de ficha científica">
+      <div class="contenedor seccion">
+        <nav class="migas" aria-label="Ruta de la ficha">
+          <ol><li><a href="/index.html">Inicio</a></li><li><a href="/flora.html">Flora</a></li><li aria-current="page">Castaña</li></ol>
+        </nav>
+        <div class="ficha-cabecera">
+          <header>
+            <p class="etiqueta">Ficha de especie · Flora</p>
+            <h2>Castaña amazónica</h2>
+            <p class="nombre-cientifico"><i lang="la">Bertholletia excelsa</i></p>
+            <p class="entrada">Del árbol y su fruto al trabajo de recolección y los registros regionales de Madre de Dios.</p>
+            <dl class="ficha-meta"><div><dt>Tipo de recurso</dt><dd>Producto forestal no maderable</dd></div><div><dt>Revisión de registros</dt><dd><time datetime="2026-10-04">4 de octubre de 2026</time></dd></div></dl>
+            <nav class="acciones niveles-ficha" aria-label="Profundidad de la ficha">
+              <a href="/fichas/castana.html#lo-esencial">Descubre</a>
+              <a href="/fichas/castana.html#para-entender">Comprende</a>
+              <a href="/fichas/castana.html#datos-evidencia">Profundiza</a>
+            </nav>
+          </header>
+          <figure>
+            <img src="/images/castana-commons-745.jpg" srcset="/images/castana-commons-480.jpg 480w, /images/castana-commons-745.jpg 745w" sizes="(max-width: 680px) 92vw, 36vw" width="745" height="858" alt="Fruto abierto y semillas de castaña amazónica. Parte del fruto está reconstruida en la imagen." loading="lazy">
+            <figcaption>Fruto y semillas de <i lang="la">Bertholletia excelsa</i>. <a href="https://commons.wikimedia.org/wiki/File:Bertholletia_excelsa_fruit_and_seeds.jpg">P. S. Sena, edición de RoRo / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Copia optimizada. Parte del fruto está reconstruida en la imagen.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion contenedor" id="actividad" aria-label="Prototipo de actividad educativa">
+      <header class="introduccion">
+        <p class="etiqueta">Aprende · Práctica de observación</p>
+        <h2>Practica cómo leer un paisaje</h2>
+        <p class="intro">Observa lo visible, relaciona ambientes y funciones, y revisa qué permite concluir la evidencia. Duración de la actividad completa: 3 minutos aproximadamente.</p>
+      </header>
+      <div class="dos-columnas">
+        <figure class="foto-actividad">
+          <img src="/images/rio-tambopata-andreas-koenig.jpg" width="1280" height="801" alt="Agua marrón del río Tambopata junto a una orilla cubierta de bosque, bajo un cielo nublado." loading="lazy">
+          <figcaption>Río Tambopata, aguas arriba de Infierno, Perú, 2017. <a href="https://commons.wikimedia.org/wiki/File:Tambopata_River_2107.jpg">Andreas König / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · Copia reducida.</figcaption>
+        </figure>
+        <div>
+          <p class="etiqueta">Paso 1 de 3 · Observa</p>
+          <form id="observacion" data-requiere-js hidden>
+            <fieldset>
+              <legend>¿Qué ambiente ocupa la parte inferior de la imagen?</legend>
+              <label><input name="ambiente" type="radio" value="bosque" required> Bosque</label>
+              <label><input name="ambiente" type="radio" value="rio"> Río</label>
+              <label><input name="ambiente" type="radio" value="humedal"> Humedal</label>
+            </fieldset>
+            <div class="acciones"><button class="boton" type="submit">Comprobar</button><button class="boton secundario" type="reset">Reiniciar</button></div>
+            <output class="estado" aria-live="polite"></output>
+          </form>
+          <details class="desplegable"><summary>Leer la respuesta comentada</summary><p>Es un río. El bosque crece en sus orillas. La fotografía muestra una parte del paisaje; para examinar los humedales se necesitan otras evidencias.</p></details>
+          <p><a href="/territorio.html#territorio-actividades">Ir a la práctica completa de Territorio</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lectura-fondo" id="lectura" aria-label="Prototipo de lectura científica">
+      <article class="seccion contenedor">
+        <div class="columna-lectura">
+          <p class="etiqueta">Ciencia · Datos y metodología</p>
+          <h2>Cada capa tiene una historia</h2>
+          <p class="entrada">Antes de interpretar un mapa, consulta de dónde vienen sus datos, de cuándo son y qué parte del territorio representan.</p>
+          <p>En el Atlas de Madre de Dios, los conjuntos pueden tener fechas, escalas y métodos distintos. Una capa histórica de cobertura vegetal y un límite administrativo responden preguntas diferentes.</p>
+          <blockquote><p>«Consulta el origen, la fecha, el sistema de referencia, el procesamiento y las limitaciones de cada capa».</p><footer><cite><a href="/territorio.html#territorio-metodologia">EcoSelva · Territorio, datos y metodología</a></cite></footer></blockquote>
+          <aside class="nota-metodo"><h3>Nota metodológica</h3><p>El mapa nacional de cobertura vegetal de 2015 documenta una clasificación y una fecha de referencia. Consulta su escala y memoria descriptiva si vas a comparar esa capa con otras observaciones.</p></aside>
+          <h3>Referencia</h3>
+          <p class="nota">Ministerio del Ambiente (2015). <cite>Mapa Nacional de Cobertura Vegetal. Memoria descriptiva.</cite> <a href="/territorio.html#territorio-fuente-cobertura">Ver referencia y contexto en Territorio</a>.</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie-contenido">
+      <a class="marca marca-pie" href="/index.html" aria-label="EcoSelva Madre de Dios · inicio">
+          <span class="marca-simbolo"><img src="/images/logo-ecoselva-educacion-256.webp" width="256" height="256" alt=""></span>
+          <span class="marca-texto"><strong>EcoSelva</strong><span>Madre de Dios</span><em>Educar para preservar</em></span>
+        </a>
+      <nav aria-label="Enlaces del pie">
+        <a href="/index.html#quienes-somos">Sobre EcoSelva</a>
+        <a href="/fuentes-metodologia.html">Fuentes y metodología</a>
+        <a href="/index.html#contacto">Contacto</a>
+        <button type="button" id="reabrir-aviso" hidden>Ver comunicado piloto</button>
+        <a href="#muestras">Volver al índice de muestras ↑</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

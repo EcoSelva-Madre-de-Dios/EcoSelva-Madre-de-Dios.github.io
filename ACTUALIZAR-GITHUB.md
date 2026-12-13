@@ -1,8 +1,8 @@
 # Actualizar EcoSelva
 
-La web se publica automáticamente cuando los cambios llegan a `main` en GitHub. Guardar un archivo en el editor prepara el cambio local; para verlo publicado, usa **Control de código fuente → Confirmar → Sincronizar cambios** en VS Code.
+La publicación requiere autorización expresa del propietario. Revisa los cambios en la rama de integración y abre una revisión a `main` solo al recibirla. Actualizar `main` en GitHub activa el evento `push` del flujo **Verificar y publicar EcoSelva**. La ejecución del flujo en un Pull Request comprueba el sitio sin desplegarlo.
 
-GitHub Pages ya está configurado con **GitHub Actions**. El flujo **Verificar y publicar EcoSelva** genera la biblioteca, Flora, la ficha de castaña, las cabeceras y pies comunes y los archivos agrupados de CSS y JavaScript; después comprueba enlaces, datos, Analytics y cartografía antes de publicar. Si falla una comprobación, la versión pública anterior se conserva.
+GitHub Pages usa **GitHub Actions** con el flujo `.github/workflows/publicar.yml`. El trabajo de verificación en Ubuntu genera las páginas y los recursos agrupados, valida datos, rutas, privacidad y cartografía, y ejecuta pruebas de navegador. Después de una verificación satisfactoria, el trabajo de publicación usa el entorno `github-pages`. La ejecución manual también puede desplegar según las reglas vigentes del entorno. Para el piloto, usa el flujo de revisión por Pull Request.
 
 Edita los archivos fuente, como `index.html`, `style.css`, `ecoselva.css`, `flora.css` y `territorio.css`. `assets/` contiene las versiones agrupadas que genera el flujo. El registro editorial principal es `datos/fuentes.json`; `datos/biblioteca/documentos.json` se genera desde ese registro. Los conjuntos científicos conservan su procedencia y sus fechas propias.
 
@@ -28,10 +28,11 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\herramientas\verificar-pub
 
 En otros sistemas puedes ejecutar directamente `python3 herramientas/verificar_sitio.py`.
 
-Hay tres pruebas de navegador opcionales en `herramientas/verificar_lectura.cjs`, `herramientas/verificar_interacciones.cjs` y `herramientas/verificar_atlas.cjs`. Requieren Node.js y Playwright; la prueba de interacciones también importa `@axe-core/playwright`. Con esas dependencias disponibles, inicia el servidor local desde la raíz del repositorio:
+Las suites de navegador requieren Node.js, Playwright y, para las pruebas automatizadas de accesibilidad, `@axe-core/playwright`. Con las dependencias disponibles, genera el artefacto en un directorio vacío y sirve únicamente ese directorio en localhost.
 
 ```text
-python -m http.server 8765
+python herramientas/preparar_publicacion.py _site/revision-local
+python -m http.server 8765 --bind 127.0.0.1 --directory _site/revision-local
 ```
 
 Si corresponde, sustituye `python` por `python3` o `py -3`. En otra terminal, también desde la raíz, ejecuta las pruebas que necesites:
@@ -42,8 +43,15 @@ node herramientas/verificar_interacciones.cjs
 node herramientas/verificar_atlas.cjs
 ```
 
-Los tres scripts usan `http://127.0.0.1:8765/` de manera predeterminada y aceptan otra URL base como primer argumento.
+Los scripts aceptan otra URL base como primer argumento. El flujo de GitHub también ejecuta `herramientas/verificar_experiencia.cjs` y comprueba la caché con `herramientas/verificar_cache.cjs`.
 
-La publicación añade una versión a CSS, JavaScript y las solicitudes de datos, para que una actualización use los recursos correspondientes. Las herramientas, la documentación, los archivos de recuperación y los originales que no utiliza la web permanecen fuera de la publicación.
+La publicación añade una versión a CSS, JavaScript y las solicitudes de datos, para que una actualización use los recursos correspondientes. Las herramientas, los archivos de recuperación y los originales sin referencias quedan fuera del artefacto. El inventario cartográfico forma parte de la publicación por estar enlazado como fuente. El identificador del artefacto depende de las rutas y bytes de la plataforma de compilación. Registra el identificador del artefacto de Actions y coteja su contenido con el candidato revisado.
 
 Sitio: [EcoSelva Madre de Dios](https://ecoselva-madre-de-dios.github.io/).
+
+## Integración y reversión del piloto
+
+- Registra la referencia de producción y comprueba que coincida con la base de la revisión. Conserva el respaldo Git verificado y las huellas publicables, fuera del artefacto.
+- Usa un commit de merge del Pull Request como punto de reversión si el repositorio admite esa opción. Antes de integrar, verifica que el árbol propuesto conserve el código revisado y que pasen los controles del Pull Request.
+- Tras la integración autorizada, comprueba el commit servido, las rutas y enlaces históricos, las fotografías de Inicio, ambos visores, Biblioteca, Aula y las actualizaciones de caché en un origen con historial y otro limpio.
+- Si hay pérdida de datos o rutas, exposición de archivos internos, bloqueo de teclado o degradación crítica de la PWA, detén la publicación o prepara un Pull Request de reversión. Revierte el cambio de integración y usa un identificador de caché nuevo para la reversión. Verifica la migración desde el trabajador que esté publicado. Conserva el historial y las cachés ajenas.

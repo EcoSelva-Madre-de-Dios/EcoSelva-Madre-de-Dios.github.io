@@ -1,0 +1,205 @@
+/* Lectura de fauna en la retícula y los tokens editoriales compartidos. */
+html:has(.eco-fauna-page) { scroll-behavior: auto; }
+.eco-site.eco-fauna-page {
+    background: var(--eco-papel);
+    color: var(--eco-tinta);
+    font-family: var(--font-body);
+    overflow-wrap: anywhere;
+}
+.eco-fauna-page .fauna-marco {
+    width: calc(100% - 2 * var(--eco-margen));
+    max-width: var(--eco-ancho);
+    margin-inline: auto;
+}
+.eco-fauna-page main :is(h1, h2, h3) {
+    color: var(--eco-bosque);
+    font-family: var(--font-editorial);
+    font-weight: 600;
+}
+.eco-fauna-page main h1 {
+    max-width: 26ch;
+    margin: 0;
+    font-size: var(--eco-h1);
+    line-height: 1.05;
+    letter-spacing: -.034em;
+}
+.eco-fauna-page main h2 {
+    margin: 0 0 .55rem;
+    font-size: var(--eco-h2);
+    line-height: 1.12;
+    letter-spacing: -.027em;
+}
+.eco-fauna-page main h3 {
+    margin: 0 0 .5rem;
+    font-size: var(--eco-h3);
+    line-height: 1.15;
+}
+.eco-fauna-page main p {
+    max-width: var(--eco-lectura);
+    margin-block: 0 .9rem;
+    line-height: 1.6;
+}
+.eco-fauna-page main :is(a, summary):focus-visible {
+    outline: 3px solid var(--eco-foco);
+    outline-offset: 3px;
+}
+.eco-fauna-page main :is(section, summary)[id] { scroll-margin-top: 9.5rem; }
+.eco-fauna-page .eco-migas { margin-block: 1rem 0; }
+.eco-fauna-page .fauna-hero { padding-block: clamp(1.6rem, 4vw, 3.5rem); }
+.eco-fauna-page .fauna-hero p {
+    margin-block: .85rem 1.2rem;
+    max-width: 60ch;
+    color: var(--eco-secundario);
+    font-size: var(--text-subtitle);
+}
+.eco-fauna-page main a:not(.fauna-accion) {
+    color: var(--eco-enlace);
+    text-decoration: underline;
+    text-underline-offset: .16em;
+}
+.eco-fauna-page .fauna-accion {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: .55rem .85rem;
+    border-radius: 4px;
+    color: var(--eco-blanco);
+    background: var(--eco-accion);
+    font-weight: 650;
+}
+.eco-fauna-page .fauna-accion:hover { background: var(--eco-accion-hover); }
+.eco-fauna-page :is(.fauna-datos, .fauna-relacionados) {
+    padding-block: clamp(1.35rem, 3vw, 2.5rem);
+    border-block: 1px solid var(--eco-borde);
+    background: var(--eco-suave);
+}
+.eco-fauna-page .fauna-grupo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(1.2rem, 4vw, 3.5rem);
+    align-items: start;
+}
+.eco-fauna-page .fauna-comparacion { max-width: 46rem; }
+.eco-fauna-page .fauna-comparacion summary {
+    min-block-size: 44px;
+    padding: .6rem .8rem;
+    border: 1px solid var(--eco-borde);
+    border-radius: 4px;
+    background: var(--eco-blanco);
+    color: var(--eco-bosque);
+    cursor: pointer;
+    font-weight: 650;
+}
+.eco-fauna-page .fauna-comparacion > p { margin-block: 1rem; }
+.eco-fauna-page .fauna-recuentos {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+}
+.eco-fauna-page .fauna-recuentos caption {
+    padding-block: 0 .55rem;
+    color: var(--eco-secundario);
+    text-align: start;
+    font-weight: 600;
+}
+.eco-fauna-page .fauna-recuentos :is(th, td) {
+    padding: .4rem clamp(.25rem, 1.5vw, .9rem);
+    border-bottom: 1px solid var(--eco-borde);
+    text-align: start;
+    overflow-wrap: anywhere;
+}
+.eco-fauna-page .fauna-recuentos th { font-weight: 650; }
+.eco-fauna-page .fauna-recuentos a,
+.eco-fauna-page .fauna-fuentes-datos a {
+    display: inline-block;
+    min-block-size: 24px;
+}
+.eco-fauna-page .fauna-fuentes-datos {
+    display: grid;
+    gap: .35rem;
+    padding-inline-start: 1.25rem;
+}
+.eco-fauna-page .fauna-casos { padding-block: var(--eco-seccion); }
+.eco-fauna-page .fauna-grupo {
+    padding-block: clamp(1.25rem, 3vw, 2.5rem);
+    border-bottom: 1px solid var(--eco-borde);
+}
+.eco-fauna-page .fauna-grupo:first-of-type { border-top: 1px solid var(--eco-borde); }
+.eco-fauna-page .fauna-foto {
+    width: 100%;
+    max-width: 28rem;
+    margin: 0;
+}
+.eco-fauna-page .fauna-foto img {
+    display: block;
+    width: min(100%, var(--fauna-foto-original));
+    height: auto;
+}
+.eco-fauna-page .fauna-foto figcaption {
+    max-width: none;
+    margin-block-start: .45rem;
+    padding: 0;
+    color: var(--eco-secundario);
+    font: 400 var(--text-note)/1.5 var(--font-body);
+}
+.eco-fauna-page .fauna-foto figcaption :is(strong, span) { display: block; }
+.eco-fauna-page .fauna-foto figcaption .fauna-foto-etiqueta {
+    color: var(--eco-secundario);
+    font-weight: 600;
+}
+.eco-fauna-page .fauna-grupo:has(.fauna-registro[open]:not([data-fauna-foto-individual])) > .fauna-foto {
+    display: none;
+}
+.eco-fauna-page .fauna-grupo:has(.fauna-registro[open]:not([data-fauna-foto-individual])) > .fauna-grupo-texto {
+    grid-column: 1 / -1;
+}
+.eco-fauna-page .fauna-registros { margin-block-start: .8rem; }
+.eco-fauna-page .fauna-registro { border-block-start: 1px solid var(--eco-borde); }
+.eco-fauna-page .fauna-registro:last-child { border-block-end: 1px solid var(--eco-borde); }
+.eco-fauna-page .fauna-registro summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .55rem;
+    min-height: 44px;
+    padding: .65rem .35rem;
+    color: var(--eco-bosque);
+    cursor: pointer;
+    list-style: none;
+}
+.eco-fauna-page .fauna-registro summary::-webkit-details-marker { display: none; }
+.eco-fauna-page .fauna-registro summary :is(strong, em) { display: block; }
+.eco-fauna-page .fauna-registro summary em {
+    color: var(--eco-secundario);
+    font-size: var(--text-note);
+}
+.eco-fauna-page .fauna-registro summary:hover,
+.eco-fauna-page .fauna-registro[open] summary { background: var(--eco-suave); }
+.eco-fauna-page .fauna-indicador::before { content: "+"; }
+.eco-fauna-page .fauna-registro[open] .fauna-indicador::before { content: "−"; }
+.eco-fauna-page .fauna-detalle { padding: .85rem .35rem; }
+.eco-fauna-page .fauna-detalle dl { margin: 0 0 .65rem; }
+.eco-fauna-page .fauna-detalle dt { font-weight: 650; }
+.eco-fauna-page .fauna-detalle dd { margin: .2rem 0 .6rem; }
+.eco-fauna-page .fauna-detalle p:last-child { margin-block-end: 0; }
+.eco-fauna-page .fauna-nota-foto {
+    color: var(--eco-secundario);
+    font-size: var(--text-note);
+}
+.eco-fauna-page .fauna-relacionados ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .65rem 1.25rem;
+    margin: 1rem 0 0;
+    padding: 0;
+}
+@media (min-width: 801px) {
+    .eco-fauna-page .fauna-grupo:nth-of-type(even) .fauna-foto { grid-column: 1; grid-row: 1; }
+    .eco-fauna-page .fauna-grupo:nth-of-type(even) .fauna-grupo-texto { grid-column: 2; }
+}
+@media (max-width: 800px) {
+    .eco-fauna-page :is(.fauna-grupo, .fauna-relacionados ul) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
