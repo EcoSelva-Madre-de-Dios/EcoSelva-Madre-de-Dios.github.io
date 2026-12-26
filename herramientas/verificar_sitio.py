@@ -20,7 +20,7 @@ import actualizar_navegacion
 import generar_vista_atlas
 
 ROOT = Path(__file__).resolve().parents[1]
-ORIGIN = 'https://ecoselva-madre-de-dios.github.io'
+ORIGIN = 'https://ecoselvamdd.org.pe'
 PAGES = ('index.html', 'region.html', 'fuentes-metodologia.html', 'fichas/castana.html', 'historia.html', 'areas-protegidas.html', 'biblioteca.html', 'flora.html', 'territorio.html', 'ambiente.html', 'naturaleza.html', 'fauna.html', 'ciencia.html', 'aula.html', 'sobre-ecoselva.html')
 ENTRYPOINTS = PAGES + ('google46599e54e679b03a.html', 'robots.txt', 'sitemap.xml',
                       'tipografias/inter-OFL.txt', 'tipografias/source-serif-OFL.txt')
