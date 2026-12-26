@@ -12,6 +12,7 @@ import io
 import json
 import re
 import sys
+from urllib.parse import urljoin
 
 ROOT = Path(__file__).resolve().parents[1]
 MODEL = ROOT / 'datos/fichas/castana.json'
@@ -56,7 +57,7 @@ def record_detail(record):
     return f'<details class="ficha-registro" id="{record["id"]}" data-registro="{record["id"]}" data-revision="{record["fecha_revisión"]}"><summary>Contexto del registro <span>· {escape(record["ámbito"])} · {record["año"]} · {"pelada" if "pelada" in record["indicador"] else "con cáscara"}</span></summary><dl>{"".join(fields)}</dl></details>'
 
 
-def fragments(model):
+def fragments(model, page_url):
     records = {r['id']: r for r in model['indicadores']}
     review = model['fecha_revisión']
     result = {}
@@ -93,13 +94,17 @@ def fragments(model):
         groups.append(f'<div class="ficha-documental ficha-documental--{group}"><h4>{title}</h4><p class="ficha-nota">{intro}</p><ol class="ficha-documentos">{"".join(cards)}</ol></div>')
     result['documentos'] = ''.join(groups)
     owner = escape(model['responsabilidad_editorial'])
-    result['editorial'] = f'<dl class="ficha-editorial"><div><dt>Responsabilidad editorial</dt><dd>{owner}</dd></div></dl><p>{link("../fuentes-metodologia.html", "Cómo seleccionamos y revisamos fuentes →")}</p><h2>Cómo citar esta ficha</h2><p class="ficha-cita">{owner}. ({date.fromisoformat(review).year}). «Castaña amazónica (<em>Bertholletia excelsa</em>)». {link(model["URL"], model["URL"])}. Consultado el: [fecha de consulta del lector].</p>'
-    result['schema'] = '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@type': 'Article', 'headline': 'Castaña amazónica en Madre de Dios', 'inLanguage': 'es-PE', 'mainEntityOfPage': model['URL'], 'image': 'https://ecoselvamdd.org.pe/images/castana-commons-745.jpg', 'author': {'@type': 'Organization', 'name': model['responsabilidad_editorial']}, 'dateModified': review}, ensure_ascii=False).replace('<', '\\u003c') + '</script>'
+    result['editorial'] = f'<dl class="ficha-editorial"><div><dt>Responsabilidad editorial</dt><dd>{owner}</dd></div></dl><p>{link("../fuentes-metodologia.html", "Cómo seleccionamos y revisamos fuentes →")}</p><h2>Cómo citar esta ficha</h2><p class="ficha-cita">{owner}. ({date.fromisoformat(review).year}). «Castaña amazónica (<em>Bertholletia excelsa</em>)». {link(page_url, page_url)}. Consultado el: [fecha de consulta del lector].</p>'
+    image_url = urljoin(page_url, '../images/castana-commons-745.jpg')
+    result['schema'] = '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@type': 'Article', 'headline': 'Castaña amazónica en Madre de Dios', 'inLanguage': 'es-PE', 'mainEntityOfPage': page_url, 'image': image_url, 'author': {'@type': 'Organization', 'name': model['responsabilidad_editorial']}, 'dateModified': review}, ensure_ascii=False).replace('<', '\\u003c') + '</script>'
     return result
 
 
 def render_html(model, source):
-    for name, content in fragments(model).items():
+    canonical_urls = re.findall(r'<link rel="canonical" href="([^"]+)">', source)
+    if len(canonical_urls) != 1:
+        raise ValueError('La ficha debe declarar una única URL canónica.')
+    for name, content in fragments(model, canonical_urls[0]).items():
         pattern = re.compile(r'(<!-- ficha:' + name + r' -->).*?(<!-- /ficha:' + name + r' -->)', re.S)
         if len(pattern.findall(source)) != 1:
             raise ValueError(f'Debe existir un único bloque ficha:{name}.')

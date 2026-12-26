@@ -121,4 +121,4 @@ La prueba de migración usa los artefactos de producción anterior, del piloto y
 
 ## 2026-12-26 · Dominio de EcoSelva
 
-Se prepara `https://ecoselvamdd.org.pe` como dirección canónica de las páginas públicas. La publicación sigue en GitHub Pages. El sitemap, las vistas previas al compartir y la comprobación de rutas usan el nuevo origen. El manifiesto y el trabajador de servicio resuelven rutas en el dominio desde el que se abre la aplicación. Cada dominio tiene su propio almacenamiento en el navegador.
+Se adopta `https://ecoselvamdd.org.pe` como dirección canónica de las páginas públicas. La publicación sigue en GitHub Pages. El sitemap, las vistas previas al compartir y la comprobación de rutas usan el nuevo origen. La ficha de Castaña usa su URL canónica al generar la cita y los metadatos. El manifiesto y el trabajador de servicio resuelven rutas en el dominio desde el que se abre la aplicación. Cada dominio tiene su propio almacenamiento en el navegador.
