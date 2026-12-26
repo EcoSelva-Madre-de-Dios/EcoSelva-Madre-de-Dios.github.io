@@ -47,7 +47,7 @@ Los scripts aceptan otra URL base como primer argumento. El flujo de GitHub tamb
 
 La publicación añade una versión a CSS, JavaScript y las solicitudes de datos, para que una actualización use los recursos correspondientes. Las herramientas, los archivos de recuperación y los originales sin referencias quedan fuera del artefacto. El inventario cartográfico forma parte de la publicación por estar enlazado como fuente. El identificador del artefacto depende de las rutas y bytes de la plataforma de compilación. Registra el identificador del artefacto de Actions y coteja su contenido con el candidato revisado.
 
-Sitio: [EcoSelva Madre de Dios](https://ecoselva-madre-de-dios.github.io/).
+Sitio: [EcoSelva Madre de Dios](https://ecoselvamdd.org.pe/).
 
 ## Integración y reversión del piloto
 

@@ -94,7 +94,7 @@ def fragments(model):
     result['documentos'] = ''.join(groups)
     owner = escape(model['responsabilidad_editorial'])
     result['editorial'] = f'<dl class="ficha-editorial"><div><dt>Responsabilidad editorial</dt><dd>{owner}</dd></div></dl><p>{link("../fuentes-metodologia.html", "Cómo seleccionamos y revisamos fuentes →")}</p><h2>Cómo citar esta ficha</h2><p class="ficha-cita">{owner}. ({date.fromisoformat(review).year}). «Castaña amazónica (<em>Bertholletia excelsa</em>)». {link(model["URL"], model["URL"])}. Consultado el: [fecha de consulta del lector].</p>'
-    result['schema'] = '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@type': 'Article', 'headline': 'Castaña amazónica en Madre de Dios', 'inLanguage': 'es-PE', 'mainEntityOfPage': model['URL'], 'image': 'https://ecoselva-madre-de-dios.github.io/images/castana-commons-745.jpg', 'author': {'@type': 'Organization', 'name': model['responsabilidad_editorial']}, 'dateModified': review}, ensure_ascii=False).replace('<', '\\u003c') + '</script>'
+    result['schema'] = '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@type': 'Article', 'headline': 'Castaña amazónica en Madre de Dios', 'inLanguage': 'es-PE', 'mainEntityOfPage': model['URL'], 'image': 'https://ecoselvamdd.org.pe/images/castana-commons-745.jpg', 'author': {'@type': 'Organization', 'name': model['responsabilidad_editorial']}, 'dateModified': review}, ensure_ascii=False).replace('<', '\\u003c') + '</script>'
     return result
 
 

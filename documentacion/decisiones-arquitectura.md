@@ -118,3 +118,7 @@ La preparación de publicación inserta en el trabajador de servicio el mismo id
 La instalación solicita los recursos esenciales con `cache: 'reload'` y una URL que incluye el identificador del build. Comprueba que cada HTML corresponde al build antes de escribir la caché. Ante una respuesta antigua o una descarga fallida, el navegador conserva el trabajador activo. La activación espera a que terminen los clientes del trabajador anterior y retira las cachés de EcoSelva después de la instalación completa.
 
 La prueba de migración usa los artefactos de producción anterior, del piloto y del candidato. Comprueba una precarga con vigencia HTTP de 600 segundos, cambios de trabajador entre pestañas, reapertura y las 15 rutas en desconexión. [Prueba de migración](../herramientas/verificar_migracion_pwa.cjs)
+
+## 2026-12-26 · Dominio de EcoSelva
+
+Se prepara `https://ecoselvamdd.org.pe` como dirección canónica de las páginas públicas. La publicación sigue en GitHub Pages. El sitemap, las vistas previas al compartir y la comprobación de rutas usan el nuevo origen. El manifiesto y el trabajador de servicio resuelven rutas en el dominio desde el que se abre la aplicación. Cada dominio tiene su propio almacenamiento en el navegador.
