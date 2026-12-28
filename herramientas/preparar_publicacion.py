@@ -22,7 +22,9 @@ if __name__ == '__main__':
         digest.update(str(source.relative_to(ROOT)).encode())
         digest.update(source.read_bytes())
     version = digest.hexdigest()[:12]
-    for source in files:
+    # Generar el trabajador al final para medir los bytes de la copia publicable.
+    worker_source = ROOT / 'service-worker.js'
+    for source in sorted(files, key=lambda path: path == worker_source):
         target = destination / source.relative_to(ROOT)
         target.parent.mkdir(parents=True, exist_ok=True)
         if source.suffix == '.html':
@@ -48,12 +50,14 @@ if __name__ == '__main__':
 
             html = re.sub(r'((?:src|href)=")([^"]+)(")', version_asset, html)
             target.write_text(html, encoding='utf-8', newline='\n')
-        elif source == ROOT / 'service-worker.js':
+        elif source == worker_source:
             worker = source.read_text(encoding='utf-8')
-            placeholder = 'const SITE_VERSION = null;'
-            if worker.count(placeholder) != 1:
-                raise ValueError('El worker debe declarar una versión de publicación pendiente.')
-            worker = worker.replace(placeholder, f"const SITE_VERSION = '{version}';")
+            css_digest = sha256((destination / 'assets/eco-portada.css').read_bytes()).hexdigest()
+            for name, value in (('SITE_VERSION', version), ('PORTADA_CSS_SHA256', css_digest)):
+                placeholder = f'const {name} = null;'
+                if worker.count(placeholder) != 1:
+                    raise ValueError(f'El worker debe declarar una única constante pendiente para {name}.')
+                worker = worker.replace(placeholder, f"const {name} = '{value}';")
             target.write_text(worker, encoding='utf-8', newline='\n')
         else:
             shutil.copy2(source, target)

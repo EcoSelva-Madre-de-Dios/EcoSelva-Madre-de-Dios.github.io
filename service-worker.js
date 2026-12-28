@@ -1,4 +1,6 @@
 const SITE_VERSION = null;
+const PORTADA_CSS_SHA256 = null;
+const PORTADA_CSS = '/assets/eco-portada.css';
 const CACHE_VERSION = `ecoselva-v2.0.1-${SITE_VERSION ?? 'local'}`;
 const CORE = [
   '/',
@@ -30,7 +32,7 @@ const CORE = [
   '/fichas/castana.html',
   '/manifest.json',
   '/assets/eco-tokens.css',
-  '/assets/eco-portada.css',
+  PORTADA_CSS,
   '/tipografias/source-serif-4-600-latin.woff2',
   '/tipografias/inter-latin.woff2',
   '/tipografias/inter-italic-latin.woff2',
@@ -97,6 +99,33 @@ async function belongsInCache(path, response) {
   return !SITE_VERSION || (!isDocumentPath(path) && !isHtml(response)) || await isCurrentDocument(response);
 }
 
+async function validPortadaCss(response) {
+  if (!response || response.status !== 200 || !/^text\/css(?:;|$)/i.test(response.headers.get('Content-Type') || '')) {
+    return false;
+  }
+  const bytes = await response.clone().arrayBuffer();
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  const hex = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+  return hex === PORTADA_CSS_SHA256;
+}
+
+// Tanto la navegación directa como las peticiones de estilos usan solo la copia de esta versión.
+async function portadaCss(cache) {
+  const key = new URL(PORTADA_CSS, self.location.origin);
+  key.searchParams.set('v', SITE_VERSION);
+  const hit = await cache?.match(key.href).catch(() => null);
+  if (hit && await validPortadaCss(hit).catch(() => false)) return hit;
+
+  try {
+    const response = await fetch(key.href, { cache: 'reload', redirect: 'error' });
+    if (!await validPortadaCss(response)) return new Response('', { status: 502 });
+    await cache?.put(key.href, response.clone()).catch(() => {});
+    return response;
+  } catch {
+    return new Response('', { status: 504, statusText: 'Sin conexión' });
+  }
+}
+
 async function precache() {
   // Primero comprueba todas las respuestas. La caché en uso se conserva si falla la descarga.
   const entries = await Promise.all(CORE.map(async path => {
@@ -105,7 +134,8 @@ async function precache() {
     if (SITE_VERSION) source.searchParams.set('v', SITE_VERSION);
     const response = await fetch(source, { cache: 'reload', redirect: 'error' });
     const compatible = isDocumentPath(path) ? await isCurrentDocument(response) : !isHtml(response);
-    if (response.status !== 200 || !compatible) {
+    if (response.status !== 200 || !compatible ||
+        (SITE_VERSION && path === PORTADA_CSS && !await validPortadaCss(response))) {
       throw new Error('Precarga de EcoSelva: respuesta incompatible para ' + path);
     }
     return [/\.(?:css|js)$/.test(path) ? source.href : key.href, response];
@@ -164,6 +194,10 @@ self.addEventListener('fetch', event => {
   if (request.headers.has('range') || ['video', 'audio'].includes(request.destination) || /\.(?:mp4|webm|mp3|ogg)$/i.test(target.pathname)) return;
 
   const cache = caches.open(CACHE_VERSION).catch(() => null);
+  if (SITE_VERSION && target.pathname === PORTADA_CSS) {
+    event.respondWith(cache.then(portadaCss));
+    return;
+  }
   if (request.mode === 'navigate') {
     event.respondWith(cache.then(store => navigate(request, target.pathname, store)));
     return;

@@ -14,16 +14,11 @@
   width: calc(100% - 2 * var(--eco-margen));
   margin-inline: auto;
 }
-.eco-portada .portada-hero,
 .eco-portada .portada-dos {
   display: grid;
   grid-template-columns: repeat(2,minmax(0,1fr));
   gap: clamp(1.3rem,4vw,4rem);
   align-items: center;
-}
-.eco-portada .portada-hero {
-  grid-template-columns: minmax(0,.86fr) minmax(0,1.14fr);
-  padding-block: clamp(1.8rem,4.1vw,4.25rem) clamp(1.5rem,3.8vw,3.9rem);
 }
 .eco-portada main h2,
 .eco-portada .portada-hero h1 {
@@ -33,7 +28,6 @@
   letter-spacing: -.036em;
   text-transform: none;
 }
-.eco-portada .portada-hero h1 { font-size: var(--eco-h1); line-height: 1.015; }
 .eco-portada .portada-hero h1 span { display: block; }
 .eco-portada :is(.portada-relato,.selva-ambiente-areas,.conoce-preview-grid) h3 {
   font: 600 var(--eco-h3)/1.16 var(--font-editorial);
@@ -97,14 +91,208 @@
   text-decoration: underline;
   text-underline-offset: .18em;
 }
-.eco-portada .portada-hero-figura img {
+
+/* Lago Sandoval. La primera fila reúne la fotografía y el texto.
+   El crédito ocupa la segunda fila, a todo el ancho del marco. */
+#inicio {
+  --separacion: clamp(1rem, 1.8vw, 1.625rem);
+  --aire: clamp(2rem, 4.45vw, 4rem);
+  --sombra: var(--forest-deep);
+  --radio: var(--radius-md);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: auto auto;
+  gap: 0 var(--separacion);
+  isolation: isolate;
+  align-items: stretch;
+  padding-block: clamp(1.25rem, 2.2vw, 2rem) clamp(1.5rem, 2.8vw, 2.75rem);
+}
+#inicio .portada-hero-figura {
+  grid-area: 1 / 1 / 3 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  grid-template-rows: subgrid;
+  gap: 0;
+  position: relative;
+  background: var(--sombra);
+  border-radius: var(--radio) var(--radio) 0 0;
+}
+/* La foto ocupa las nueve columnas de la derecha y se funde con el fondo. */
+#inicio .portada-hero-figura::before,
+#inicio .portada-hero-figura img,
+#inicio .portada-hero-figura::after {
+  grid-area: 1 / 1 / 2 / -1;
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: calc(75% - var(--separacion) * .25);
+  height: 100%;
+  border-radius: 0 var(--radio) var(--radio) 0;
+  pointer-events: none;
+}
+#inicio .portada-hero-figura img {
   display: block;
-  width: 100%;
-  height: auto;
   aspect-ratio: 1.64;
   object-fit: cover;
   object-position: 52% 55%;
 }
+#inicio .portada-hero-figura::before {
+  content: "";
+  width: 100%;
+  border-radius: var(--radio);
+  box-shadow: 0 var(--radio) 0 0 var(--eco-fondo);
+}
+#inicio .portada-hero-figura::after {
+  content: "";
+  background: linear-gradient(90deg, var(--sombra) 34%, transparent 52%);
+}
+#inicio .portada-hero-texto {
+  grid-area: 1 / 1 / 2 / 7;
+  align-self: center;
+  container-type: inline-size;
+  z-index: 1;
+  min-width: 0;
+  padding: clamp(2.5rem, 4.25vw, 4rem) 0 clamp(2.5rem, 4.25vw, 4rem) var(--aire);
+  color: var(--eco-blanco);
+}
+#inicio .portada-etiqueta {
+  margin-block: 0 1rem;
+  color: var(--eco-niebla);
+  letter-spacing: .145em;
+}
+#inicio h1 {
+  --titular: clamp(2.5rem, 5.42vw, 4.875rem);
+  color: inherit;
+  font-size: var(--titular);
+  /* Mantener «Descubre» en una línea al ampliar el texto. */
+  font-size: min(var(--titular), 24cqi);
+  letter-spacing: -.045em;
+  line-height: 1;
+}
+#inicio .portada-entrada {
+  max-width: 40ch;
+  color: inherit;
+  font-size: clamp(1.0625rem, .82rem + .45vw, 1.25rem);
+  line-height: 1.55;
+  margin-block: 1.375rem 1.875rem;
+  text-wrap: pretty;
+}
+#inicio .portada-boton {
+  background: var(--eco-papel);
+  color: var(--eco-bosque);
+  border-color: transparent;
+  padding: .875rem 1.25rem;
+  min-height: 50px;
+  /* Dejar visible el contorno al avanzar o retroceder con el teclado. */
+  scroll-margin-block: 3.5rem;
+  gap: 1.125rem;
+  font-size: 1rem;
+}
+#inicio .portada-boton:hover { background: var(--eco-niebla); }
+#inicio .portada-boton:active { background: var(--eco-activo); }
+#inicio .portada-boton:focus-visible {
+  outline: 3px solid var(--eco-foco-inverso);
+  outline-offset: 4px;
+}
+#inicio figcaption {
+  grid-area: 2 / 1 / 3 / -1;
+  background: var(--eco-fondo);
+  padding-block: .875rem;
+}
+#inicio figcaption a { display: inline-block; max-width: 100%; }
+#inicio figcaption a:focus-visible {
+  outline: 3px solid var(--eco-foco);
+  outline-offset: 2px;
+}
+@media (max-width: 62rem) {
+  #inicio { padding-block: 1rem 1.25rem; }
+  #inicio .portada-hero-texto {
+    grid-column-end: 8;
+    padding-block: clamp(1.625rem, 3.75vw, 2.25rem);
+  }
+  #inicio h1 { --titular: clamp(2.625rem, 6.7vw, 3.625rem); }
+  #inicio .portada-etiqueta { margin-bottom: .75rem; }
+  #inicio .portada-entrada { margin-block: .95rem 1.25rem; }
+  #inicio .portada-hero-figura img,
+  #inicio .portada-hero-figura::after {
+    width: calc((1100% - var(--separacion)) / 12);
+  }
+  #inicio .portada-hero-figura::after {
+    background: linear-gradient(90deg, var(--sombra) 55%, transparent 71%);
+  }
+  #inicio figcaption { padding-block: .75rem; }
+}
+@media (max-width: 40rem) {
+  #inicio {
+    --foto: min(54vw, 16rem);
+    --aire: var(--eco-margen);
+    --radio: 0;
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 0 1rem;
+  }
+  #inicio .portada-hero-figura img,
+  #inicio .portada-hero-figura::after {
+    width: 100%;
+    height: var(--foto);
+    object-position: 52% 29%;
+  }
+  #inicio .portada-hero-figura::after {
+    background: linear-gradient(0deg, var(--sombra) 25%, transparent 50%);
+  }
+  #inicio .portada-hero-texto {
+    grid-column: 1 / -1;
+    padding: calc(var(--foto) * .765) var(--aire) 1.25rem;
+  }
+  #inicio .portada-etiqueta { margin-bottom: .5rem; }
+  #inicio h1 { --titular: clamp(2.38rem, 11.55vw, 3.75rem); }
+  #inicio .portada-entrada { margin-block: .75rem 1rem; font-size: 1rem; line-height: 1.5; }
+  /* Hasta 374 px de columna con texto de 16 px, Inter ocupa al menos cuatro líneas. */
+  @container (max-width: 23.375em) {
+    #inicio .portada-entrada { min-block-size: 4lh; }
+  }
+  #inicio figcaption { padding-inline: var(--aire); }
+}
+@supports (background: color-mix(in srgb, black 50%, transparent)) {
+  #inicio .portada-hero-figura::after {
+    background: linear-gradient(90deg,
+      var(--sombra),
+      color-mix(in srgb, var(--sombra) 87%, transparent) 10%,
+      color-mix(in srgb, var(--sombra) 75%, transparent) 21%,
+      color-mix(in srgb, var(--sombra) 67%, transparent) 31%,
+      color-mix(in srgb, var(--sombra) 43%, transparent) 37%,
+      color-mix(in srgb, var(--sombra) 15%, transparent) 44%,
+      color-mix(in srgb, var(--sombra) 3%, transparent) 50%,
+      transparent 55%);
+  }
+  @media (max-width: 62rem) {
+    #inicio .portada-hero-figura::after {
+      background: linear-gradient(90deg,
+        var(--sombra),
+        color-mix(in srgb, var(--sombra) 79%, transparent) 29%,
+        color-mix(in srgb, var(--sombra) 74%, transparent) 46%,
+        color-mix(in srgb, var(--sombra) 67%, transparent) 54%,
+        color-mix(in srgb, var(--sombra) 36%, transparent) 62%,
+        color-mix(in srgb, var(--sombra) 9%, transparent) 70%,
+        transparent 78%);
+    }
+  }
+  @media (max-width: 40rem) {
+    #inicio .portada-hero-figura::after {
+      background: linear-gradient(0deg,
+        var(--sombra),
+        color-mix(in srgb, var(--sombra) 78%, transparent) 23%,
+        color-mix(in srgb, var(--sombra) 54%, transparent) 29%,
+        color-mix(in srgb, var(--sombra) 13%, transparent) 38%,
+        transparent 44%);
+    }
+  }
+}
+@media (forced-colors: active) {
+  #inicio .portada-hero-texto :is(h1,p) { background: Canvas; color: CanvasText; }
+  #inicio .portada-boton { border-color: ButtonText; }
+}
+
 .eco-portada .portada-cifras {
   container-type: inline-size;
   padding-block: clamp(1.15rem,2.5vw,2.3rem);
@@ -335,16 +523,11 @@ html:has(:is(.eco-region-bridge,.eco-naturaleza-bridge):target) { scroll-behavio
 .eco-portada .eco-home-footer .selva-footer-nav a { min-height: 44px; align-items: center; display: inline-flex; }
 .eco-portada .eco-home-footer :is(a,summary):focus-visible { outline: 3px solid var(--eco-foco-inverso); }
 
-@media (min-width: 721px) and (max-width: 1050px) {
-  .eco-portada .portada-hero { grid-template-columns: minmax(0,.98fr) minmax(0,1.02fr); }
-  .eco-portada .portada-hero h1 { font-size: clamp(2rem,1.33rem + 2.55vw,3.3rem); }
-}
 @media (max-width: 720px) {
-  .eco-portada :is(.portada-hero,.portada-dos,.portada-cifras-contenido,.portada-ciencia-enlaces),
+  .eco-portada :is(.portada-dos,.portada-cifras-contenido,.portada-ciencia-enlaces),
   .eco-portada #ambiente .selva-ambiente-areas { grid-template-columns: minmax(0,1fr); }
-  .eco-portada .portada-hero { gap: 1.25rem; }
   .eco-portada .portada-entrada { margin-block: .75rem 1rem; }
-  .eco-portada .portada-hero-figura img { aspect-ratio: 1.65; }
+  #inicio .portada-hero-figura img { aspect-ratio: 1.65; }
   .eco-portada .portada-cifras .conoce-datos { gap: .45rem; }
   .eco-portada .portada-cifras .conoce-datos dd { font-size: clamp(1.25rem,.96rem + 1.55vw,2rem); }
   .eco-portada .portada-cifras .conoce-datos > div { padding-inline: .5rem .15rem; }

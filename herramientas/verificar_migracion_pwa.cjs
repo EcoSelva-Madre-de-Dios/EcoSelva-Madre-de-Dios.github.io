@@ -22,6 +22,7 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascri
 const FOREIGN = 'prueba-otro-proyecto';
 const FOREIGN_PATH = '/__pwa-cache-ajena';
 const FOREIGN_TEXT = 'La actualización debe conservar esta respuesta';
+const PORTADA = '/assets/eco-portada.css';
 const PROBE = '/__pwa-estado';
 const CACHE_AGE = 600;
 const buildMarker = html => /<html\b[^>]*\sdata-eco-version="([a-f0-9]{12})"/i.exec(html)?.[1];
@@ -58,7 +59,7 @@ async function fixture(initial) {
     const seen = { at: Date.now(), pathname, url: req.url, mode: req.headers['sec-fetch-mode'],
       destination: req.headers['sec-fetch-dest'], cacheControl: req.headers['cache-control'],
       ifNoneMatch: req.headers['if-none-match'] };
-    if (pathname === '/' || pathname.endsWith('.html') || pathname === '/service-worker.js') {
+    if (pathname === '/' || pathname.endsWith('.html') || pathname === '/service-worker.js' || pathname === PORTADA) {
       state.requests.push(seen);
     }
 
@@ -75,7 +76,9 @@ async function fixture(initial) {
     try {
       const source = state.fault?.type === 'cdn' && pathname === '/historia.html'
         ? state.fault.release : state.release;
-      const item = await file(source, pathname);
+      const item = pathname === PORTADA && state.fault?.css
+        ? state.fault.css : await file(source, pathname);
+      if (pathname === PORTADA) seen.sha256 = sha(item.body);
       const headers = { 'Content-Type': item.type, 'ETag': item.etag,
         'Cache-Control': pathname === '/service-worker.js' ? 'no-cache' : 'max-age=' + CACHE_AGE };
       seen.version = item.version;
@@ -268,6 +271,51 @@ async function assertNetworkPrecache(state, first, revision) {
   return html;
 }
 
+async function cachedPortada(page, revision) {
+  return page.evaluate(async ({ name, path }) => {
+    const cache = await caches.open(name);
+    const keys = (await cache.keys()).filter(key => new URL(key.url).pathname === path);
+    return Promise.all(keys.map(async key => {
+      const data = await (await cache.match(key)).arrayBuffer();
+      const digest = await crypto.subtle.digest('SHA-256', data);
+      return { url: key.url, sha256: Array.from(new Uint8Array(digest),
+        byte => byte.toString(16).padStart(2, '0')).join('') };
+    }));
+  }, { name: revision.cache, path: PORTADA });
+}
+
+async function testPortadaRefill(page, state, candidate, fault) {
+  const url = state.origin + PORTADA + '?v=' + candidate.version;
+  const expected = sha((await file(candidate, PORTADA)).body);
+  const valid = [{ url, sha256: expected }];
+  assert.deepEqual(await cachedPortada(page, candidate), valid);
+  state.fault = fault;
+  try {
+    assert(await page.evaluate(async ({ name, url }) => (await caches.open(name)).delete(url),
+      { name: candidate.cache, url }));
+    // Ninguna variante de URL debe poder reponer el CSS incorrecto.
+    for (const target of [url, PORTADA, PORTADA + '?v=otra']) {
+      assert.equal(await page.evaluate(async path => (await fetch(path)).status, target), 502);
+      assert.deepEqual(await cachedPortada(page, candidate), []);
+    }
+    const direct = await page.context().newPage();
+    try {
+      const response = await direct.goto(url);
+      assert.equal(response.status(), 502);
+      assert(response.fromServiceWorker());
+      assert.deepEqual(await cachedPortada(page, candidate), []);
+    } finally {
+      await direct.close();
+    }
+  } finally {
+    state.fault = null;
+  }
+  assert.equal(await page.evaluate(async path => (await fetch(path)).status, url), 200);
+  const restored = await cachedPortada(page, candidate);
+  assert.deepEqual(restored, valid);
+  return restored;
+}
+
 async function scenario(old, pilot, candidate, options, report) {
   const initial = options.initial || candidate;
   const state = await fixture(initial);
@@ -300,8 +348,21 @@ async function scenario(old, pilot, candidate, options, report) {
     report.httpAnterior = previous;
     state.release = candidate;
 
+    let cssFault;
     if (options.failure) {
       state.fault = { type: options.failure, release: initial };
+      if (options.failure === 'css') {
+        const previousCss = await file(initial, PORTADA);
+        const expected = sha((await file(candidate, PORTADA)).body);
+        // Si las dos versiones compartieran hoja, inducir una diferencia solo en la respuesta.
+        const body = sha(previousCss.body) === expected
+          ? Buffer.concat([previousCss.body, Buffer.from('\n/* prueba */')]) : previousCss.body;
+        cssFault = { css: { ...previousCss, body, etag: '"' + sha(body) + '"' } };
+        state.fault = cssFault;
+        report.css = { esperado: expected, recibido: sha(body), anterior: sha(previousCss.body) };
+        report.cssPrevio = await cachedPortada(page, initial);
+        assert(report.cssPrevio.some(entry => entry.sha256 === report.css.anterior));
+      }
       const beforeFailure = state.requests.length;
       report.errorUpdate = await requestUpdate(page);
       report.fallo = await waitFor(async () => {
@@ -313,10 +374,14 @@ async function scenario(old, pilot, candidate, options, report) {
       assert.deepEqual([...oldCache.nombres].sort(), [initial.cache, FOREIGN].sort());
       assert.equal(oldCache.cacheAjena, FOREIGN_TEXT);
       assert.equal(oldCache.documentos.find(item => item.ruta === '/historia.html').version, initial.version);
+      const failedPath = cssFault ? PORTADA : '/historia.html';
       report.respuestasFallidas = state.requests.slice(beforeFailure)
-        .filter(entry => entry.url === '/historia.html?v=' + candidate.version);
+        .filter(entry => entry.url === failedPath + '?v=' + candidate.version);
       assert(report.respuestasFallidas.length > 0, 'La respuesta problemática se debe solicitar a la red');
-      if (options.failure === 'cdn') {
+      if (cssFault) {
+        assert(report.respuestasFallidas.some(entry => entry.status === 200 && entry.sha256 === report.css.recibido));
+        assert.deepEqual(await cachedPortada(page, initial), report.cssPrevio);
+      } else if (options.failure === 'cdn') {
         assert(report.respuestasFallidas.some(entry => entry.status === 200 && entry.version === initial.version));
       } else {
         assert(report.respuestasFallidas.some(entry => entry.result === 'conexión interrumpida'));
@@ -324,7 +389,7 @@ async function scenario(old, pilot, candidate, options, report) {
       state.disconnected = true;
       await context.setOffline(true);
       try {
-        report.anteriorTrasFallo = await visit(second, state.origin, '/historia.html', initial.version, true);
+        report.anteriorTrasFallo = await visit(second, state.origin, cssFault ? '/' : '/historia.html', initial.version, true);
       } finally {
         await context.setOffline(false);
         state.disconnected = false;
@@ -361,6 +426,7 @@ async function scenario(old, pilot, candidate, options, report) {
       report.precarga = await assertActive(reopened, candidate);
       assert(!report.precarga.nombres.includes(initial.cache));
       report.rutasOffline = await offlineRoutes(state, context, reopened, candidate);
+      if (cssFault) report.cssRepuesto = await testPortadaRefill(reopened, state, candidate, cssFault);
     } finally {
       await reopened.close();
     }
@@ -397,6 +463,7 @@ async function main() {
     ['migracion-desde-piloto-contaminado', { initial: pilot, contaminated: true }],
     ['fallo-de-red-y-reintento', { initial: pilot, failure: 'red' }],
     ['cdn-respuesta-anterior-y-reintento', { initial: pilot, failure: 'cdn' }],
+    ['css-portada-anterior-y-reintento', { initial: pilot, failure: 'css' }],
   ];
   for (const [name, options] of cases) {
     const record = report.escenarios[name] = {};
