@@ -1,0 +1,3 @@
+*.zip -text -filter -diff -merge
+*.sha256 -text -filter
+*.py text eol=lf
