@@ -3,9 +3,9 @@
     "nombre": "Castaña amazónica",
     "nombre_científico": "Bertholletia excelsa"
   },
-  "fecha_revisión": "2026-10-04",
+  "fecha_revisión": "2026-12-28",
   "responsabilidad_editorial": "EcoSelva Madre de Dios",
-  "URL": "https://ecoselva-madre-de-dios.github.io/fichas/castana.html",
+  "URL": "https://ecoselvamdd.org.pe/fichas/castana.html",
   "indicadores": [
     {
       "id": "registro-2021",
@@ -17,11 +17,11 @@
       "fuente": "SERFOR",
       "publicación": "Anuario Forestal y de Fauna Silvestre 2021",
       "año_publicación": 2022,
-      "URL": "https://repositorio.serfor.gob.pe/handle/SERFOR/943",
-      "URL_PDF": "https://repositorio.serfor.gob.pe/bitstream/SERFOR/943/1/SERFOR%202022%20Anuario%202021.pdf#page=82",
-      "localizador": "Cuadro 35",
-      "fecha_revisión": "2026-10-04",
-      "notas": "Información preliminar según la fuente. Producción registrada; no equivale a un censo de toda la cosecha. Categoría castaña con cáscara; no incluye la categoría castaña pelada. Se conserva la precisión de la tabla regional original.",
+      "URL": "https://repositorio.serfor.gob.pe/handle/20.500.15026/587",
+      "URL_PDF": "https://repositorio.serfor.gob.pe/server/api/core/bitstreams/c92d3632-f853-463e-90cd-7594b9e6d125/content#page=82",
+      "localizador": "Cuadro 35 · Excel Cuadro35_PFDM · E132",
+      "fecha_revisión": "2026-12-28",
+      "notas": "Información preliminar según la fuente. Producción registrada; no equivale a un censo de toda la cosecha. Categoría castaña con cáscara; no incluye la categoría castaña pelada. Se conserva la precisión de la tabla regional original. El Cuadro 35 redondea a kilogramos enteros los mismos 8 638 185,12 kg que el Cuadro 36 presenta con dos decimales.",
       "serie_regional": true,
       "fuente_registro": "GORES y ATFFS; compilación SERFOR",
       "definición": "Cantidad de castaña con cáscara consignada por SERFOR en Cuadro 35 para Madre de Dios y el año 2021.",
@@ -37,10 +37,10 @@
       "fuente": "SERFOR",
       "publicación": "Anuario Forestal y de Fauna Silvestre 2022",
       "año_publicación": 2023,
-      "URL": "https://repositorio.serfor.gob.pe/handle/SERFOR/948",
-      "URL_PDF": "https://repositorio.serfor.gob.pe/bitstream/SERFOR/948/1/SERFOR%202023%20Anuario%20FFS%202022.pdf#page=82",
-      "localizador": "Tabla 39",
-      "fecha_revisión": "2026-10-04",
+      "URL": "https://repositorio.serfor.gob.pe/handle/20.500.15026/588",
+      "URL_PDF": "https://repositorio.serfor.gob.pe/server/api/core/bitstreams/55c33208-a518-46bf-a948-98a656231209/content#page=82",
+      "localizador": "Tabla 39 · Excel Tabla39-40_PFDM · F122",
+      "fecha_revisión": "2026-12-28",
       "notas": "Información preliminar según la fuente. Producción registrada; no equivale a un censo de toda la cosecha. Categoría castaña con cáscara; no incluye la categoría castaña pelada. Se conserva la precisión de la tabla regional original.",
       "serie_regional": true,
       "fuente_registro": "Autoridades Regionales Forestales y de Fauna Silvestre (ARFFS); compilación SERFOR",
@@ -57,15 +57,55 @@
       "fuente": "SERFOR",
       "publicación": "Anuario Forestal y de Fauna Silvestre 2023",
       "año_publicación": 2024,
-      "URL": "https://repositorio.serfor.gob.pe/handle/SERFOR/969",
-      "URL_PDF": "https://repositorio.serfor.gob.pe/bitstream/SERFOR/969/1/SERFOR%202024%20-%20Anuario%202023.pdf#page=125",
-      "localizador": "Tabla 40",
-      "fecha_revisión": "2026-10-04",
+      "URL": "https://repositorio.serfor.gob.pe/handle/20.500.15026/368",
+      "URL_PDF": "https://repositorio.serfor.gob.pe/server/api/core/bitstreams/9368c449-7f3d-4901-bf78-aaabefae2060/content#page=125",
+      "localizador": "Tabla 40 · Excel Tabla40-41_PFDM · G167",
+      "fecha_revisión": "2026-12-28",
       "notas": "Información preliminar según la fuente. Producción registrada; no equivale a un censo de toda la cosecha. Categoría castaña con cáscara; no incluye la categoría castaña pelada. Se conserva la precisión de la tabla regional original.",
       "serie_regional": true,
       "fuente_registro": "Autoridades Regionales Forestales y de Fauna Silvestre (ARFFS); compilación SERFOR",
       "definición": "Cantidad de castaña con cáscara consignada por SERFOR en Tabla 40 para Madre de Dios y el año 2023.",
       "metodología": "Compilación de registros informados por Autoridades Regionales Forestales y de Fauna Silvestre (ARFFS); compilación SERFOR. La tabla identifica las autoridades informantes y califica la información como preliminar; no detalla en ella el protocolo de levantamiento."
+    },
+    {
+      "id": "registro-2024",
+      "indicador": "Producción registrada de castaña con cáscara",
+      "valor": "13016623",
+      "unidad": "kg",
+      "año": 2024,
+      "ámbito": "Madre de Dios",
+      "fuente": "SERFOR",
+      "publicación": "Anuario Forestal y de Fauna Silvestre 2024",
+      "año_publicación": 2025,
+      "URL": "https://docs.google.com/spreadsheets/d/1XxySaaGXKkZdGRYJ_rKiOFg8QGWftlHK/edit",
+      "URL_PDF": "https://drive.google.com/file/d/1RwjVNSNT3PlQNpS6ExGPkJ6NhXC8H8PX/view?usp=drive_link",
+      "localizador": "Tabla 36 · p. 88 (hoja 89 del PDF) · Excel Tabla36-37_PFDM · G142",
+      "fecha_revisión": "2026-12-28",
+      "notas": "Información preliminar. Solo castaña con cáscara de Madre de Dios. La celda contiene 13 016 622,65 kg y se presenta redondeada a kilogramos enteros.",
+      "serie_regional": true,
+      "fuente_registro": "Autoridades Regionales Forestales y de Fauna Silvestre (ARFFS). Compilación de SERFOR.",
+      "definición": "Producción de castaña con cáscara registrada por SERFOR en Madre de Dios en 2024, expresada en kilogramos.",
+      "metodología": "SERFOR reúne registros administrativos por departamento y producto. El cuadro no detalla el procedimiento completo de levantamiento."
+    },
+    {
+      "id": "registro-2025",
+      "indicador": "Producción registrada de castaña con cáscara",
+      "valor": "9339806",
+      "unidad": "kg",
+      "año": 2025,
+      "ámbito": "Madre de Dios",
+      "fuente": "SERFOR",
+      "publicación": "Anuario Forestal y de Fauna Silvestre 2025",
+      "año_publicación": 2026,
+      "URL": "https://docs.google.com/spreadsheets/d/12sLd0Cza6TTBDmsnmqlJXvOzXuNA9FIR/edit",
+      "URL_PDF": "https://drive.google.com/file/d/1CbyZYLYHQNrMbuj2TPyUaR-VyDpNAGGc/view?usp=drive_link",
+      "localizador": "Cuadro 3.7 · p. 53 (hoja 54 del PDF) · Excel CUADRO7-8_PFDM · G168",
+      "fecha_revisión": "2026-12-28",
+      "notas": "Información preliminar. Solo castaña con cáscara de Madre de Dios. La celda regional contiene un número entero. La cifra nacional se registra por separado.",
+      "serie_regional": true,
+      "fuente_registro": "Gobiernos regionales (GORES) y Administraciones Técnicas Forestales y de Fauna Silvestre (ATFFS) en el Excel. El PDF consigna ARFFS.",
+      "definición": "Producción de castaña con cáscara registrada por SERFOR en Madre de Dios en 2025, expresada en kilogramos.",
+      "metodología": "SERFOR reúne registros administrativos por departamento y producto. El cuadro no detalla el procedimiento completo de levantamiento."
     },
     {
       "id": "registro-peru-2021",
@@ -77,11 +117,11 @@
       "fuente": "SERFOR",
       "publicación": "Anuario Forestal y de Fauna Silvestre 2021",
       "año_publicación": 2022,
-      "URL": "https://repositorio.serfor.gob.pe/handle/SERFOR/943",
-      "URL_PDF": "https://repositorio.serfor.gob.pe/bitstream/SERFOR/943/1/SERFOR%202022%20Anuario%202021.pdf#page=83",
-      "localizador": "Cuadro 36",
-      "fecha_revisión": "2026-10-04",
-      "notas": "Información preliminar según la fuente. Producción registrada; no equivale a un censo de toda la cosecha. Ámbito nacional. No se incorpora a la serie regional ni se sustituye con este valor el del Cuadro 35.",
+      "URL": "https://repositorio.serfor.gob.pe/handle/20.500.15026/587",
+      "URL_PDF": "https://repositorio.serfor.gob.pe/server/api/core/bitstreams/c92d3632-f853-463e-90cd-7594b9e6d125/content#page=83",
+      "localizador": "Cuadro 36 · Excel Cuadro36_PFDMxEsp · C25",
+      "fecha_revisión": "2026-12-28",
+      "notas": "Información preliminar según la fuente. Producción registrada; no equivale a un censo de toda la cosecha. Ámbito nacional. No se incorpora a la serie regional ni se sustituye con este valor el del Cuadro 35. El Cuadro 35 redondea a kilogramos enteros los mismos 8 638 185,12 kg que el Cuadro 36 presenta con dos decimales.",
       "serie_regional": false,
       "fuente_registro": "GORES y ATFFS; compilación SERFOR",
       "definición": "Cantidad de castaña con cáscara consignada por SERFOR en Cuadro 36 para Perú y el año 2021.",
@@ -97,10 +137,10 @@
       "fuente": "SERFOR",
       "publicación": "Anuario Forestal y de Fauna Silvestre 2023",
       "año_publicación": 2024,
-      "URL": "https://repositorio.serfor.gob.pe/handle/SERFOR/969",
-      "URL_PDF": "https://repositorio.serfor.gob.pe/bitstream/SERFOR/969/1/SERFOR%202024%20-%20Anuario%202023.pdf#page=125",
-      "localizador": "Tabla 40",
-      "fecha_revisión": "2026-10-04",
+      "URL": "https://repositorio.serfor.gob.pe/handle/20.500.15026/368",
+      "URL_PDF": "https://repositorio.serfor.gob.pe/server/api/core/bitstreams/9368c449-7f3d-4901-bf78-aaabefae2060/content#page=125",
+      "localizador": "Tabla 40 · Excel Tabla40-41_PFDM · G168",
+      "fecha_revisión": "2026-12-28",
       "notas": "Información preliminar según la fuente. Producción registrada; no equivale a un censo de toda la cosecha. Categoría castaña pelada. No sumar a castaña con cáscara ni utilizar ambas categorías para calcular un rendimiento de pelado.",
       "serie_regional": false,
       "fuente_registro": "Autoridades Regionales Forestales y de Fauna Silvestre (ARFFS); compilación SERFOR",
@@ -115,7 +155,9 @@
     "registros": [
       "registro-2021",
       "registro-2022",
-      "registro-2023"
+      "registro-2023",
+      "registro-2024",
+      "registro-2025"
     ]
   },
   "tarjetas": [
@@ -133,8 +175,9 @@
       "año": 2022,
       "ámbito": "Perú · tablas de Madre de Dios",
       "uso": "Registros de producción de 2021; conserva categoría, ámbito, precisión y carácter preliminar.",
-      "URL": "https://repositorio.serfor.gob.pe/handle/SERFOR/943",
-      "URL_PDF": "https://repositorio.serfor.gob.pe/bitstream/SERFOR/943/1/SERFOR%202022%20Anuario%202021.pdf#page=82"
+      "URL": "https://repositorio.serfor.gob.pe/handle/20.500.15026/587",
+      "URL_PDF": "https://repositorio.serfor.gob.pe/server/api/core/bitstreams/c92d3632-f853-463e-90cd-7594b9e6d125/content#page=82",
+      "URL_Excel": "https://docs.google.com/spreadsheets/d/1uFId5a7XmHWmhs9m-QVz6iLhNfM2n-0U/edit"
     },
     {
       "id": "doc-anuario-2022",
@@ -145,8 +188,9 @@
       "año": 2023,
       "ámbito": "Perú · tablas de Madre de Dios",
       "uso": "Registros de producción de 2022; conserva categoría, ámbito, precisión y carácter preliminar.",
-      "URL": "https://repositorio.serfor.gob.pe/handle/SERFOR/948",
-      "URL_PDF": "https://repositorio.serfor.gob.pe/bitstream/SERFOR/948/1/SERFOR%202023%20Anuario%20FFS%202022.pdf#page=82"
+      "URL": "https://repositorio.serfor.gob.pe/handle/20.500.15026/588",
+      "URL_PDF": "https://repositorio.serfor.gob.pe/server/api/core/bitstreams/55c33208-a518-46bf-a948-98a656231209/content#page=82",
+      "URL_Excel": "https://docs.google.com/spreadsheets/d/1t5PH3d-11fV2ss9TdLBm9vzfZkYaLEL7/edit"
     },
     {
       "id": "doc-anuario-2023",
@@ -157,8 +201,9 @@
       "año": 2024,
       "ámbito": "Perú · tablas de Madre de Dios",
       "uso": "Registros de producción de 2023; conserva categoría, ámbito, precisión y carácter preliminar.",
-      "URL": "https://repositorio.serfor.gob.pe/handle/SERFOR/969",
-      "URL_PDF": "https://repositorio.serfor.gob.pe/bitstream/SERFOR/969/1/SERFOR%202024%20-%20Anuario%202023.pdf#page=125"
+      "URL": "https://repositorio.serfor.gob.pe/handle/20.500.15026/368",
+      "URL_PDF": "https://repositorio.serfor.gob.pe/server/api/core/bitstreams/9368c449-7f3d-4901-bf78-aaabefae2060/content#page=125",
+      "URL_Excel": "https://docs.google.com/spreadsheets/d/1k0IXw2GNdXyNQcAXxWp4Si2hbYyHTLvf/edit"
     },
     {
       "id": "doc-guia",
@@ -169,8 +214,8 @@
       "año": 2019,
       "ámbito": "Madre de Dios",
       "uso": "Descripción botánica y uso de la semilla; ficha de castaña, página 92.",
-      "URL": "https://repositorio.serfor.gob.pe/handle/SERFOR/854",
-      "URL_PDF": "https://repositorio.serfor.gob.pe/bitstream/SERFOR/854/1/SERFOR%202019%20GUIA%20DE%20PFNM-EMDD.pdf#page=93"
+      "URL": "https://repositorio.serfor.gob.pe/handle/20.500.15026/197",
+      "URL_PDF": "https://repositorio.serfor.gob.pe/server/api/core/bitstreams/1c602c5f-4cc8-4ac1-ab33-d9ce395d01d2/content#page=93"
     },
     {
       "id": "doc-osinfor",
@@ -231,6 +276,105 @@
       "ámbito": "Amazonía central · Brasil",
       "uso": "Experimento de transporte y enterramiento de semillas; resumen original en el repositorio de UEA.",
       "URL": "https://ueaeprints.uea.ac.uk/id/eprint/20304/"
+    },
+    {
+      "id": "doc-anuario-2024",
+      "jerarquía": "primaria",
+      "tipo": "Anuario estadístico",
+      "autor": "SERFOR",
+      "título": "Anuario Forestal y de Fauna Silvestre 2024",
+      "año": 2025,
+      "ámbito": "Perú · Madre de Dios",
+      "uso": "Tabla 36 · p. 88 (hoja 89 del PDF). Castaña con cáscara, Tabla36-37_PFDM · G142.",
+      "URL": "https://docs.google.com/spreadsheets/d/1XxySaaGXKkZdGRYJ_rKiOFg8QGWftlHK/edit",
+      "URL_PDF": "https://drive.google.com/file/d/1RwjVNSNT3PlQNpS6ExGPkJ6NhXC8H8PX/view?usp=drive_link"
+    },
+    {
+      "id": "doc-anuario-2025",
+      "jerarquía": "primaria",
+      "tipo": "Anuario estadístico",
+      "autor": "SERFOR",
+      "título": "Anuario Forestal y de Fauna Silvestre 2025",
+      "año": 2026,
+      "ámbito": "Perú · Madre de Dios",
+      "uso": "Cuadro 3.7 · p. 53 (hoja 54 del PDF). Castaña con cáscara, CUADRO7-8_PFDM · G168.",
+      "URL": "https://docs.google.com/spreadsheets/d/12sLd0Cza6TTBDmsnmqlJXvOzXuNA9FIR/edit",
+      "URL_PDF": "https://drive.google.com/file/d/1CbyZYLYHQNrMbuj2TPyUaR-VyDpNAGGc/view?usp=drive_link"
+    },
+    {
+      "id": "doc-jansen",
+      "jerarquía": "primaria",
+      "tipo": "Artículo científico",
+      "autor": "Jansen y colaboradores",
+      "título": "Forest Degradation and Inter-annual Tree Level Brazil Nut Production in the Peruvian Amazon",
+      "año": 2021,
+      "ámbito": "Jorge Chávez, Tambopata",
+      "uso": "Fenología y discusión. Periodos habituales de floración y caída, y duración de la maduración según la bibliografía citada. Volumen de 2020.",
+      "URL": "https://doi.org/10.3389/ffgc.2020.525533",
+      "lang": "en"
+    },
+    {
+      "id": "doc-alegria",
+      "jerarquía": "primaria",
+      "tipo": "Artículo científico",
+      "autor": "Rockwell y colaboradores",
+      "título": "Spatial distribution of Bertholletia excelsa in selectively logged forests of the Peruvian Amazon",
+      "año": 2017,
+      "ámbito": "Alegría, Tambopata",
+      "uso": "Tabla 1, p. 119. Densidad por diámetro y concesión en el muestreo de 2013 y 2014.",
+      "URL": "https://doi.org/10.1017/S0266467416000614",
+      "lang": "en"
+    },
+    {
+      "id": "doc-claros",
+      "jerarquía": "primaria",
+      "tipo": "Artículo científico",
+      "autor": "Moll-Rocek y colaboradores",
+      "título": "Brazil Nut Regeneration in Logging Gaps in the Peruvian Amazon",
+      "año": 2014,
+      "ámbito": "Tambopata",
+      "uso": "Regeneración natural en 48 pares de claros de tala y sitios de sotobosque.",
+      "URL": "https://doi.org/10.1155/2014/420764",
+      "lang": "en"
+    },
+    {
+      "id": "doc-plantulas",
+      "jerarquía": "primaria",
+      "tipo": "Artículo científico",
+      "autor": "Garate-Quispe, Garcia Roca y Alarcón Aguirre",
+      "título": "Survival and Growth of Brazil-Nut Seedlings in Tree-Fall Gaps and Forest Understory",
+      "año": 2020,
+      "ámbito": "Amazonía peruana",
+      "uso": "Supervivencia y crecimiento de 64 plántulas durante doce meses.",
+      "URL": "https://doi.org/10.1590/2179-8087.116817",
+      "lang": "en"
     }
-  ]
+  ],
+  "densidades": {
+    "documento": "doc-alegria",
+    "unidad": "árboles/ha",
+    "ámbito": "Alegría, Tambopata",
+    "periodo": "2013–2014",
+    "clases": [
+      "Adultos (DAP ≥ 40 cm)",
+      "Juveniles (10 ≤ DAP < 40 cm)"
+    ],
+    "sitios": [
+      [
+        "Alegría I",
+        "0.95",
+        "0.12"
+      ],
+      [
+        "Alegría II",
+        "0.63",
+        "0.19"
+      ],
+      [
+        "Alegría III",
+        "0.58",
+        "0.10"
+      ]
+    ]
+  }
 }

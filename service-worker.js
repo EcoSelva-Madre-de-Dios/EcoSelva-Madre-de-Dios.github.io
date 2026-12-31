@@ -1,4 +1,5 @@
 const SITE_VERSION = null;
+const R07_SHA256 = null;
 const PORTADA_CSS_SHA256 = null;
 const PORTADA_CSS = '/assets/eco-portada.css';
 const CACHE_VERSION = `ecoselva-v2.0.1-${SITE_VERSION ?? 'local'}`;
@@ -30,6 +31,25 @@ const CORE = [
   '/biblioteca.js',
   '/fuentes-metodologia.html',
   '/fichas/castana.html',
+  // R07 · Primera lectura sin conexión, descargas y consulta de fuentes.
+  '/fichas/castana.css',
+  '/fichas/castana_calendario_fenologico_v2.png',
+  '/fichas/castana_densidad_alegria_v2.png',
+  '/fichas/castana_produccion_serfor_2021_2025.png',
+  '/fichas/castana_regeneracion_claro_sotobosque.png',
+  '/fichas/castana-ciclo.svg',
+  '/images/castana-commons-480.jpg',
+  '/images/castana-commons-745.jpg',
+  '/datos/fichas/castana.json',
+  '/datos/fichas/castana-indicadores.csv',
+  '/images/ecoselva-iconos.svg',
+  '/images/patron-ecoselva-semillas.svg',
+  '/images/patron-ecoselva-banda-original.png',
+  '/datos/fuentes.json',
+  '/images/documentos/doc-anuario-2021.webp',
+  '/images/documentos/doc-anuario-2022.webp',
+  '/images/documentos/doc-osinfor.webp',
+  '/datos/biblioteca/documentos.json',
   '/manifest.json',
   '/assets/eco-tokens.css',
   PORTADA_CSS,
@@ -126,6 +146,39 @@ async function portadaCss(cache) {
   }
 }
 
+// La hoja de portada conserva su propia protección. R07 se verifica también
+// al leer de caché y en navegación directa, antes de las estrategias generales.
+async function validR07(path, response) {
+  if (!response || response.status !== 200 || response.redirected) return false;
+  const digest = await crypto.subtle.digest('SHA-256', await response.clone().arrayBuffer());
+  const hex = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
+  return hex === R07_SHA256[path] &&
+    (path.endsWith('.html') ? await isCurrentDocument(response) : !isHtml(response));
+}
+
+async function serveR07(cache, target) {
+  const path = target.pathname;
+  const versions = target.searchParams.getAll('v');
+  if (!R07_SHA256[path] || (versions.length && (versions.length !== 1 || versions[0] !== SITE_VERSION))) {
+    return new Response('', { status: 409 });
+  }
+  const url = new URL(path, self.location.origin);
+  if (path.endsWith('.js')) url.searchParams.set('v', SITE_VERSION);
+  const key = url.href;
+  const hit = await cache?.match(key).catch(() => null);
+  if (hit && await validR07(path, hit).catch(() => false)) return hit;
+  if (hit) await cache?.delete(key).catch(() => {});
+  try {
+    url.searchParams.set('v', SITE_VERSION);
+    const response = await fetch(url, { cache: 'no-store', redirect: 'error' });
+    if (!await validR07(path, response)) return new Response('', { status: 502 });
+    await cache?.put(key, response.clone()).catch(() => {});
+    return response;
+  } catch {
+    return new Response('', { status: 504 });
+  }
+}
+
 async function precache() {
   // Primero comprueba todas las respuestas. La caché en uso se conserva si falla la descarga.
   const entries = await Promise.all(CORE.map(async path => {
@@ -135,6 +188,7 @@ async function precache() {
     const response = await fetch(source, { cache: 'reload', redirect: 'error' });
     const compatible = isDocumentPath(path) ? await isCurrentDocument(response) : !isHtml(response);
     if (response.status !== 200 || !compatible ||
+        (R07_SHA256?.[path] && !await validR07(path, response)) ||
         (SITE_VERSION && path === PORTADA_CSS && !await validPortadaCss(response))) {
       throw new Error('Precarga de EcoSelva: respuesta incompatible para ' + path);
     }
@@ -191,6 +245,15 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET') return;
   const target = new URL(request.url);
   if (target.origin !== self.location.origin) return;
+  if (R07_SHA256) {
+    let path;
+    try { path = decodeURIComponent(target.pathname); } catch { path = target.pathname; }
+    if (R07_SHA256[path] || /^\/datos\/fichas\/(?:[^/]+\/)*castana(?:-indicadores)?\.(?:json|csv)$/i.test(path)) {
+      const store = caches.open(CACHE_VERSION).catch(() => null);
+      event.respondWith(store.then(cache => serveR07(cache, target)));
+      return;
+    }
+  }
   if (request.headers.has('range') || ['video', 'audio'].includes(request.destination) || /\.(?:mp4|webm|mp3|ogg)$/i.test(target.pathname)) return;
 
   const cache = caches.open(CACHE_VERSION).catch(() => null);

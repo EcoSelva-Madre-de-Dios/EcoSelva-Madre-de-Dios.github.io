@@ -1,0 +1,93 @@
+/* R07. Las figuras y las tablas también se leen sin JavaScript. */
+.ficha-pagina .castana-figura {
+    width: 100%;
+    max-width: 46rem;
+    margin: var(--space-3) auto;
+}
+.ficha-pagina .castana-figura img { display: block; width: 100%; height: auto; }
+.ficha-pagina .castana-figura figcaption { padding-block: .55rem; }
+.ficha-pagina .castana-figura .eco-image-open {
+    position: static;
+    width: auto;
+    margin-top: .4rem;
+    padding: 0 .8rem;
+    border-radius: var(--radius-sm);
+    gap: .5rem;
+}
+.ficha-pagina .castana-figura .eco-image-open::after {
+    content: "Ampliar";
+    font: 600 var(--text-note)/1.4 var(--font-body);
+}
+.ficha-pagina .castana-original { display: inline-block; padding-block: .25rem; }
+.ficha-pagina .castana-figura.eco-zoomable {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    gap: 0 1rem;
+    align-items: center;
+}
+.ficha-pagina .castana-figura.eco-zoomable > img { grid-column: 1 / -1; }
+.ficha-pagina .castana-figura.eco-zoomable figcaption { margin-top: 0; border: 0; }
+.ficha-pagina .castana-ciclo .ficha-botanica { padding-bottom: 1rem; }
+.ficha-pagina .castana-valor {
+    color: var(--eco-bosque);
+    font: 600 clamp(1.2rem, 2.2vw, 1.75rem)/1.3 var(--font-editorial);
+    font-variant-numeric: tabular-nums;
+    padding: .35rem 0;
+}
+.ficha-pagina .ficha-datos .ficha-modulo > p { max-width: 72ch; }
+.ficha-pagina .ficha-tabla { font-variant-numeric: tabular-nums; }
+.ficha-pagina .ficha-tabla th[scope="rowgroup"] { color: var(--eco-bosque); background: var(--eco-suave); }
+.ficha-pagina .ficha-tabla td[data-campo="valor"] { text-align: right; }
+.ficha-pagina .ficha-tabla th:nth-child(2) { text-align: right; }
+.ficha-pagina .ficha-tabla td a { padding: .4rem; }
+.ficha-pagina .ficha-tabla-marco { margin-block: var(--space-3); }
+.ficha-pagina .ficha-datos .ficha-documentos li.eco-card { padding-block: var(--space-2); }
+.ficha-pagina .ficha-datos .ficha-doc-enlaces { overflow-wrap: anywhere; }
+.ficha-pagina .ficha-datos .ficha-documentos li.eco-card:target { background: var(--eco-suave); }
+@media (max-width: 46rem) {
+    .ficha-pagina .ficha-datos { padding-inline: clamp(.75rem,3.8vw,1.5rem); }
+    .ficha-pagina .castana-figura.eco-zoomable { display: block; }
+    .ficha-pagina .castana-figura .eco-image-open { margin-top: 0; }
+    .ficha-pagina .ficha-datos .ficha-tabla :is(th,td) { padding: .58rem .48rem; }
+    .ficha-pagina .ficha-datos .ficha-tabla { min-width: 16rem; overflow-wrap: normal; }
+
+}
+@media print {
+    .ficha-pagina .castana-figura, .ficha-pagina .ficha-tabla { break-inside: avoid; }
+    .ficha-pagina .castana-figura .eco-image-open, .ficha-pagina .castana-original { display: none; }
+}
+
+.ficha-pagina .castana-meses {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .55rem 1.25rem;
+    margin: .7rem 0;
+}
+.ficha-pagina .castana-meses > span { padding-left: .65rem; border-left: .25rem solid var(--eco-bosque); }
+.ficha-pagina .castana-meses > span + span { border-color: var(--eco-tierra); }
+.ficha-pagina .castana-meses strong { display: block; color: var(--eco-bosque); }
+.ficha-pagina .ficha-documental > summary { font-size: 1rem; }
+.ficha-pagina .ficha-documentos h4 { margin: .3rem 0; }
+.ficha-pagina .ficha-documentos .ficha-doc-enlaces { margin-top: .6rem; }
+.ficha-pagina .ficha-tabla th[scope="row"] { white-space: nowrap; }
+.ficha-pagina .ficha-tabla thead th { overflow-wrap: normal; }
+.ficha-pagina #densidad-alegria ~ .ficha-tabla-marco .ficha-tabla :is(th,td):not(:first-child) { text-align: center; }
+.ficha-pagina #densidad-alegria ~ .ficha-tabla-marco th { vertical-align: top; }
+@media (max-width: 30rem) {
+    .ficha-pagina .castana-meses { gap: .5rem 1rem; }
+    .ficha-pagina .ficha-datos .ficha-tabla :is(th,td) { padding: .6rem .35rem; }
+    .ficha-pagina .ficha-datos .ficha-tabla thead th { font-size: .84rem; }
+}
+
+.ficha-pagina .castana-serie :is(.castana-kg, .castana-etiqueta-movil) { display: none; }
+.ficha-pagina .ficha-glosario-modal :is(p,dd,h2) { overflow-wrap: anywhere; }
+@media (max-width: 46rem) {
+    .ficha-pagina .castana-serie :is(th, td):is(:nth-child(3), :nth-child(4), :nth-child(5)) { display: none; }
+    .ficha-pagina .castana-serie .castana-etiqueta-movil { display: table-row; }
+    .ficha-pagina .castana-serie .castana-kg { display: inline; }
+    .ficha-pagina .castana-serie th[colspan] { overflow-wrap: anywhere; }
+    .ficha-pagina .castana-serie th[scope="col"]:last-child,
+    .ficha-pagina .castana-serie td:last-child { text-align: center; }
+    .ficha-pagina .castana-serie tr[data-registro-resumen] td { width: 1%; white-space: nowrap; }
+    .ficha-pagina .castana-serie tr[data-registro-resumen] td[data-campo="valor"] { width: 60%; }
+}

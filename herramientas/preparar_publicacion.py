@@ -5,6 +5,7 @@ import sys
 import re
 from hashlib import sha256
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+from integridad_r07 import EDICION, preparar_ficha, proteger_worker, publicar_datos
 from verificar_sitio import local_path
 from verificar_sitio import ROOT, published_files, verify
 
@@ -21,12 +22,16 @@ if __name__ == '__main__':
     for source in sorted(files):
         digest.update(str(source.relative_to(ROOT)).encode())
         digest.update(source.read_bytes())
+    digest.update((ROOT / 'herramientas/integridad_r07.py').read_bytes())
     version = digest.hexdigest()[:12]
+    publicar_datos(ROOT, destination)
     # Generar el trabajador al final para medir los bytes de la copia publicable.
     worker_source = ROOT / 'service-worker.js'
     for source in sorted(files, key=lambda path: path == worker_source):
         target = destination / source.relative_to(ROOT)
         target.parent.mkdir(parents=True, exist_ok=True)
+        if source.relative_to(ROOT).as_posix() in EDICION:
+            continue
         if source.suffix == '.html':
             html = source.read_text(encoding='utf-8')
             html = re.sub(r'(<html\b[^>]*)(>)', lambda m: m[1] + ' data-eco-version="' + version + '"' + m[2], html, count=1)
@@ -49,6 +54,8 @@ if __name__ == '__main__':
                 return match[1] + reference + match[3]
 
             html = re.sub(r'((?:src|href)=")([^"]+)(")', version_asset, html)
+            if source == ROOT / 'fichas/castana.html':
+                html = preparar_ficha(html, ROOT, version)
             target.write_text(html, encoding='utf-8', newline='\n')
         elif source == worker_source:
             worker = source.read_text(encoding='utf-8')
@@ -58,6 +65,7 @@ if __name__ == '__main__':
                 if worker.count(placeholder) != 1:
                     raise ValueError(f'El worker debe declarar una única constante pendiente para {name}.')
                 worker = worker.replace(placeholder, f"const {name} = '{value}';")
+            worker = proteger_worker(worker, destination)
             target.write_text(worker, encoding='utf-8', newline='\n')
         else:
             shutil.copy2(source, target)
