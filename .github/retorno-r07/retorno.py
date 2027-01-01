@@ -16,6 +16,8 @@ ZIP = '9e3fde334e0c3f594c315ae6de91e32010f97bf3656f916f7c9d3510eb8b0f7e'
 MANIFEST = 'eaaaba3d6d06700d476234105614f5fdfedb610938485701d44bef8e3978e8b4'
 TAR = '63242cef864fad7e2e4035445b65ee4990fbb3a4ceede4f3804e3854afd6ec35'
 REPO = 'EcoSelva-Madre-de-Dios/EcoSelva-Madre-de-Dios.github.io'
+OWNER_ID = '337480644'
+OWNER = REPO.split('/')[0]
 ENV = 'github-pages-retorno-r07'
 
 
@@ -112,15 +114,20 @@ def authorize(ctx, get):
     run, commit = ctx['GITHUB_RUN_ID'], ctx['GITHUB_SHA']
     require(run.isdigit() and re.fullmatch('[a-f0-9]{40}', commit), 'Ejecución incompleta')
     require(ctx['CONFIRMACION'] == 'REVERTIR ' + VERSION + ' ' + commit, 'Confirmación incorrecta')
-    actor, reviewer = ctx['R07_OPERADOR_ID'], ctx['R07_REVISOR_ID']
-    require(actor.isdigit() and reviewer.isdigit() and actor != reviewer and actor == ctx['GITHUB_ACTOR_ID'],
-            'Operador o revisor no autorizado')
-    require(ctx['GITHUB_TRIGGERING_ACTOR'] == ctx['GITHUB_ACTOR'], 'Nuevo solicitante')
+    # La misma cuenta debe solicitar el retorno y aprobarlo después en el entorno.
+    require(ctx['GITHUB_REPOSITORY_OWNER_ID'] == OWNER_ID == ctx['GITHUB_ACTOR_ID']
+            and ctx['GITHUB_REPOSITORY_OWNER'] == OWNER == ctx['GITHUB_ACTOR']
+            and ctx['GITHUB_TRIGGERING_ACTOR'] == OWNER, 'Titular o solicitante incorrecto')
+    repository = get('')
+    require(str(repository['id']) == ctx['GITHUB_REPOSITORY_ID'] and repository['full_name'] == REPO
+            and repository['owner']['type'] == 'User' and repository['owner']['login'] == OWNER
+            and str(repository['owner']['id']) == OWNER_ID, 'Ha cambiado la titularidad del repositorio')
     reviews = get('/actions/runs/' + run + '/approvals')
     relevant = [r for r in reviews if any(e['name'] == ENV for e in r['environments'])]
-    require(len(relevant) == 1, 'Falta aprobación independiente o hay decisiones ambiguas')
+    require(len(relevant) == 1, 'Falta la aprobación del entorno o hay decisiones ambiguas')
     review = relevant[0]
-    require(review['state'] == 'approved' and str(review['user']['id']) == reviewer
+    require(review['state'] == 'approved' and str(review['user']['id']) == OWNER_ID
+            and review['user']['login'] == OWNER and review['user']['type'] == 'User'
             and review['comment'] == 'AUTORIZO ' + VERSION + ' ' + run + ' ' + commit,
             'Aprobación no válida para esta ejecución')
     result = get('/actions/runs/' + run + '/artifacts?per_page=100')
@@ -130,7 +137,8 @@ def authorize(ctx, get):
             and not item['expired'] and re.fullmatch('[a-f0-9]{64}', ctx['HUELLA'])
             and item['digest'] == 'sha256:' + ctx['HUELLA'], 'Identidad del transporte')
     require(get('/git/ref/heads/main')['object']['sha'] == commit, 'main ha cambiado')
-    print('Aprobación independiente y artefacto cotejados para la ejecución', run)
+    print(json.dumps(dict(titular=OWNER_ID, entorno=ENV, version=VERSION, ejecucion=run,
+                          commit=commit, artefacto=item['id'], aprobacion=review['state'])))
 
 
 def github(path):

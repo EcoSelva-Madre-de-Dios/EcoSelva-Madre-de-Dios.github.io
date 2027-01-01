@@ -26,9 +26,10 @@ permissions: {}
 jobs:
   verificar:
     if: >-
-      github.repository_id == '1403640174' &&
+      github.repository_id == '1403640174' && github.repository_owner_id == '337480644' &&
       (github.event_name == 'pull_request' ||
        (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' &&
+        github.actor_id == github.repository_owner_id && github.triggering_actor == github.actor &&
         github.run_attempt == 1 && (inputs.modo == 'ensayar' || inputs.modo == 'revertir')))
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -71,7 +72,8 @@ jobs:
     if: >-
       github.repository_id == '1403640174' && github.event_name == 'workflow_dispatch' &&
       github.ref == 'refs/heads/main' && github.run_attempt == 1 &&
-      inputs.modo == 'revertir' &&
+      github.repository_owner_id == '337480644' && github.actor_id == github.repository_owner_id &&
+      github.triggering_actor == github.actor && inputs.modo == 'revertir' &&
       inputs.confirmacion == format('REVERTIR 5a0a73ab9a42 {0}', github.sha)
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -97,13 +99,11 @@ jobs:
           merge-multiple: true
           digest-mismatch: error
           path: ${{ runner.temp }}/final
-      - name: Exigir aprobación individual y cotejar por última vez
+      - name: Verificar la solicitud y la aprobación de la cuenta propietaria
         id: control
         env:
           MODO: ${{ inputs.modo }}
           CONFIRMACION: ${{ inputs.confirmacion }}
-          R07_OPERADOR_ID: ${{ vars.R07_OPERADOR_ID }}
-          R07_REVISOR_ID: ${{ vars.R07_REVISOR_ID }}
           ARCHIVO_ID: ${{ needs.verificar.outputs.archivo }}
           HUELLA: ${{ needs.verificar.outputs.huella }}
           GH_TOKEN: ${{ github.token }}
