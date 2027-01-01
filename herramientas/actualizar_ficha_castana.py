@@ -47,13 +47,17 @@ def record_detail(record):
         return f'<dt>{label}</dt><dd data-campo="{key}" data-valor="{escape(value, quote=True)}">{content if content is not None else escape(value)}</dd>'
     doc_id = next(doc['id'] for doc in json.loads(MODEL.read_text(encoding='utf-8'))['documentos'] if doc['título'] == record['publicación'])
     methodology = '../fuentes-metodologia.html#metodo-castana-' + record['id']
-    fields = [field('Definición', 'definición', link(methodology, 'Consultar la definición del indicador →')),
-              field('Fuente', 'fuente', f'<a href="#{doc_id}" data-eco-context="#{doc_id}">Referencia del documento original</a>'),
-              field('Documento y localizador', 'publicación', f'<a href="#{doc_id}" data-eco-context="#{doc_id}">Documento original</a> · publicación {record["año_publicación"]} · {escape(record["localizador"])}'),
-              field('Enlace original', 'URL', f'<a href="#{doc_id}" data-eco-context="#{doc_id}">Consultar la referencia y sus enlaces ↗</a>'),
-              field('Metodología conocida', 'metodología', link(methodology, 'Consultar el método documentado →')),
+    # Solo los cinco registros anteriores tienen una página de método compartida.
+    method = escape(record['metodología'])
+    if record['año'] <= 2023:
+        method += ' ' + link(methodology, 'Consultar el método documentado →')
+    fields = [field('Definición', 'definición'),
+              field('Fuente', 'fuente', f'<a href="#{doc_id}" data-eco-context="#{doc_id}">SERFOR · referencia y enlaces</a>'),
+              field('Documento y localizador', 'publicación', f'{escape(record["publicación"])} · publicado en {record["año_publicación"]} · {escape(record["localizador"])}'),
+              field('Enlace original', 'URL', link(record['URL'], 'Abrir el Excel original' if record['año'] >= 2024 else 'Consultar el anuario') + ' · ' + link(record['URL_PDF'], 'PDF')),
+              field('Metodología conocida', 'metodología', method),
               field('Autoridades informantes', 'fuente_registro'),
-              field('Limitaciones', 'notas', link(methodology, 'Leer las limitaciones del registro →'))]
+              field('Limitaciones', 'notas')]
     return f'<details class="ficha-registro" id="{record["id"]}" data-registro="{record["id"]}" data-revision="{record["fecha_revisión"]}"><summary>Contexto del registro <span>· {escape(record["ámbito"])} · {record["año"]} · {"pelada" if "pelada" in record["indicador"] else "con cáscara"}</span></summary><dl>{"".join(fields)}</dl></details>'
 
 
@@ -62,23 +66,39 @@ def fragments(model, page_url):
     review = model['fecha_revisión']
     result = {}
     result['metadatos'] = f'<dl class="ficha-metadatos"><div><dt>Ámbito</dt><dd>Madre de Dios</dd></div><div><dt>Tipo de ficha</dt><dd>Flora</dd></div></dl>'
-    result['destacado'] = '<div class="ficha-destacado"><p class="ficha-etiqueta">Del bosque al registro</p><p>Los anuarios distinguen la castaña con cáscara de la castaña pelada.</p><a class="eco-text-link" href="#serie-produccion">Consultar la producción documentada →</a></div>'
+    result['destacado'] = '<div class="ficha-destacado"><p class="ficha-etiqueta">Fruto y semilla</p><p>Lo que comemos es la semilla. Dentro del fruto leñoso hay varias semillas triangulares, cada una con su propia cáscara. <a href="#doc-guia">[4]</a></p><a class="eco-text-link" href="#serie-produccion">Ver la producción de 2021 a 2025 →</a></div>'
     cards = []
     for id in model['tarjetas']:
         r = records[id]
         category = 'pelada' if 'pelada' in r['indicador'] else 'con cáscara'
-        cards.append(f'<article class="ficha-indicador" data-eco-card="data" aria-labelledby="tarjeta-{id}"><h4 id="tarjeta-{id}">Castaña {category}</h4><a href="#{id}">Consultar el registro de castaña {category} →</a></article>')
+        cards.append(f'<article class="ficha-indicador" data-eco-card="data" aria-labelledby="tarjeta-{id}"><h4 id="tarjeta-{id}">Castaña {category} · {r["año"]}</h4><p class="castana-valor">{number(r["valor"])} kg</p><a href="#{id}">Consultar el registro de castaña {category} →</a></article>')
     result['tarjetas'] = '<div class="ficha-indicadores">' + ''.join(cards) + '</div>'
     def cell(record, key, content=None):
         return f'<td data-campo="{key}" data-valor="{escape(str(record[key]), quote=True)}">{content if content is not None else escape(str(record[key]))}</td>'
     def row(record):
         doc_id = next(doc['id'] for doc in model['documentos'] if doc['título'] == record['publicación'])
         number_ref = next(i+1 for i, doc in enumerate(model['documentos']) if doc['id'] == doc_id)
-        return f'<tr data-registro-resumen="{record["id"]}">{cell(record,"indicador", "Pelada" if "pelada" in record["indicador"] else "Con cáscara")}{cell(record,"ámbito")}{cell(record,"año")}{cell(record,"valor",number(record["valor"]))}{cell(record,"unidad")}<td><a href="#{record["id"]}" data-eco-record="#{record["id"]}" aria-label="Consultar contexto de castaña {"pelada" if "pelada" in record["indicador"] else "con cáscara"}, {escape(record["ámbito"])} {record["año"]}">[{number_ref}]</a></td></tr>'
+        return f'<tr data-registro-resumen="{record["id"]}">{cell(record,"año")}{cell(record,"valor",number(record["valor"]))}{cell(record,"unidad")}{cell(record,"indicador", "Pelada" if "pelada" in record["indicador"] else "Con cáscara")}{cell(record,"ámbito")}<td><a href="#{record["id"]}" data-eco-record="#{record["id"]}" aria-label="Consultar contexto de castaña {"pelada" if "pelada" in record["indicador"] else "con cáscara"}, {escape(record["ámbito"])} {record["año"]}">[{number_ref}]</a></td></tr>'
     regional = ''.join(row(record) for record in model['indicadores'] if record['serie_regional'])
-    separate = ''.join(row(record) for record in model['indicadores'] if not record['serie_regional'])
-    result['tabla'] = '<div class="ficha-tabla-marco" role="region" tabindex="0" aria-label="Tabla de registros de castaña, desplazable horizontalmente"><table class="ficha-tabla"><caption>Producción registrada: cada valor conserva su categoría y ámbito</caption><thead><tr><th scope="col">Categoría</th><th scope="col">Ámbito</th><th scope="col">Año</th><th scope="col">Valor</th><th scope="col">Unidad</th><th scope="col">Referencia</th></tr></thead><tbody aria-label="Serie regional con cáscara">' + regional + '</tbody><tbody class="ficha-serie-separada" aria-label="Registros fuera de la serie regional con cáscara">' + separate + '</tbody></table></div>'
-    result['comparacion'] = '<div class="ficha-comparacion"><div><h4>Registro regional</h4><p>Su ámbito es Madre de Dios.</p><a href="#registro-2021" data-eco-record="#registro-2021">Consultar el respaldo regional →</a></div><div><h4>Registro nacional</h4><p>Su ámbito es Perú; permanece fuera de la serie regional.</p><a href="#registro-peru-2021" data-eco-record="#registro-peru-2021">Consultar el respaldo nacional →</a></div></div>'
+    # En pantallas estrechas, el encabezado de cada registro sustituye las columnas repetidas.
+    def separate_row(record):
+        category = 'Pelada' if 'pelada' in record['indicador'] else 'Con cáscara'
+        label = f'{escape(record["ámbito"])} · {category}'
+        return f'<tr class="castana-etiqueta-movil"><th colspan="3">{label}</th></tr>' + row(record)
+    separate = ''.join(separate_row(record) for record in model['indicadores'] if not record['serie_regional'])
+    result['tabla'] = '<div class="ficha-tabla-marco" role="region" tabindex="0" aria-label="Tabla de registros de castaña, desplazable horizontalmente"><table class="ficha-tabla castana-serie"><caption>Madre de Dios · Castaña con cáscara (kg)</caption><thead><tr><th scope="col">Año</th><th scope="col">Valor<span class="castana-kg"> (kg)</span></th><th scope="col">Unidad</th><th scope="col">Categoría</th><th scope="col">Ámbito</th><th scope="col">Fuente</th></tr></thead><tbody aria-label="Serie regional con cáscara">' + regional + '</tbody><tbody class="ficha-serie-separada" aria-label="Registros fuera de la serie regional con cáscara"><tr><th colspan="6" scope="rowgroup">Fuera de la serie regional</th></tr>' + separate + '</tbody></table></div>'
+    density = model['densidades']
+    headings = ''.join(f'<th scope="col">{escape(label)}</th>' for label in density['clases'])
+    rows = ''.join(f'<tr><th scope="row">{escape(place)}</th><td>{number(adults)}</td><td>{number(young)}</td></tr>'
+                   for place, adults, young in density['sitios'])
+    result['densidad'] = (
+        '<div class="ficha-tabla-marco" role="region" tabindex="0" aria-label="Densidad en las tres concesiones de Alegría">'
+        f'<table class="ficha-tabla"><caption>Árboles por hectárea · {escape(density["periodo"])}</caption>'
+        f'<thead><tr><th scope="col">Concesión</th>{headings}</tr></thead><tbody>{rows}</tbody></table></div>'
+    )
+    regional_2021 = number(records['registro-2021']['valor'])
+    national_2021 = number(records['registro-peru-2021']['valor'])
+    result['comparacion'] = f'<div class="ficha-comparacion"><div><h4>Registro regional</h4><p>Madre de Dios · {regional_2021} kg (Cuadro 35).</p><a href="#registro-2021" data-eco-record="#registro-2021">Consultar el respaldo regional →</a></div><div><h4>Registro nacional</h4><p>Perú · {national_2021} kg (Cuadro 36).</p><a href="#registro-peru-2021" data-eco-record="#registro-peru-2021">Consultar el respaldo nacional →</a></div></div>'
     result['registros'] = '<div class="ficha-registros">' + ''.join(record_detail(r) for r in model['indicadores']) + '</div>'
     preview_ids = {doc["id"] for doc in json.loads((ROOT / "datos/fuentes.json").read_text(encoding='utf-8'))["documentos"]}
     groups = []
@@ -89,9 +109,14 @@ def fragments(model, page_url):
                 continue
             doc_title = escape(doc['título']).replace('Bertholletia excelsa', '<em>Bertholletia excelsa</em>')
             title_lang = f' lang="{escape(doc["lang"])}"' if doc.get('lang') else ''
+            links = [link(doc['URL'], 'Excel de SERFOR ↗' if 'spreadsheets/' in doc['URL'] else 'Abrir documento ↗')]
+            if doc.get('URL_PDF'):
+                links.append(link(doc['URL_PDF'], 'PDF original ↗'))
+            if doc.get('URL_Excel'):
+                links.append(link(doc['URL_Excel'], 'Excel de SERFOR ↗'))
             preview = f'<button class="eco-button eco-button-outline" type="button" data-eco-document="{doc["id"]}" aria-haspopup="dialog">{"Previsualizar" if doc.get("URL_PDF") else "Contexto y fuente"}</button>' if doc["id"] in preview_ids else ""
-            cards.append(f'<li value="{reference_number}" class="eco-card" data-eco-card="{"document" if doc.get("URL_PDF") else "article"}" id="{doc["id"]}"><p class="ficha-etiqueta">{escape(doc["tipo"])}</p><p class="ficha-doc-autor">{escape(doc["autor"])}</p><h5{title_lang}>{doc_title}</h5><p class="ficha-nota">Publicación: {doc["año"]} · {escape(doc["ámbito"])}</p><p><strong>Por qué lo usamos:</strong> {escape(doc["uso"])}</p><div class="ficha-doc-enlaces">{link(doc["URL"], "Abrir documento ↗")}{(" · " + link(doc["URL_PDF"], "PDF original ↗")) if doc.get("URL_PDF") else ""}</div>{preview}</li>')
-        groups.append(f'<div class="ficha-documental ficha-documental--{group}"><h4>{title}</h4><p class="ficha-nota">{intro}</p><ol class="ficha-documentos">{"".join(cards)}</ol></div>')
+            cards.append(f'<li value="{reference_number}" class="eco-card" data-eco-card="{"document" if doc.get("URL_PDF") else "article"}" id="{doc["id"]}"><p class="ficha-etiqueta">{escape(doc["tipo"])}</p><p class="ficha-doc-autor">{escape(doc["autor"])}</p><h4{title_lang}>{doc_title}</h4><p class="ficha-nota">Publicado en {doc["año"]} · {escape(doc["ámbito"])}</p><p>{escape(doc["uso"])}</p><div class="ficha-doc-enlaces">{" · ".join(links)}</div>{preview}</li>')
+        groups.append(f'<details class="ficha-ampliacion ficha-documental ficha-documental--{group}"><summary>{title} ({len(cards)})</summary><p class="ficha-nota">{intro}</p><ol class="ficha-documentos">{"".join(cards)}</ol></details>')
     result['documentos'] = ''.join(groups)
     owner = escape(model['responsabilidad_editorial'])
     result['editorial'] = f'<dl class="ficha-editorial"><div><dt>Responsabilidad editorial</dt><dd>{owner}</dd></div></dl><p>{link("../fuentes-metodologia.html", "Cómo seleccionamos y revisamos fuentes →")}</p><h2>Cómo citar esta ficha</h2><p class="ficha-cita">{owner}. ({date.fromisoformat(review).year}). «Castaña amazónica (<em>Bertholletia excelsa</em>)». {link(page_url, page_url)}. Consultado el: [fecha de consulta del lector].</p>'

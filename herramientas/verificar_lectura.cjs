@@ -32,9 +32,22 @@ async function position(page, trigger, dialog, close) {
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'Desborde: '+file);
       assert.equal(await page.locator('time').evaluateAll(items=>items.filter(e=>/revisión|revisado|revisada/i.test(e.parentElement.textContent+' '+(e.parentElement.previousElementSibling?.textContent||''))&&!e.closest('footer')).length),0,'Revisión fuera del pie: '+file);
       assert.equal(await page.locator('footer.eco-global-footer time,footer.selva-pie-final time').count(),1,'Debe haber una revisión única: '+file);
-      const invalidImages = await page.locator('img').evaluateAll((images, pageName) =>
-        images.filter(image => {
+      const invalidImages = await page.locator('img').evaluateAll((images, pageName) => {
+        // La foto de apertura de R07 requiere prioridad alta. Comprobarla antes
+        // de la regla general para que añadir loading="lazy" también falle.
+        const r07 = pageName === 'fichas/castana.html';
+        const principal = r07 ? images.filter(image =>
+          image.matches('article[data-ficha] > header.ficha-hero > figure.ficha-foto > img')) : [];
+        if (r07 && principal.length !== 1) return ['R07 requiere una única fotografía principal'];
+        return images.filter(image => {
           const source = image.getAttribute('src') || '';
+          if (image === principal[0]) {
+            return source !== '../images/castana-commons-745.jpg' ||
+              image.srcset !== '../images/castana-commons-480.jpg 480w, ../images/castana-commons-745.jpg 745w' ||
+              image.sizes !== '(max-width: 720px) calc(100vw - 36px), (max-width: 1260px) 38vw, 456px' ||
+              image.getAttribute('width') !== '745' || image.getAttribute('height') !== '858' ||
+              image.fetchPriority !== 'high' || image.loading === 'lazy' || image.decoding !== 'async' || !image.alt.trim();
+          }
           const hero = pageName === 'ambiente.html' && image.matches('.ambiente-hero-visual img') &&
             source === 'images/manu-ribera-as578.jpg' && image.fetchPriority === 'high' && image.loading !== 'lazy';
           const sandoval = pageName === 'index.html' && image.matches('.portada-hero img') &&
@@ -50,8 +63,9 @@ async function position(page, trigger, dialog, close) {
             source === 'images/conservacion/manu.webp' && image.fetchPriority === 'high' && image.loading !== 'lazy';
           const deferred = aula || image.loading === 'lazy' || /logo/i.test(source) || hero || sandoval || manu || collpa || aguaje;
           return !image.hasAttribute('width') || !image.hasAttribute('height') || !deferred;
-        }).map(image => image.getAttribute('src')), file);
-      assert.deepEqual(invalidImages, [], 'Imágenes sin dimensiones/carga diferida: ' + file);
+        }).map(image => image.getAttribute('src'));
+      }, file);
+      assert.deepEqual(invalidImages, [], 'Imágenes con atributos o carga incorrectos: ' + file);
       assert.equal(await page.locator('dialog:not([open]) button').count(),0,'Controles creados dentro de un diálogo cerrado: '+file);
       const images=await page.locator('img[src]').evaluateAll(items=>items.map(e=>new URL(e.src).pathname).filter(src=>/\.(jpg|jpeg|png|webp)$/i.test(src)&&!/logo/i.test(src)));
       for(const src of images){
